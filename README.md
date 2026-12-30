@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,768 / 4,760 (79.15%) | 835,664 / 1,667,488 (50.11%) |
+| game | 3,856 / 4,760 (81.00%) | 863,288 / 1,667,488 (51.77%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,768 / 8,434 (44.67%) | 835,664 / 2,199,616 (37.99%) |
+| all | 3,856 / 8,434 (45.71%) | 863,288 / 2,199,616 (39.24%) |
 <!-- /progress -->
 
 ## Building
@@ -94,6 +94,11 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   another form (`get_timeline`) for that reason.
 - A `static` function defined earlier in the same file tells the compiler which registers it leaves alone, and
   the caller then keeps values in them. Some functions that still miss probably need this.
+- Colours and positions given a value where they are declared are the union in `include/vector4.h`. The compiler
+  copies such a constant twice, once whole and once element by element.
+- A conversion counts as a copy, even between `s32` and `u32` or from a structure pointer to `void *`, and it
+  changes which registers are picked. When only registers differ, try a `void *` parameter in an inlined
+  function, or an unsigned term in a comparison, as in `src/unsorted/func_00308740.c`.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
