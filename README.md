@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,439 / 4,760 (72.24%) | 738,996 / 1,667,488 (44.31%) |
+| game | 3,581 / 4,760 (75.23%) | 759,824 / 1,667,488 (45.56%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,439 / 8,434 (40.77%) | 738,996 / 2,199,616 (33.59%) |
+| all | 3,581 / 8,434 (42.45%) | 759,824 / 2,199,616 (34.54%) |
 <!-- /progress -->
 
 ## Building
@@ -48,6 +48,7 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 | Executable | `SLUS_209.98`, 3,309,744 bytes | `SLUS_209.98`, 3,605,552 bytes |
 | SHA-1 | `bfe2e92f904ef6ad2c9f781cefbb874cbed9aa93` | not checked here |
 | Compiler for 0x001A6690 onwards | Metrowerks 3.0.1b95 (040309) | Metrowerks 3.0b52 (030722) |
+| Compiler for 0x0031C980-0x0031E1F0 and 0x0031F270-0x003218D0 | Metrowerks 3.0b52 (030722), `-O1,p` | not checked here |
 | Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722) | Metrowerks 3.0b52 (030722) |
 
 - The Greatest Hits compilers were found by compiling C with 16 Metrowerks builds and comparing the
@@ -82,6 +83,11 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   about 0x88A0 on; a fighter is 0x2030 bytes instead of 0x2020, with fields 0x17D0-0x18AC four bytes later;
   each of the eight records of 0x190 bytes in the scene context at `D_00427A04` is now 0x1E0;
   a video playback slot is 0x110 bytes instead of 0x108.
+- The disc file service, the memory card service and the controller code lie among the game code but were
+  built with the older compiler at `-O1,p`. Assertion strings still hold two of the source names,
+  `amCdFs.c` and `amMc.c`. They are in `src/file_service`, `src/memory_card` and `src/controller`.
+- `p ? (void *)1 : 0` compiles to `movz`; the same with integers does not. The older compiler also cares
+  whether a loop counter is declared inside a block or at the top of the function.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
@@ -100,7 +106,9 @@ Most of the C in `src/`, and the headers in `include/`, come from
 [Tayyab-H/DBZ-Budokai-3-Decomp](https://github.com/Tayyab-H/DBZ-Budokai-3-Decomp) (commit `5001393`), a
 decompilation of the 2004 release. This project imported the functions that also match Greatest Hits,
 and changed their names and addresses to fit it. Others were rewritten here from that code until they
-matched: their constants, structures or control flow differ from the 2004 version. `src/main.c` and `src/game/unk_1A6690.c` were written here.
+matched: their constants, structures or control flow differ from the 2004 version. Functions that had no C there, or none that came
+close, were written here from the assembly: `src/main.c`, `src/game/unk_1A6690.c`, `src/file_service`,
+`src/memory_card`, `src/controller` and part of `src/unsorted`.
 That project's notice and the licences it lists are in [LICENSES](LICENSES).
 
 ## References

@@ -1,0 +1,12 @@
+#include "m2c_prelude.h"
+
+asm f32 squared_length_xyz(const void *vector)
+{
+    lqc2 vf1, 0(a0)
+    vmul.xyz vf1, vf1, vf1
+    vaddy.x vf1, vf1, vf1y
+    vaddz.x vf1, vf1, vf1z
+    qmfc2 at, vf1
+    jr ra
+    mtc1 at, f0
+}
