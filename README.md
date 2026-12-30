@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,712 / 4,760 (77.98%) | 807,692 / 1,667,488 (48.43%) |
+| game | 3,737 / 4,760 (78.50%) | 824,536 / 1,667,488 (49.44%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,712 / 8,434 (44.01%) | 807,692 / 2,199,616 (36.71%) |
+| all | 3,737 / 8,434 (44.30%) | 824,536 / 2,199,616 (37.48%) |
 <!-- /progress -->
 
 ## Building
@@ -88,6 +88,12 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   `amCdFs.c` and `amMc.c`. They are in `src/file_service`, `src/memory_card` and `src/controller`.
 - `p ? (void *)1 : 0` compiles to `movz`; the same with integers does not. The older compiler also cares
   whether a loop counter is declared inside a block or at the top of the function.
+- When two variables are equally good candidates for a register, the compiler's choice can depend on the path of
+  the folder it runs in, so a function can match in one copy of this repository and not in another. After
+  writing a function, build it in a few folders with different names. `src/unsorted/func_002FF220.c` needed
+  another form (`get_timeline`) for that reason.
+- A `static` function defined earlier in the same file tells the compiler which registers it leaves alone, and
+  the caller then keeps values in them. Some functions that still miss probably need this.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
