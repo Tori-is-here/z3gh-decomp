@@ -8,7 +8,7 @@ extern void func_002C3400();
 void func_002C33A0(void *arg0)
 {
     s64 temp_a0;
-    temp_a0 = ((s64)(func_00300250() << 0x30)) >> 0x30;
+    temp_a0 = func_00300250() << 0x30 >> 0x30;
     if (temp_a0 != 4) {
         return;
     }

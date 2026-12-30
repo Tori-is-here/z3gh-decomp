@@ -28,5 +28,5 @@ void func_002732C0(void)
         var_s1 += 1;
     } while (var_s1 < 2);
     release_pool_block(D_00428394);
-    D_00428394 = (void *)0;
+    D_00428394 = 0;
 }

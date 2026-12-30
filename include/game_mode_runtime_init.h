@@ -15,7 +15,7 @@ typedef char GameModeRuntimeTask_callback_at_0x1c[
 /* Mutable mode and request state. Addresses are bound by the image layout. */
 extern volatile uint32_t g_mode_runtime_reset_word_old_004705FC;
 extern volatile uint32_t g_mode_runtime_reset_word_old_004705F8;
-extern volatile uint32_t g_mode_runtime_reset_word_old_00470600;
+extern volatile uint32_t g_mode_runtime_reset_word_004281F0;
 extern volatile uint32_t g_mode_runtime_reset_word_old_00470604;
 extern volatile uint32_t g_mode_runtime_reset_word_old_00470608;
 extern volatile uint32_t g_mode_runtime_reset_word_old_0047060C;
@@ -124,12 +124,12 @@ void dispatch_mode_0x08_from_mode_0x0a_followup(void *task_context);
 void dispatch_mode_0x06_from_mode_0x0d_followup(void *task_context);
 void finish_mode_0x06_request(void *task_context);
 void finish_mode_0x08_request(void *task_context);
-void finish_game_mode_dispatch_after_old_002E8400(void *task_context);
-void continue_game_mode_dispatch_after_old_002E21C0(void *task_context);
-void continue_game_mode_dispatch_after_old_002E2210(void *task_context);
-void finish_game_mode_dispatch_after_old_002EA080(void *task_context);
-void continue_game_mode_dispatch_after_old_002E8470(void *task_context);
-void continue_game_mode_dispatch_after_old_002E84E0(void *task_context);
+void finish_game_mode_dispatch_after_001F1810(void *task_context);
+void continue_game_mode_dispatch_after_001F1920(void *task_context);
+void continue_game_mode_dispatch_after_001F1A10(void *task_context);
+void finish_game_mode_dispatch_after_001F1B00(void *task_context);
+void continue_game_mode_dispatch_after_001F1C10(void *task_context);
+void continue_game_mode_dispatch_after_001F1D00(void *task_context);
 void empty_game_mode_transition_hook(void);
 extern volatile int16_t g_mode_runtime_value_old_005C9F02;
 extern volatile uint32_t g_mode_runtime_word_old_004B4B68;

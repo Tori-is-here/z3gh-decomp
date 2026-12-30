@@ -47,7 +47,7 @@ void func_00219200(Args *arg0)
         sp40.field28 = 7;
         sp40.field2A = func_00218480(arg0->field10);
         process_atr_track_records(&sp40);
-        temp_s0 = (s32 *)(((u8 *)temp_v0) + 0x30);
+        temp_s0 = ((u8 *)temp_v0) + 0x30;
         new_var2 = arg0->field10 * 4;
         *((void **)(new_var2 + D_004279D4 + 0x188)) = temp_v0;
         memset_00125858(temp_s0, 0, 0x10);

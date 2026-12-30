@@ -48,11 +48,9 @@ uint32_t set_character_animation_action_10_parameters(uint64_t unused_action_sta
 uint32_t dispatch_character_state_action_zero_script_action(uint64_t unused_action_state,
                                                             ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
     void *character_state =
-        (void *)((uintptr_t)
-                     g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]]);
-    (void)unused_action_state;
+        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]];
     dispatch_character_state_action(character_state, 0);
     return 1;
 }

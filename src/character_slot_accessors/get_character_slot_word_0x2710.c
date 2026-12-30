@@ -5,8 +5,8 @@
 /* Target 0x001C8F30. */
 uint32_t get_character_slot_word_0x2710(int32_t slot_index)
 {
-    volatile uint8_t *slot = g_render_data_base + ((uint32_t)slot_index) * 0x2030u;
-    return *((volatile uint32_t *)((void *)(slot + 0x2710u)));
+    volatile uint8_t *slot = g_render_data_base + slot_index * 0x2030u;
+    return *((volatile uint32_t *)(slot + 0x2710u));
 }
 
 /* Target 0x001C8F60. */

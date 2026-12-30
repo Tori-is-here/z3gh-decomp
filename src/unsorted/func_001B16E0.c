@@ -14,7 +14,7 @@ s32 func_001B16E0(void)
     var_v0 = 0;
     if (*new_var != -1) {
         var_v0 = queue_file_read_by_id(*new_var, 0, 1);
-        *((s32 *)(((s8 *)temp_s0) + 0x1C)) = var_v0;
+        *((s32 *)(temp_s0 + 0x1C)) = var_v0;
     }
     return var_v0;
 }

@@ -12,7 +12,7 @@ void func_00318E60(void)
     u8 *temp_a0_2;
     u8 *temp_s0;
     temp_s0 = D_00428574;
-    M2C_FIELD(temp_s0, s16 *, 0x10) = (s16)(M2C_FIELD(temp_s0, s16 *, 0x10) - 1);
+    M2C_FIELD(temp_s0, s16 *, 0x10) = M2C_FIELD(temp_s0, s16 *, 0x10) - 1;
     if (M2C_FIELD(temp_s0, s16 *, 0x10) > 0) {
         return;
     }

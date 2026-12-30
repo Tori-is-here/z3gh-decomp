@@ -22,7 +22,7 @@ void update_hyper_control_condition_result_cache(int key, unsigned int value)
         return;
     }
     if (-1 != key) {
-        entry = find_entry((unsigned char *)g_mode_reset_word_00428454, key);
+        entry = find_entry(g_mode_reset_word_00428454, key);
         if (0 == entry) {
             return;
         } else {

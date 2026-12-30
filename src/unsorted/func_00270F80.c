@@ -21,9 +21,9 @@ void func_00270F80(void *arg0)
     mask = -1;
     temp_s2 = M2C_FIELD(D_0042838C, RenderOwner **, 0x24);
     mask &= query_render_animation_mask(M2C_FIELD(temp_s2->render, s32 *, 0x68),
-                                        ((f32)M2C_FIELD(D_0042838C, s32 *, 0xC8)) * D_0042803C);
+                                        M2C_FIELD(D_0042838C, s32 *, 0xC8) * D_0042803C);
     mask &= query_render_animation_mask(M2C_FIELD(temp_s2->render, s32 *, 0x1C),
-                                        ((f32)M2C_FIELD(D_0042838C, s32 *, 0x98)) * D_0042803C);
+                                        M2C_FIELD(D_0042838C, s32 *, 0x98) * D_0042803C);
     if (mask != 0xFF) {
         return;
     }

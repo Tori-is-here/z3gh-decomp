@@ -8,7 +8,6 @@ extern void func_002F1DB0();
 
 void func_002F1E40(u8 *arg0)
 {
-    void (**new_var)();
     void (*var_v1)();
     f32 temp_f1;
     u8 *temp_s0;
@@ -26,7 +25,7 @@ void func_002F1E40(u8 *arg0)
     if (func_002F1DB0 == 0U) {
         var_v1 = 0;
     } else {
-        var_v1 = (void (*)())func_002F1DB0;
+        var_v1 = func_002F1DB0;
     }
-    *((void **)(arg0 + 0x1C)) = (void *)var_v1;
+    *((void **)(arg0 + 0x1C)) = var_v1;
 }

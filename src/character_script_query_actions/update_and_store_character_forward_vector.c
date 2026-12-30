@@ -15,13 +15,11 @@ uint32_t query_character_collision_height_difference(
 /* Target 0x001CEDA0. Argument 0 is the character-state index. */
 uint32_t update_and_store_character_forward_vector(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
-    uint8_t *character_state = (uint8_t *)((uintptr_t)g_character_script_runtime_context_pointer_00428160
-                                               ->state_by_controller[arguments[0]]);
-    (void)unused_action_state;
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
+    uint8_t *character_state =
+        (uint8_t *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]];
     update_character_animation_forward_vector(character_state);
-    *((float *)((void *)(((uint8_t *)context) + 0x40u))) =
-        *((const float *)((const void *)(character_state + 0x124u)));
+    *((float *)(((uint8_t *)context) + 0x40u)) = *((const float *)(character_state + 0x124u));
     return 1;
 }
 

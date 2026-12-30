@@ -69,13 +69,10 @@ uint32_t select_character_animation_script_action(
 /* Target 0x001CE9B0. Arguments are resource index, character-state index. */
 uint32_t store_character_resource_selector_result(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
     void *character_state =
-        (void *)((uintptr_t)
-                     g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]]);
-    (void)unused_action_state;
-    context->registers[0][0] =
-        (uint32_t)evaluate_character_resource_selector(character_state, (int32_t)arguments[0]);
+        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]];
+    context->registers[0][0] = evaluate_character_resource_selector(character_state, arguments[0]);
     return 1;
 }
 

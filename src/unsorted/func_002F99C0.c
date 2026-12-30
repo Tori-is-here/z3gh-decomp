@@ -13,7 +13,7 @@ void func_002F99C0(void *arg0)
     temp_s0 = *((s32 *)(((s8 *)arg0) + 0x30));
     func_002F8710(temp_s0);
     func_002F7460(temp_s0, 1);
-    if (func_002ED7B0() <= 3 - 1) {
+    if (func_002ED7B0() <= 2) {
         return;
     }
     func_002ED7D0();

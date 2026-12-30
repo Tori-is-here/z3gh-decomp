@@ -33,7 +33,7 @@ CharacterModelResource *get_or_allocate_character_model_resource(
     int32_t configuration_value, int32_t selector);
 
 
-/* Target 0x001C9840 (2004 release). Drop a retained model resource and unlink it at zero. */
+/* Target 0x001CA9F0. Drop a retained model resource and unlink it at zero. */
 void release_character_model_resource(CharacterModelResource *resource);
 
 

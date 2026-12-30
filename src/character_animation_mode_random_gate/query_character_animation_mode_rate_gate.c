@@ -34,20 +34,15 @@ int32_t roll_character_animation_mode_rate_gate(void *character_state);
 /* Target 0x001E98C0. Mode and character-state gates around the rate roll. */
 int32_t query_character_animation_mode_rate_gate(void *character_state)
 {
-    const uint8_t *character = (const uint8_t *)character_state;
     int new_var2;
-    const void *new_var;
-    CharacterScriptRuntimeContext *runtime_context;
     int16_t runtime_mode;
-    if (*((const int8_t *)((const void *)(character + 0x1ff8))) < 2) {
+    if (*((const int8_t *)(((const uint8_t *)character_state) + 0x1ff8)) < 2) {
         return 0;
     }
-    new_var = (const void *)(character + 0x2013);
-    runtime_context = g_character_script_runtime_context_pointer_00428160;
-    runtime_mode = runtime_context->script_input_mode_code_07e2;
+    runtime_mode = g_character_script_runtime_context_pointer_00428160->script_input_mode_code_07e2;
     switch (runtime_mode) {
     case 3:
-        if (((char)runtime_context->unknown_byte_89b7) != 3)
+        if (((char)g_character_script_runtime_context_pointer_00428160->unknown_byte_89b7) != 3)
             return 0;
         break;
 
@@ -55,8 +50,8 @@ int32_t query_character_animation_mode_rate_gate(void *character_state)
         return 0;
     }
 
-    new_var2 = *((const int8_t *)(character + 0x2013));
-    if (new_var2 > 2 - 1) {
+    new_var2 = *((const int8_t *)(((const uint8_t *)character_state) + 0x2013));
+    if (new_var2 > 1) {
         return 0;
     }
     return roll_character_animation_mode_rate_gate(character_state);

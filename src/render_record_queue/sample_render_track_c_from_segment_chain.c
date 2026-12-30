@@ -113,7 +113,7 @@ void interpolate_render_track_record(float fraction, void *output_pointer,
                                      const void *end_pointer);
 
 
-/* Target 0x002270B0 (2004 release). Key records are four bytes apart; the signed frame is
+/* Target 0x0022B9C0. Key records are four bytes apart; the signed frame is
  * the first halfword. A cached index selects the local walk, while -1 selects
  * the target's shrinking-step search. */
 int32_t find_render_track_key_index(float value, void *key_data,

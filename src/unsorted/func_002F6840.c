@@ -220,7 +220,7 @@ void FUN_old_002EBBD0(StrSelectWork *w);
 INCLUDE_ASM("asm/nonmatchings/story/str_select", FUN_old_002EBBD0);
 void FUN_old_002EBBD0(StrSelectWork *w);
 
-void FUN_old_002EBEA0(StrSelectWork *w);
+void func_002F6380(StrSelectWork *w);
 
 void func_002F6460(Task *t);
 
@@ -318,7 +318,7 @@ void func_002F6840(Task *t);
 
 void initialize_mode_runtime_and_clear_word_002F6AA0(void);
 
-void FUN_old_002EC620(void);
+void func_002F6AB0(void);
 
 void func_002F6B90(s32 mode);
 

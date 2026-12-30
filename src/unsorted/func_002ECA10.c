@@ -16,7 +16,7 @@ void func_002ECA10(void)
     if (temp_s0 == NULL) {
         return;
     }
-    M2C_FIELD(temp_s0, s16 *, 0x10) = (s16)(M2C_FIELD(temp_s0, s16 *, 0x10) - 1);
+    M2C_FIELD(temp_s0, s16 *, 0x10) = M2C_FIELD(temp_s0, s16 *, 0x10) - 1;
     if (M2C_FIELD(temp_s0, s16 *, 0x10) > 0) {
         return;
     }

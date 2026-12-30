@@ -29,17 +29,16 @@ uint32_t register_character_play_thread_script_action(
 uint32_t set_character_animation_rotation_angles_script_action(uint64_t unused_action_state,
                                                                ScriptVmContext *context)
 {
-    const uint8_t *arguments = (const uint8_t *)((uintptr_t)context->registers[0][11]);
-    const float angle_a = *((const float *)((const void *)(arguments + 0u)));
-    const float angle_b = *((const float *)((const void *)(arguments + 4u)));
-    const float scalar = *((const float *)((const void *)(arguments + 8u)));
-    const int32_t character_index = *((const int32_t *)((const void *)(arguments + 12u)));
-    uint8_t *character_state = (uint8_t *)((uintptr_t)g_character_script_runtime_context_pointer_00428160
-                                               ->state_by_controller[character_index]);
-    (void)unused_action_state;
-    *((float *)((void *)(character_state + 0x182cu))) = scalar;
-    *((int32_t *)((void *)(character_state + 0x183cu))) = (int32_t)(angle_a / 360.0f * 65536.0f);
-    *((int32_t *)((void *)(character_state + 0x1838u))) = (int32_t)(angle_b / 360.0f * 65536.0f);
+    const uint8_t *arguments = (const uint8_t *)context->registers[0][11];
+    const float angle_a = *((const float *)(arguments + 0u));
+    const float angle_b = *((const float *)(arguments + 4u));
+    const float scalar = *((const float *)(arguments + 8u));
+    const int32_t character_index = *((const int32_t *)(arguments + 12u));
+    uint8_t *character_state =
+        (uint8_t *)g_character_script_runtime_context_pointer_00428160->state_by_controller[character_index];
+    *((float *)(character_state + 0x182cu)) = scalar;
+    *((int32_t *)(character_state + 0x183cu)) = angle_a / 360.0f * 65536.0f;
+    *((int32_t *)(character_state + 0x1838u)) = angle_b / 360.0f * 65536.0f;
     character_state[0x1840u] = 5;
     dispatch_character_state_action(character_state, 0x14);
     return 1;

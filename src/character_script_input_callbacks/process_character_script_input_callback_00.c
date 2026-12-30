@@ -23,7 +23,7 @@ struct QueryCharacterScript4 {
 typedef char dbz_size_check_QueryCharacterScript4[1 - 2 * (sizeof(QueryCharacterScript4) != 0x1ad6)];
 
 
-s64 func_001ACA00();
+s64 query_character_script_input_mask();
 s16 query_character_script_input_roll();
 
 s32 process_character_script_input_callback_00(CharacterScriptInput4 *arg0)
@@ -34,7 +34,7 @@ s32 process_character_script_input_callback_00(CharacterScriptInput4 *arg0)
   temp_s0 = arg0->unk_0;
   if (temp_s0->unk_13A4 > (0 - 1))
   {
-    temp_v1 = (s32) func_001ACA00(&temp_s0->pad_0[0x1360], 0xF);
+    temp_v1 = (s32) query_character_script_input_mask(&temp_s0->pad_0[0x1360], 0xF);
     if (temp_v1 == 0)
     {
       return 0;

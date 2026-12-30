@@ -10,8 +10,8 @@ s32 func_0024B2F0(s32 arg0, s32 arg1)
     var_a1 = arg1;
     temp_a2 = (unsigned char *)(g_render_data_base + arg0 * 0x2030 + 0x830);
     if (var_a1 < 0) {
-        if (*((s32 *)(((s8 *)temp_a2) + 0x1CFC)) == 0x23) {
-            if (*((s32 *)(((s8 *)temp_a2) + 0xBA4)) != 0) {
+        if (*((s32 *)(temp_a2 + 0x1CFC)) == 0x23) {
+            if (*((s32 *)(temp_a2 + 0xBA4)) != 0) {
                 var_a1 = 1;
             } else {
                 var_a1 = 0;

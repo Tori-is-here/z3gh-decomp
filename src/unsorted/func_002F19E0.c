@@ -24,7 +24,7 @@ void func_002F19E0(u8 *arg0)
     if (func_002F1950 == 0U) {
         fp = 0;
     } else {
-        fp = (void *)func_002F1950;
+        fp = func_002F1950;
     }
     *((void **)(arg0 + 0x1C)) = fp;
 }

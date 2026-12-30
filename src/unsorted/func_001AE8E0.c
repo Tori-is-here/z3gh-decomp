@@ -10,7 +10,7 @@ s32 func_001AE8E0(void)
     u8 *base;
     Ent *arr;
     base = g_render_data_base;
-    arr = (Ent *)(base + 0x830);
+    arr = base + 0x830;
     for (i = 0; i < *((s32 *)(base + 0x8918)); i++) {
         update_character_completion_state(&arr[i]);
     }
@@ -20,7 +20,7 @@ s32 func_001AE8E0(void)
         *((s32 *)(base + 0x8940)) = *((s8 *)(base + 0x8AF1)) - 1;
         *((s32 *)(base + 0x8944)) = arr[*((s32 *)(base + 0x8940))].h;
         arr[1 - *((s32 *)(base + 0x8940))].w = 0;
-        *((s8 *)(base + 0x8AF1)) = -(*((s8 *)(base + 0x8AF1)));
+        *(base + 0x8AF1) = -(*((s8 *)(base + 0x8AF1)));
         return 1;
     }
     return 0;

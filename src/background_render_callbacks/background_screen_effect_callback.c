@@ -11,8 +11,7 @@ void background_screen_effect_callback(void)
     if (1 == M2C_FIELD(g_render_data_base, s8 *, 0x89b5)) {
         return;
     }
-    if (!(*D_004D27EC & 1)) {
-    } else {
+    if (*D_004D27EC & 1) {
         push_vu_register_state(0);
         background_noop_hook_001F9200();
         pop_vu_register_states(1);

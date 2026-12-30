@@ -11,7 +11,6 @@ void register_global_callback_record(void *context_record);
 /* Target 0x001FA3A0 converts a shared-context index to a record pointer. */
 void register_global_callback_record_for_context_index(uint32_t context_index)
 {
-    uint32_t context_record_address =
-        *((uint32_t *)((uintptr_t)DBZ3_ADDR_GLOBAL_CONTEXT_RECORDS)) + context_index * 0x20u;
-    register_global_callback_record((void *)((uintptr_t)context_record_address));
+    uint32_t context_record_address = *((uint32_t *)DBZ3_ADDR_GLOBAL_CONTEXT_RECORDS) + context_index * 0x20u;
+    register_global_callback_record((void *)context_record_address);
 }

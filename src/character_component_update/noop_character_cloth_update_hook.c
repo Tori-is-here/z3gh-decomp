@@ -22,6 +22,6 @@ void noop_character_cloth_update_hook(void *cloth_component)
 void update_character_component_set(void *component_set);
 
 
-/* Target 0x001D43F0 (2004 release). A pending byte requests the full update; otherwise the
+/* Target 0x001D50F0. A pending byte requests the full update; otherwise the
  * function performs one mode-0 update on each base component and cloth entry. */
 void advance_character_component_set(void *component_set);

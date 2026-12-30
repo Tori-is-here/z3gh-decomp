@@ -65,7 +65,7 @@ int32_t request_character_render_slot_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);
 
 
-/* Target 0x001CF600 (2004 release). Configure one slot from its selected metadata and the
+/* Target 0x001D0580. Configure one slot from its selected metadata and the
  * two command values, then ask the slot helper to queue any pending file read. */
 int32_t configure_character_render_slot_request_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);

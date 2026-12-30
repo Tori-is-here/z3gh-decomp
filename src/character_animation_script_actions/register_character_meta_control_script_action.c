@@ -101,7 +101,7 @@ uint32_t register_character_meta_control_script_action(uint64_t unused_action_st
   animation_state = character_state + subrecord * 0x680u + 0x650u;
   if (subrecord == 0)
   {
-    func_001E2AD0(character_state, value);
+    register_character_meta_control_transition_for_character(character_state, value);
   }
   else
   {

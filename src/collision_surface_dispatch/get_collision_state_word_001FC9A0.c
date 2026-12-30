@@ -11,7 +11,7 @@ extern void FUN_old_001F9B60(int32_t scene_index,
 extern void func_0020B990(uint32_t mask, uint32_t enabled);
 extern void func_0020BB50(uint32_t mask, uint32_t enabled);
 extern void func_002D7B40(int32_t scene_index, int32_t action_code);
-extern void FUN_old_002CF750(void);
+extern void func_002D7BB0(void);
 extern void FUN_old_001F3EC0(void);
 extern void func_001EA470(int32_t int_arg0, int32_t int_arg1,
                           int32_t int_arg2, int32_t int_arg3,
@@ -68,7 +68,7 @@ void set_collision_state_bit_6(void);
 void clear_collision_state_bit_4(void);
 
 
-/* Target 0x001F9B60 (2004 release). The caller's event ordinal arrives in $a1. */
+/* Target 0x001FCB00. The caller's event ordinal arrives in $a1. */
 void dispatch_collision_event_ordinal(int32_t scene_index,
                                       int32_t event_ordinal,
                                       CollisionSurfaceEvent *event);

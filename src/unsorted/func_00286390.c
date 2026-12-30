@@ -27,13 +27,10 @@ void *func_00286390(s16 arg0, s16 arg1)
     *((s32 *)(temp_v0 + 0x34)) = 0;
     temp_s0 = temp_v0 + 0x30;
     *((s32 *)(temp_s0 + 8)) = acquire_render_record_buffer(0, 0.0f);
-    *((s8 *)(temp_s0 + 0xC)) = 0;
+    *(temp_s0 + 0xC) = 0;
     *((s16 *)(temp_s0 + 0xE)) = arg0;
     *((s16 *)(temp_s0 + 0x10)) = arg1;
     *((s32 *)(temp_s0 + 0x14)) = 0;
     *((s32 *)(temp_s0 + 0x18)) = 0;
     return temp_v0;
-    *((s32 *)(temp_s0 + 0x1C)) = 0x3F800000;
-    *((s32 *)(temp_s0 + 0x20)) = 0x3F800000;
-    *((s32 *)(temp_s0 + 0x24)) = 0;
 }

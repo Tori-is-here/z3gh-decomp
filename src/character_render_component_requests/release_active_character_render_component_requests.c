@@ -60,7 +60,7 @@ void release_active_character_render_component_requests(void)
     uint8_t *character_state;
     character_state = render_base + 0x830u;
     for (slot_index = 0; slot_index < *((int32_t *)(render_base + 0x8918u)); slot_index++) {
-        release_character_render_component_requests((void *)character_state);
+        release_character_render_component_requests(character_state);
         character_state += 0x2030u;
     }
 }

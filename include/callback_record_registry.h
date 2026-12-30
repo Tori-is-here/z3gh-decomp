@@ -64,7 +64,7 @@ CallbackRecord *register_priority_ordered_record(uint32_t priority,
                                                  uint32_t word_14,
                                                  uint32_t word_18);
 
-/* Target entries 0x001F8DA0, 0x001f6140 (2004 release), 0x001F90E0, 0x001F9D90,
+/* Target entries 0x001F8DA0, 0x001F8F80, 0x001F90E0, 0x001F9D90,
  * and 0x001F9E40. */
 void unregister_callback_record_by_address(uint32_t record_address);
 void cleanup_callback_record_registry(void);

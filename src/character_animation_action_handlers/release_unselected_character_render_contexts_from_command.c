@@ -45,11 +45,10 @@ int32_t apply_character_animation_constraint_mode_2_and_heading(
 int32_t release_unselected_character_render_contexts_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context)
 {
-    const uint32_t *arguments = (const uint32_t *)command_context->argument_words_address;
+    const uint32_t *arguments = command_context->argument_words_address;
     uint8_t *character_state =
-        (uint8_t *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]];
-    const int32_t preserve_index = *((const int32_t *)((const void *)(character_state + 0xba8u)));
-    (void)unused;
+        g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]];
+    const int32_t preserve_index = *((const int32_t *)(character_state + 0xba8u));
     release_character_render_context_and_components(character_state, preserve_index);
     return 1;
 }
@@ -68,7 +67,7 @@ int32_t refresh_character_render_slot_for_peer_from_command(
 int32_t request_character_render_slot_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);
 
-/* Target 0x001CF600 (2004 release). Configure one slot from its selected metadata and the
+/* Target 0x001D0580. Configure one slot from its selected metadata and the
  * two command values, then ask the slot helper to queue any pending file read. */
 int32_t configure_character_render_slot_request_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);

@@ -15,9 +15,8 @@ extern void func_0027B240(MenuTask *);
 
 void func_0027B030(MenuTask *task)
 {
-    MenuTaskStorage *storage = (MenuTaskStorage *)task;
     MenuStep step;
-    storage->timer = (s32)(((u32)storage->timer) + 1u);
+    ((MenuTaskStorage *)task)->timer = ((MenuTaskStorage *)task)->timer + 1u;
     if (!(audio_routes_all_report_state_0_or_5(1) & 5)) {
         return;
     }

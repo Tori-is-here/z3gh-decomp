@@ -22,32 +22,26 @@ int32_t query_character_script_input_disabled_b(void *character_state);
 /* Target 0x001E9160. The range evaluator at 0x00233850 (2004 release) remains separate. */
 int32_t query_character_script_input_range(void *character_state)
 {
-    CharacterScriptRuntimeContext *runtime_context = g_character_script_runtime_context_pointer_00428160;
-    const uint8_t *character = (const uint8_t *)character_state;
-    const uint8_t *related_state;
+    const uint8_t *character = character_state;
     CharacterScriptInputRangeRequest request;
-    if (runtime_context->fade_transition_gate == 0 ||
-        *((const int16_t *)((const void *)(character + 0x1ad0))) == 0) {
+    if (g_character_script_runtime_context_pointer_00428160->fade_transition_gate == 0 ||
+        *((const int16_t *)(character + 0x1ad0)) == 0) {
         return 0;
     }
-    if (runtime_context->script_input_mode_code_07e2 == 3 &&
-        *((const int8_t *)(&runtime_context->unknown_byte_89b7)) != 3) {
+    if (g_character_script_runtime_context_pointer_00428160->script_input_mode_code_07e2 == 3 &&
+        *((const int8_t *)(&g_character_script_runtime_context_pointer_00428160->unknown_byte_89b7)) != 3) {
         return 0;
-    };
-    request.current_controller_matches = *((const int32_t *)((const void *)(character + 0x1350))) ==
-                                         runtime_context->current_controller_index_898a;
-    request.query_counter = *((const int16_t *)((const void *)(character + 0x1ad2)));
-    request.character_value_1ad4 = *((const int16_t *)((const void *)(character + 0x1ad4)));
-    request.character_float_1ad8_as_int = (int32_t)(*((const float *)((const void *)(character + 0x1ad8))));
-    request.character_float_1adc_as_int = (int32_t)(*((const float *)((const void *)(character + 0x1adc))));
-    request.related_value_1ad4 =
-        *((const int16_t *)((const void *)(((const uint8_t *)((uintptr_t)(*(
-                                               (const uint32_t *)((const void *)(character + 0x1354)))))) +
-                                           0x1ad4)));
+    }
+    request.current_controller_matches =
+        *((const int32_t *)(character + 0x1350)) ==
+        g_character_script_runtime_context_pointer_00428160->current_controller_index_898a;
+    request.query_counter = *((const int16_t *)(character + 0x1ad2));
+    request.character_value_1ad4 = *((const int16_t *)(character + 0x1ad4));
+    request.character_float_1ad8_as_int = *((const float *)(character + 0x1ad8));
+    request.character_float_1adc_as_int = *((const float *)(character + 0x1adc));
+    request.related_value_1ad4 = *((const int16_t *)(*((const uint32_t *)(character + 0x1354)) + 0x1ad4));
     request.related_float_1adc_as_int =
-        (int32_t)(*((const float *)((const void *)(((const uint8_t *)((uintptr_t)(*((const uint32_t *)((
-                                                       const void *)(character + 0x1354)))))) +
-                                                   0x1adc))));
+        *((const float *)(*((const uint32_t *)(character + 0x1354)) + 0x1adc));
     return evaluate_character_script_input_range(character_state, &request);
 }
 

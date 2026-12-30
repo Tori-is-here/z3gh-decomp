@@ -10,7 +10,7 @@ void func_00260B50(void *arg0)
 {
     s16 temp_a1;
     s32 var_v1;
-    if (g_render_data_base != ((void *)0)) {
+    if (g_render_data_base != 0) {
         var_v1 = *((s32 *)(((s8 *)g_render_data_base) + 0x892C));
     } else {
         var_v1 = 0;
@@ -26,7 +26,7 @@ void func_00260B50(void *arg0)
         return;
 
     case 1:
-        retire_tcb_record((TaskRecord *)arg0);
+        retire_tcb_record(arg0);
         *((s16 *)(((s8 *)D_00427A5C) + 0x916)) = 2;
         break;
     }

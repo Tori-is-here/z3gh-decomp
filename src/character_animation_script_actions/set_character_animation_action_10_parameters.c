@@ -44,23 +44,22 @@ uint32_t apply_character_animation_state_parameter_script_action(
  * clear its parameter selector, and dispatch that action. */
 uint32_t set_character_animation_action_10_parameters(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint8_t *arguments = (const uint8_t *)((uintptr_t)context->registers[0][11]);
+    const uint8_t *arguments = (const uint8_t *)context->registers[0][11];
     float argument_0;
     float argument_1;
     uint32_t argument_2;
     int32_t character_index;
     uint8_t *character_state;
-    (void)unused_action_state;
-    argument_0 = *((const float *)((const void *)(arguments + 0u)));
-    argument_2 = *((const uint32_t *)((const void *)(arguments + 8u)));
-    argument_1 = *((const float *)((const void *)(arguments + 4u)));
-    character_index = *((const int32_t *)((const void *)(arguments + 12u)));
-    character_state = (uint8_t *)((uintptr_t)g_character_script_runtime_context_pointer_00428160
-                                      ->state_by_controller[character_index]);
-    *((uint16_t *)((void *)(character_state + 0xcb4u))) = 0;
-    *((uint16_t *)((void *)(character_state + 0x1822u))) = (uint16_t)argument_2;
-    *((float *)((void *)(character_state + 0x1818u))) = argument_1;
-    *((float *)((void *)(character_state + 0x1814u))) = argument_0;
+    argument_0 = *((const float *)(arguments + 0u));
+    argument_2 = *((const uint32_t *)(arguments + 8u));
+    argument_1 = *((const float *)(arguments + 4u));
+    character_index = *((const int32_t *)(arguments + 12u));
+    character_state =
+        (uint8_t *)g_character_script_runtime_context_pointer_00428160->state_by_controller[character_index];
+    *((uint16_t *)(character_state + 0xcb4u)) = 0;
+    *((uint16_t *)(character_state + 0x1822u)) = argument_2;
+    *((float *)(character_state + 0x1818u)) = argument_1;
+    *((float *)(character_state + 0x1814u)) = argument_0;
     dispatch_character_state_action(character_state, 0x10);
     return 1;
 }

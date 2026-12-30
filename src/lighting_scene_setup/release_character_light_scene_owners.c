@@ -33,9 +33,9 @@ void dispatch_character_light_scene_with_current_vector(
 void release_character_light_scene_owners(void)
 {
     int32_t index;
-    volatile uint32_t *slots = (volatile uint32_t *)(((uint8_t *)g_render_data_base) + 0x268);
+    volatile uint32_t *slots = (volatile uint32_t *)(g_render_data_base + 0x268);
     for (index = 0; index < 5; ++index) {
-        release_character_light_transform_owner((CharacterLightTransformOwner *)((uintptr_t)slots[0]));
+        release_character_light_transform_owner((CharacterLightTransformOwner *)slots[0]);
         slots[0] = 0;
         slots[1] = 0;
         slots += 2;

@@ -8,8 +8,8 @@ uint32_t get_character_slot_word_0x2710(int32_t slot_index);
 /* Target 0x001C8F60. */
 uint32_t get_character_slot_word_0x270c(int32_t slot_index)
 {
-    volatile uint8_t *slot = g_render_data_base + ((uint32_t)slot_index) * 0x2030u;
-    return *((volatile uint32_t *)((void *)(slot + 0x270cu)));
+    volatile uint8_t *slot = g_render_data_base + slot_index * 0x2030u;
+    return *((volatile uint32_t *)(slot + 0x270cu));
 }
 
 /* Target 0x001C8F90. Return slot +0x2528 followed by the target's +0x24. */

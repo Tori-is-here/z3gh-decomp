@@ -11,17 +11,15 @@
 /* Target 0x001CECB0. Argument 0 is the character-state index. */
 uint32_t query_character_collision_height_difference(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
     void *character_state =
-        (void *)((uintptr_t)
-                     g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]]);
-    const uint8_t *state = (const uint8_t *)character_state;
+        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[0]];
     float collision_height;
-    (void)unused_action_state;
-    collision_height = query_collision_height(*((const float *)((const void *)(state + 0x650u))),
-                                              *((const float *)((const void *)(state + 0x658u))), 0);
-    *((float *)((void *)(((uint8_t *)context) + 0x40u))) =
-        *((const float *)((const void *)(state + 0x44u))) - collision_height;
+    collision_height =
+        query_collision_height(*((const float *)(((const uint8_t *)character_state) + 0x650u)),
+                               *((const float *)(((const uint8_t *)character_state) + 0x658u)), 0);
+    *((float *)(((uint8_t *)context) + 0x40u)) =
+        *((const float *)(((const uint8_t *)character_state) + 0x44u)) - collision_height;
     return 1;
 }
 

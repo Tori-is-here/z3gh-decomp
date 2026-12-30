@@ -68,19 +68,15 @@ void retire_tcb_records_by_masks(uint32_t match_mask, uint32_t match_value,
 void retire_tcb_records_by_priority(uint32_t low_priority, uint32_t high_priority, uint32_t match_mask)
 {
     tcb_record *record;
-    for (record = ((tcb_record *)((uintptr_t)0x00436430u))->next;
-         record != ((tcb_record *)D_00436470) && record->priority < low_priority; record = record->next) {
+    for (record = ((tcb_record *)0x00436430u)->next; record != D_00436470 && record->priority < low_priority;
+         record = record->next) {
     }
 
-    for (; record != ((tcb_record *)D_00436470) && record->priority <= high_priority; record = record->next) {
+    for (; record != D_00436470 && record->priority <= high_priority; record = record->next) {
         if (match_mask == 0 || (record->match_mask & match_mask) != 0) {
             retire_tcb_record(record);
         }
     }
-
-    record = record->next;
-    record = record->next;
-    record = record->next;
 }
 
 void set_tcb_context_words(uint32_t context_word_0, uint32_t context_word_1);

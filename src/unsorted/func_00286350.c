@@ -30,7 +30,7 @@ void func_00286350(tcb_record *task, s16 resource_id)
         ((VisualResourceWork *)(((u8 *)task) + 0x30))->phase = 0;
         ((VisualResourceWork *)(((u8 *)task) + 0x30))->resource_index = resource_id;
         ((VisualResourceWork *)(((u8 *)task) + 0x30))->elapsed = 0.0f;
-        ((VisualResourceWork *)(((u8 *)task) + 0x30))->flags &= (u16)(~2);
+        ((VisualResourceWork *)(((u8 *)task) + 0x30))->flags &= ~2;
         task->frame_callback = (func_00286150 == 0) ? (0) : (func_00286150);
     }
 }

@@ -24,11 +24,10 @@ extern uint32_t D_00404310[];
 
 void dispatch_scene_effect_callback_for_current_row(void)
 {
-    if (0 == D_00404310[*((uint32_t *)((uintptr_t)DBZ3_ADDR_SCENE_EFFECT_ROW_INDEX))]) {
+    if (0 == D_00404310[*((uint32_t *)DBZ3_ADDR_SCENE_EFFECT_ROW_INDEX)]) {
         return;
     }
-    ((void (*)(void))(
-        (void (*)(void))D_00404310[*((uint32_t *)((uintptr_t)DBZ3_ADDR_SCENE_EFFECT_ROW_INDEX))]))();
+    ((void (*)(void))D_00404310[*((uint32_t *)DBZ3_ADDR_SCENE_EFFECT_ROW_INDEX)])();
 }
 
 void initialize_scene_effect_callback_records_for_current_row(void);

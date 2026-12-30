@@ -16,7 +16,6 @@ void or_shared_state_mask_group_a(int32_t selector)
         *((volatile int16_t *)(&context->effect_context_mask_4d86)) |= -0x8000;
     } else {
         return;
-        context->active_effect_count_4d84 += 0;
     }
 }
 

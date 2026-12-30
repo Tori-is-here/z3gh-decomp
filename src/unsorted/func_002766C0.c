@@ -11,8 +11,8 @@ void func_002766C0(void *arg0)
 {
     s32 mask = -1;
     s32 *tbl = *((s32 **)(((s8 *)(*((void **)(((s8 *)D_0042839C) + 0x20)))) + 0x1C));
-    f32 scale = ((f32)(*((s32 *)(((s8 *)D_0042839C) + 0x7C)))) * D_0042803C;
-    mask &= query_render_animation_mask(tbl[(s32)(*((s32 *)(((s8 *)D_0042839C) + 0x74)))], scale);
+    f32 scale = *((s32 *)(((s8 *)D_0042839C) + 0x7C)) * D_0042803C;
+    mask &= query_render_animation_mask(tbl[*((s32 *)(((s8 *)D_0042839C) + 0x74))], scale);
     if (mask != 0xFF) {
         return;
     }

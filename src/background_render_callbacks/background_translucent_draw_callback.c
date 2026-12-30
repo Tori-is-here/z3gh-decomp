@@ -11,8 +11,7 @@ void background_translucent_draw_callback(void)
     if (M2C_FIELD(g_render_data_base, s8 *, 0x89b5) == 1) {
         return;
     } else {
-        if (!(1 & *D_004D27EC)) {
-        } else {
+        if (1 & *D_004D27EC) {
             push_vu_register_state(0);
             dispatch_record_word_14_when_0x0800_flag_set();
             pop_vu_register_states(1);

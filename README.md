@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 2,309 / 4,758 (48.52%) | 365,640 / 1,667,500 (21.92%) |
+| game | 2,553 / 4,760 (53.63%) | 421,748 / 1,667,488 (25.29%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 2,309 / 8,432 (27.38%) | 365,640 / 2,199,628 (16.62%) |
+| all | 2,553 / 8,434 (30.27%) | 421,748 / 2,199,616 (19.17%) |
 <!-- /progress -->
 
 ## Building
@@ -52,6 +52,18 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 
 - The Greatest Hits compilers were found by compiling C with 16 Metrowerks builds and comparing the
   code. The 2004 column comes from the projects below.
+- Much of what matched the 2004 compiler needs different C here. What helped most often: `if`/`else` where
+  the older code returned early, or the reverse; pointer types for variables that hold pointers, because
+  the compiler orders and branches differently for integers; no `const` on a pointer that the function
+  reads through; and the small inlined helper in `include/task_callback.h` for giving a task its next
+  callback. Also: loops that index by the counter instead of stepping a pointer, `break` instead of `return`
+  inside a final loop or `switch`, `switch` with a single case, `x += y` for a value computed in two steps, and
+  float parameters after the pointers.
+- The game mode callbacks all start with the inlined test in `include/mode_exit.h`. Greatest Hits added a
+  button that leaves the mode there.
+- Structures that grew, by offset in the 2004 release: the battle context at `D_00428160` is 0x40 larger from
+  about 0x88A0 on; a fighter is 0x2030 bytes instead of 0x2020, with fields 0x17D0-0x18AC four bytes later;
+  each of the eight records of 0x190 bytes in the scene context at `D_00427A04` is now 0x1E0.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
@@ -69,7 +81,8 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 Most of the C in `src/`, and the headers in `include/`, come from
 [Tayyab-H/DBZ-Budokai-3-Decomp](https://github.com/Tayyab-H/DBZ-Budokai-3-Decomp) (commit `5001393`), a
 decompilation of the 2004 release. This project imported the functions that also match Greatest Hits,
-and changed their names and addresses to fit it. `src/main.c` and `src/game/unk_1A6690.c` were written here.
+and changed their names and addresses to fit it. Others were rewritten here from that code until they
+matched: their constants, structures or control flow differ from the 2004 version. `src/main.c` and `src/game/unk_1A6690.c` were written here.
 That project's notice and the licences it lists are in [LICENSES](LICENSES).
 
 ## References

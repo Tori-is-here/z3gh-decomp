@@ -19,13 +19,11 @@ uint32_t update_and_store_character_forward_vector(
 /* Target 0x001CF060. Arguments are signed health amount, character index. */
 uint32_t apply_negative_character_health_delta_action(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
     void *character_state =
-        (void *)((uintptr_t)
-                     g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]]);
-    const int32_t negative_delta = (int32_t)(0u - arguments[0]);
-    (void)unused_action_state;
-    context->registers[0][0] = (uint32_t)apply_character_health_delta(character_state, negative_delta, 0);
+        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]];
+    const int32_t negative_delta = 0u - arguments[0];
+    context->registers[0][0] = apply_character_health_delta(character_state, negative_delta, 0);
     return 1;
 }
 

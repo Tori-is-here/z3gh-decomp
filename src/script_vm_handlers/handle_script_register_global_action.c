@@ -411,7 +411,7 @@ uint32_t yield_script_thread_if_route_state_not_3(
     uint32_t *slot_address_field, ScriptVmContext *context, uint8_t **pc);
 
 
-/* Opcode byte 0x86 stores the current VM stack word in global 0x002577A0. */
+/* Opcode byte 0x86 stores the current VM stack word in global 0x00428328. */
 uint32_t store_script_stack_word_to_global_002577A0(
     uint32_t *slot_address_field, ScriptVmContext *context, uint8_t **pc);
 

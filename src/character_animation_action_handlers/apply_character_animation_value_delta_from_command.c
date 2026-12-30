@@ -59,7 +59,7 @@ int32_t refresh_character_render_slot_for_peer_from_command(
 int32_t request_character_render_slot_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);
 
-/* Target 0x001CF600 (2004 release). Configure one slot from its selected metadata and the
+/* Target 0x001D0580. Configure one slot from its selected metadata and the
  * two command values, then ask the slot helper to queue any pending file read. */
 int32_t configure_character_render_slot_request_from_command(
     void *unused, CharacterAnimationActionCommandContext *command_context);
@@ -85,11 +85,10 @@ int32_t
 apply_character_animation_value_delta_from_command(void *unused,
                                                    CharacterAnimationActionCommandContext *command_context)
 {
-    const uint32_t *arguments = (const uint32_t *)command_context->argument_words_address;
+    const uint32_t *arguments = command_context->argument_words_address;
     void *character_state =
-        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[2]];
-    (void)unused;
-    apply_character_animation_value_delta((float)((int32_t)arguments[0]), character_state, arguments[1]);
+        g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[2]];
+    apply_character_animation_value_delta((int32_t)arguments[0], character_state, arguments[1]);
     return 1;
 }
 

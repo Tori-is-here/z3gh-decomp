@@ -7,7 +7,7 @@ extern void func_0027EC40();
 
 void func_0027EAB0(void *arg0)
 {
-    M2C_FIELD(arg0, s32 *, 0x30) = (s32)(M2C_FIELD(arg0, s32 *, 0x30) + 1);
+    M2C_FIELD(arg0, s32 *, 0x30) = M2C_FIELD(arg0, s32 *, 0x30) + 1;
     if (!(audio_routes_all_report_state_0_or_5(1) & 5)) {
         return;
     }

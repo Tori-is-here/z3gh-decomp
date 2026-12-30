@@ -26,6 +26,6 @@ void func_0027F0B0(void)
         new_var[1] += 1;
     } while (new_var[1] < 4);
     release_pool_block(D_004283AC);
-    D_004283AC = (void *)0;
-    D_004283AC = (void *)0;
+    D_004283AC = 0;
+    D_004283AC = 0;
 }

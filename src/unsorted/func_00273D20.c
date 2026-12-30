@@ -9,12 +9,11 @@ extern u8 *D_00428398;
 
 void func_00273D20(void *arg0)
 {
-    u8 *b;
     func_00273770();
     func_00273480();
-    b = D_00428398;
-    if (query_render_animation_mask((*((s32 **)(*((u8 **)(b + 0x14)) + 0x1C)))[*((s32 *)(b + 0x40))],
-                                    ((f32)(*((s32 *)(b + 0x48)))) * D_0042803C) != 0xFF) {
+    if (query_render_animation_mask(
+            (*((s32 **)(*((u8 **)(D_00428398 + 0x14)) + 0x1C)))[*((s32 *)(D_00428398 + 0x40))],
+            *((s32 *)(D_00428398 + 0x48)) * D_0042803C) != 0xFF) {
         return;
     }
     func_00271910();

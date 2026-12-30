@@ -54,7 +54,7 @@ void initialize_scene_resource_context_for_current_row(void);
 uint32_t process_scene_resource_block_once(void *resource_block);
 
 
-/* Target 0x001FA600 (2004 release); relocate the nested offset tables in an MAD block. */
+/* Target 0x001FD510; relocate the nested offset tables in an MAD block. */
 void relocate_mad_scene_resource_block(void *resource_block);
 
 

@@ -12,7 +12,7 @@ void func_0031C270(void)
     u8 *temp_a0_4;
     u8 *temp_s0;
     temp_s0 = g_mode_reset_word_0042858C;
-    M2C_FIELD(temp_s0, s8 *, 0x10) = (s8)(M2C_FIELD(temp_s0, s8 *, 0x10) - 1);
+    M2C_FIELD(temp_s0, s8 *, 0x10) = M2C_FIELD(temp_s0, s8 *, 0x10) - 1;
     if (temp_s0 != NULL) {
         return;
     }

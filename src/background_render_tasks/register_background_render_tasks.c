@@ -137,7 +137,7 @@ typedef struct StageWork {
 extern StageWork g_scene_resource_context_clear_target;
 extern StageInfo D_00403CA0[];
 #endif
-void func_001FC600(void);
+void background_pre_draw_callback(void);
 void background_draw_callback(void);
 void background_post_draw_callback(void);
 void background_translucent_draw_callback(void);
@@ -159,7 +159,7 @@ extern void func_002D7DB0(void);
 extern void initialize_scene_effect_callback_records_for_current_row(void);
 void register_background_render_tasks(void) {
     if (g_scene_resource_context_clear_target.unkA4[0] == 0) {
-        g_scene_resource_context_clear_target.unkA4[0] = (s32)register_tcb(func_001FC600, 0, 0x3100, 0x200, 0x4000004, D_00420F18);
+        g_scene_resource_context_clear_target.unkA4[0] = (s32)register_tcb(background_pre_draw_callback, 0, 0x3100, 0x200, 0x4000004, D_00420F18);
     }
     if (g_scene_resource_context_clear_target.unkA4[1] == 0) {
         g_scene_resource_context_clear_target.unkA4[1] = (s32)register_tcb(background_draw_callback, 0, 0x3200, 0x200, 0x4000004, D_00420F28);

@@ -16,7 +16,7 @@ void func_002C7C20(void)
     func_00217390();
     retire_tcb_records_by_masks(0x400, 0x20000, 0);
     memset_00125858(D_004279D0, 0, 0xA0);
-    M2C_FIELD(D_00427D24, s32 *, 0x1C0) = (s32)(M2C_FIELD(D_00427D24, s32 *, 0x1C0) & ~2);
+    M2C_FIELD(D_00427D24, s32 *, 0x1C0) = M2C_FIELD(D_00427D24, s32 *, 0x1C0) & ~2;
     temp_a0 = (u8 *)M2C_FIELD(D_00427D24, s32 *, 0x1A8);
     if (temp_a0 != 0) {
         set_record_word_0x38_to_minus_one(temp_a0);

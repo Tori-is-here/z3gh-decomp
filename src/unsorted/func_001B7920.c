@@ -11,13 +11,13 @@ void func_001B7920(void *arg0)
     if (*((s32 *)(((s8 *)arg0) + 0xC64)) == 0) {
         return;
     }
-    *((s16 *)(((s8 *)arg0) + 0xCB4)) = ((s16)(*((s16 *)(((s8 *)arg0) + 0xCB4)) != 0)) ^ 1;
+    *((s16 *)(((s8 *)arg0) + 0xCB4)) = *((s16 *)(((s8 *)arg0) + 0xCB4)) != 0 ^ 1;
     *((s32 *)(((s8 *)arg0) + 0x1868)) = 1;
     set_character_animation_transform(arg0);
-    *((s8 *)(((s8 *)arg0) + 0x2004)) = 1;
-    *((s8 *)(((s8 *)arg0) + 0x1FFB)) = 1;
+    *(((s8 *)arg0) + 0x2004) = 1;
+    *(((s8 *)arg0) + 0x1FFB) = 1;
     *((s16 *)(((s8 *)arg0) + 0xCB6)) = 0;
-    *((s8 *)(((s8 *)arg0) + 0x2006)) = 0;
+    *(((s8 *)arg0) + 0x2006) = 0;
     D_0041FB18[0](arg0);
     record_character_animation_status_event(1, arg0);
 }

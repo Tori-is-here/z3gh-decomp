@@ -6,7 +6,7 @@ void func_00214B00(void *arg0)
 {
     s32 temp_a0;
     s8 *new_var;
-    new_var = (s8 *)arg0;
+    new_var = arg0;
     temp_a0 = *((s32 *)(new_var + 0x10));
     if (temp_a0 == 0) {
         return;

@@ -8,7 +8,7 @@
 
 extern void compose_transform_vector_in_vu_matrix(const void *vector);
 
-extern float tanf_0011F508(float);
+extern float tanf(float);
 
 void initialize_view_transform_parameters(uint32_t *record)
 {

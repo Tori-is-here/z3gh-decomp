@@ -23,8 +23,7 @@ void func_0028F600(void)
         D_004283F8 = 2;
         func_0028DFB0(-1);
         new_var = (s8 *)D_0042843C;
-        *((M2C_UNK **)(new_var + 0x1C)) =
-            (((M2C_UNK *)(&(*func_002941C0))) == 0) ? (0) : ((M2C_UNK *)(&(*func_002941C0)));
-        D_00428444 = &(*func_002941B0);
+        *((M2C_UNK **)(new_var + 0x1C)) = (func_002941C0 == 0) ? (0) : (func_002941C0);
+        D_00428444 = func_002941B0;
     }
 }

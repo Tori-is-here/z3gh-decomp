@@ -66,7 +66,7 @@ extern void func_00315600(void);
 extern void func_00316AF0(void);
 extern void func_0031C640(void);
 extern void func_003142D0(void);
-extern void FUN_old_00309CD0(void);
+extern void func_00315790(void);
 extern void func_00316C60(void);
 extern void func_00314360(void);
 extern void func_00315820(void);
@@ -130,7 +130,7 @@ void clear_scene_effect_record_and_run_cleanup_hooks(void);
 void dispatch_scene_runtime_mode(void);
 
 
-/* Target 0x002D1CC0 (2004 release); mode semantics and helper identities are unresolved. */
+/* Target 0x002DA290; mode semantics and helper identities are unresolved. */
 void prepare_then_dispatch_scene_runtime_mode(void);
 
 

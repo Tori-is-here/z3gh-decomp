@@ -5,7 +5,7 @@
 
 void register_character_meta_control_transition(void *animation_state,
                                                 int32_t target_meta_index);
-void func_001E2AD0(
+void register_character_meta_control_transition_for_character(
     void *character_state, int32_t target_meta_index);
 
 #endif

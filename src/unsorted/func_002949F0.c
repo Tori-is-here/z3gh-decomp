@@ -8,7 +8,7 @@ void func_002949F0(void *arg0)
     s32 var_v1;
     temp_v1 = *((M2C_UNK(**)())(((s8 *)arg0) + 0x34));
     new_var = ((s8 *)arg0) + 0x30;
-    if (temp_v1 != ((void *)0)) {
+    if (temp_v1 != 0) {
         temp_v1();
     }
     temp_v1_2 = *((s32 *)new_var) - 1;

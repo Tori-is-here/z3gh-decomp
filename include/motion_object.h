@@ -56,7 +56,7 @@ typedef struct MotionMatrixRecord {
     uint32_t unknown_70[4];         /* +0x70 */
 } MotionMatrixRecord;
 
-/* Transform-tree record fields used by 0x001D53D0 (2004 release) and the chain solvers. */
+/* Transform-tree record fields used by 0x001D6130 and the chain solvers. */
 typedef struct MotionFactoryTransformEntry {
     MotionQuaternion rotation;          /* +0x00 */
     MotionVector4 translation;           /* +0x10 */
@@ -144,8 +144,8 @@ extern volatile uint32_t g_motion_parameter_update_mode;
 extern volatile uint32_t g_motion_current_channel_address; /* 0x00427F6C */
 extern const float *volatile g_motion_sine_quarter_table; /* pointer at 0x0046FD0C (2004 release) */
 extern const float g_motion_parameter_rotation_reference[4]; /* 0x003A7040 */
-extern volatile uint32_t g_motion_selected_record_pointer_address; /* 0x004705C0 (2004 release) */
-extern volatile uint32_t g_motion_selected_matrix_address; /* 0x004705D0 (2004 release) */
+extern volatile uint32_t g_motion_selected_record_pointer_address; /* 0x004281B0 */
+extern volatile uint32_t g_motion_selected_matrix_address; /* 0x004281C0 */
 /* Target string at 0x00416B30; its bytes are WAIST followed by NUL. */
 extern const char g_motion_object_lookup_key[];
 
@@ -256,7 +256,7 @@ void solve_motion_chain_point_constraint(MotionObject *object,
 void apply_motion_chain_point_rotation(MotionObject *object,
                                        int32_t chain_index,
                                        const MotionVector4 *target_point);
-/* Target 0x001D53D0 (2004 release); rebuilds matrices by walking child/sibling transform links. */
+/* Target 0x001D6130; rebuilds matrices by walking child/sibling transform links. */
 void rebuild_motion_chain_matrices(MotionFactoryTransformEntry *root);
 /* Target 0x00142100 (2004 release); applies a quaternion/translation to VU vf28..vf31. */
 void apply_quaternion_transform_to_vu_matrix(

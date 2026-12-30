@@ -33,11 +33,9 @@ uint32_t query_character_render_resource_value_action(
  * value in VM word 0. */
 uint32_t query_character_render_slot_status_action(uint64_t unused_action_state, ScriptVmContext *context)
 {
-    const uint32_t *arguments = (const uint32_t *)((uintptr_t)context->registers[0][11]);
+    const uint32_t *arguments = (const uint32_t *)context->registers[0][11];
     void *character_state =
-        (void *)((uintptr_t)
-                     g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]]);
-    (void)unused_action_state;
-    context->registers[0][0] = character_render_slot_status(character_state, (int32_t)arguments[0]);
+        (void *)g_character_script_runtime_context_pointer_00428160->state_by_controller[arguments[1]];
+    context->registers[0][0] = character_render_slot_status(character_state, arguments[0]);
     return 1;
 }

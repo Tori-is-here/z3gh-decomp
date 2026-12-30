@@ -26,5 +26,5 @@ void func_0025C700(s32 arg0)
     set_resource_translation_context(temp_a0, 0x04000000);
     g_mode_render_context_reset_word_00427EB8 = 0;
     g_mode_render_context_reset_word_00427EB8 = 0;
-    collect_and_render_records_for_node(*((s32 *)(((s8 *)new_var) + 4)));
+    collect_and_render_records_for_node(*((s32 *)(new_var + 4)));
 }

@@ -14,7 +14,7 @@ void func_0029ECD0(int arg0)
     }
     i = 0;
     D_0055ED04[0] |= 1;
-    *((s8 *)(p + 0x11E0)) = arg0;
+    *(p + 0x11E0) = arg0;
     p = D_0055ECC4[0];
     var_s1 = (s32 *)(p + 0x80);
     do {

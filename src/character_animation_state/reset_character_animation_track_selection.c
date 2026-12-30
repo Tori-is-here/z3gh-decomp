@@ -124,13 +124,12 @@ void initialize_character_animation_state(void *animation_state);
 /* Target 0x001E7E00. Clear track fields only when byte +0x66C is zero. */
 void reset_character_animation_track_selection(void *animation_state)
 {
-    uint8_t *state = (uint8_t *)animation_state;
-    if (((int8_t)state[0x66c]) != 0) {
+    if (((int8_t)((uint8_t *)animation_state)[0x66c]) != 0) {
         return;
     }
-    *((int32_t *)((void *)(state + 0x640))) = -1;
-    *((uint32_t *)((void *)(state + 0x644))) = 0;
-    *((uint32_t *)((void *)(state + 0x648))) = 0;
+    *((int32_t *)(((uint8_t *)animation_state) + 0x640)) = -1;
+    *((uint32_t *)(((uint8_t *)animation_state) + 0x644)) = 0;
+    *((uint32_t *)(((uint8_t *)animation_state) + 0x648)) = 0;
 }
 
 /* Target 0x001E7C70. Refresh the selected track and blend its current sample. */

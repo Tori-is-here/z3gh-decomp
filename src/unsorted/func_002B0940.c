@@ -10,26 +10,22 @@ extern Source D_0055FA60;
 void func_002B0940(void)
 {
     State *base;
-    State *base2;
     Source *source;
     Entry *entry;
-    Entry *entry2;
     u8 *src;
     u8 *dst;
     s32 value;
     base = &D_0049C020;
-    base2 = base;
-    entry = &base->entries[base2->selector];
+    entry = &base->entries[base->selector];
     source = &D_0055FA60;
     value = source->value;
-    entry2 = entry;
     src = source->vec;
-    dst = entry2->vec;
+    dst = entry->vec;
     asm volatile {
         lqc2 vf1, 0(src)
         sqc2 vf1, 0(dst)
     }
-    entry2->value = value;
+    entry->value = value;
     func_0029F180(-1);
     func_0029F170(-1);
     D_004C722C[0] = 0;

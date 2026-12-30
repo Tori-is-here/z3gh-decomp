@@ -49,7 +49,6 @@ void func_002BD510(Task *t);
 void func_002BD510(Task *t)
 {
     HelpWork *w;
-    f32 a;
     w = t->data.work;
     w->alpha += 0.1f;
     if (!(w->alpha <= 0.8f)) {

@@ -9,8 +9,8 @@ extern s8 D_00584B92[];
 
 void func_00310620(s32 arg0, s32 arg1)
 {
-    memset_00125858(&(*D_0057E940), 0, 0x6260);
-    memcpy_001256A0(&(*D_0057E940), arg0, 0x5FD0);
+    memset_00125858(D_0057E940, 0, 0x6260);
+    memcpy_001256A0(D_0057E940, arg0, 0x5FD0);
     *D_0046A5CA = arg1;
     *D_0046A5CB = 0;
     if (arg1 < 3) {

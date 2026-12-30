@@ -8,7 +8,7 @@
 
 extern void compose_transform_vector_in_vu_matrix(const void *vector);
 
-extern float tanf_0011F508(float);
+extern float tanf(float);
 
 void initialize_view_transform_parameters(uint32_t *record);
 
@@ -18,7 +18,7 @@ void compute_projection_scale_and_apply_view(ProjectionScaleOutput *output,
                                              ViewTransformRecord *view,
                                              float view_height)
 {
-    float half_angle_tangent = tanf_0011F508(0.5f * view->vertical_fov_radians);
+    float half_angle_tangent = tanf(0.5f * view->vertical_fov_radians);
 
     output->vertical_scale = view_height / (2.0f * half_angle_tangent);
     build_view_transform_vu_state(view);

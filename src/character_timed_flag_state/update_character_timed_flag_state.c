@@ -8,7 +8,7 @@ void clear_character_action_state_flags(void *character_state,
 
 void update_character_timed_flag_state(void *character_state)
 {
-    uint8_t *state = (uint8_t *)character_state;
+    uint8_t *state = character_state;
     float step;
     float remaining;
     uint8_t *base = (uint8_t *)g_render_data_base;
