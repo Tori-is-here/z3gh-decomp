@@ -29,13 +29,23 @@ def problem(name: str, data: bytes) -> str | None:
 
 
 def main() -> int:
-    def git(*args: str) -> bytes:
-        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True).stdout
+    def git(*args: str, stdin: bytes = b"") -> bytes:
+        return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, input=stdin).stdout
 
     bad = 0
-    names = [n for n in git("ls-files", "-z").decode().split("\0") if n]
-    for name in names:
-        reason = problem(name, git("show", f":{name}"))  # the staged content, not the working copy
+    # The staged content, not the working copy: each line is "mode object stage<tab>name".
+    entries = [e.split("\t", 1) for e in git("ls-files", "-s", "-z").decode().split("\0") if e]
+    names = [name for _, name in entries]
+    objects = [info.split()[1] for info, _ in entries]
+    blobs, at = git("cat-file", "--batch", stdin="\n".join(objects).encode() + b"\n"), 0
+    for name, expected in zip(names, objects):
+        end = blobs.index(b"\n", at)
+        found, kind, size = blobs[at:end].decode().split()
+        if (found, kind) != (expected, "blob"):
+            sys.exit(f"{name}: git returned {kind} {found}")
+        data = blobs[end + 1:end + 1 + int(size)]
+        at = end + 1 + int(size) + 1
+        reason = problem(name, data)
         if reason:
             print(f"{name} {reason}", file=sys.stderr)
             bad += 1
