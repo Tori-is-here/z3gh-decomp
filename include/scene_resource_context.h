@@ -93,7 +93,7 @@ void *queue_scene_resource_request_for_owner(
 
 /* Target 0x001FD5B0; rebases an MDD node and recursively follows +0x38/+0x3C. */
 void relocate_mdd_resource_node(volatile MddResourceNode *node,
-                                const void *image_base);
+                                void *image_base);
 
 /* Target 0x001FA810 (2004 release); relocates an MDD block and its observed nested records. */
 void relocate_mdd_resource_block(MddResourceBlock *block);

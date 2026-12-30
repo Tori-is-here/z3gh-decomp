@@ -27,7 +27,7 @@ void *queue_scene_resource_request_for_owner(
  * zero entry becomes the image base; only the node's pointer fields are null
  * checked. */
 void relocate_mdd_resource_node(volatile MddResourceNode *node,
-                                const void *image_base_address);
+                                void *image_base_address);
 
 
 extern void rebase_mdd_fixed_record_table(

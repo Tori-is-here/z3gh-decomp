@@ -184,7 +184,7 @@ void cleanup_scene_runtime_mode_task(void);
 void finish_scene_runtime_mode_resource_loads(SceneRuntimeModeTask *task);
 
 
-/* Target 0x002D2440 (2004 release); registers the task and queues its three resource reads. */
+/* Target 0x002DAA00; registers the task and queues its three resource reads. */
 void start_scene_runtime_mode_task(uint32_t priority,
                                    int32_t third_resource_variant,
                                    uint32_t translation_base);

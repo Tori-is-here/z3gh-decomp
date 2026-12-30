@@ -65,7 +65,7 @@ extern uint32_t g_atr_resource_pointer_table[];
 extern const char g_atr_resource_tag[5];
 
 void configure_atr_track_pointer_words(AtrTrackRecord *record,
-                                        const AtrTrackRequest *request);
+                                        AtrTrackRequest *request);
 void process_atr_track_records(const AtrTrackRequest *request);
 
 #endif

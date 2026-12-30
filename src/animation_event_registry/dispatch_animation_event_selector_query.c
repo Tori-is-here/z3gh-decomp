@@ -38,7 +38,7 @@ void find_animation_event_subscription_selector_maxima(
     AnimationEventQueryResult *result, int32_t registration_key);
 
 
-/* Target 0x00219C70 (2004 release), dispatch-table entry 1. Select the smallest 16-bit
+/* Target 0x0021BF10, dispatch-table entry 1. Select the smallest 16-bit
  * selector identifier among matching registrations and copy its two value
  * bytes into the query result. */
 void find_minimum_animation_event_subscription_selector(

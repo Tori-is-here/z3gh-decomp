@@ -82,7 +82,7 @@ typedef char SceneRuntimeOverlayRecord_alpha_at_0x5c[
 
 extern SceneRuntimeModeTask * volatile
     g_scene_runtime_mode_task_004284FC;
-extern const char g_scene_runtime_mode_task_name_old_0046F2B0[];
+extern const char g_scene_runtime_mode_task_name_00426A80[];
 extern volatile uint16_t g_scene_runtime_input_mask_old_00492FCE;
 extern volatile uint16_t g_scene_runtime_input_mask_old_00493086;
 extern volatile uint16_t g_scene_runtime_input_mask_old_00492FCC;

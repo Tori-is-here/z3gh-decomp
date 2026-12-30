@@ -90,7 +90,7 @@ void update_character_view_projection_coordinates(void *character_state);
 void select_character_animation_position_vector(
     void *animation_state, float destination[4]);
 void shift_character_animation_pair_along_direction(
-    float distance, void *animation_state, const float optional_direction[4]);
+    float distance, void *animation_state, float optional_direction[4]);
 void set_character_animation_parent_and_index(
     void *animation_state, void *character_object, int32_t animation_index);
 void dispatch_character_animation_event_action(
@@ -187,7 +187,7 @@ void update_character_meta_control_target(void *character_state);
 void reset_character_meta_control_state(void *character_state);
 void reset_character_animation_event_state(void *character_state,
                                            int32_t retire_pending_task);
-void *process_character_animation_mode_record(const void *callback_record);
+void *process_character_animation_mode_record(void *callback_record);
 void select_character_animation_variant_for_meta_index(
     void *character_state, int32_t requested_index);
 int32_t lookup_character_animation_transition_rule(
