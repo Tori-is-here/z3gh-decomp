@@ -56,15 +56,15 @@ void *set_collision_scene_event_ids(int16_t event_count,
                                     int32_t scene_index);
 
 
-/* Target 0x001F9880 (2004 release). */
+/* Target 0x001FC850. */
 void clear_collision_state_bit_6(void);
 
 
-/* Target 0x001F98A0 (2004 release). */
+/* Target 0x001FC870. */
 void set_collision_state_bit_6(void);
 
 
-/* Target 0x001F98D0 (2004 release). */
+/* Target 0x001FC890. */
 void clear_collision_state_bit_4(void);
 
 
@@ -88,7 +88,7 @@ void dispatch_collision_action_sequence(CollisionSurfaceEvent *event,
 uint32_t collision_dispatch_flag_8(void);
 
 
-/* Target 0x001F9920 (2004 release). */
+/* Target 0x001FC8E0. */
 void clear_collision_state_bit_2(void);
 
 
@@ -96,19 +96,19 @@ void clear_collision_state_bit_2(void);
 uint32_t collision_state_bit_1(void);
 
 
-/* Target 0x001F9900 (2004 release). */
+/* Target 0x001FC8C0. */
 void clear_collision_dispatch_flag_8(void);
 
 
-/* Target 0x001F9950 (2004 release). */
+/* Target 0x001FC910. */
 void clear_collision_dispatch_pending(void);
 
 
-/* Target 0x001F9970 (2004 release). */
+/* Target 0x001FC930. */
 void set_collision_state_bit_1(void);
 
 
-/* Target 0x001F99A0 (2004 release). */
+/* Target 0x001FC950. */
 void clear_collision_state_bit_0(void);
 
 

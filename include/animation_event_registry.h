@@ -47,17 +47,17 @@ extern AnimationEventSubscriptionQueryHandler
  * window. Keep their address bindings named here while emitting absolute
  * references, so MWCC does not create overflowing GP-relative relocations. */
 #define g_animation_event_subscription_ring_old_0058AB20 \
-    (*(AnimationEventSubscriptionRecord *(*)[16])(uintptr_t)0x0058ab20u)
+    (*(AnimationEventSubscriptionRecord *(*)[16])(uintptr_t)0x005405E0u)
 #define g_animation_event_subscription_pool_old_0058A920 \
-    (*(AnimationEventSubscriptionRecord (*)[16])(uintptr_t)0x0058a920u)
+    (*(AnimationEventSubscriptionRecord (*)[16])(uintptr_t)0x005403E0u)
 #define g_animation_event_subscription_head_old_0058A8FC \
-    (*(AnimationEventSubscriptionRecord * volatile *)(uintptr_t)0x0058a8fcu)
+    (*(AnimationEventSubscriptionRecord * volatile *)(uintptr_t)0x005403BCu)
 #define g_animation_event_subscription_tail_old_0058A918 \
-    (*(AnimationEventSubscriptionRecord * volatile *)(uintptr_t)0x0058a918u)
+    (*(AnimationEventSubscriptionRecord * volatile *)(uintptr_t)0x005403D8u)
 #define g_animation_event_subscription_begin_sentinel_old_0058A8E0 \
-    (*(AnimationEventSubscriptionRecord *)(uintptr_t)0x0058a8e0u)
+    (*(AnimationEventSubscriptionRecord *)(uintptr_t)0x005403A0u)
 #define g_animation_event_subscription_sentinel_old_0058A900 \
-    (*(AnimationEventSubscriptionRecord *)(uintptr_t)0x0058a900u)
+    (*(AnimationEventSubscriptionRecord *)(uintptr_t)0x005403C0u)
 extern AnimationEventSubscriptionRecord
     g_animation_event_subscription_begin_sentinel_symbol_old_0058A8E0;
 extern AnimationEventSubscriptionRecord g_animation_event_subscription_sentinel_symbol_old_0058A900;

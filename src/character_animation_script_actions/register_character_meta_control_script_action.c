@@ -25,32 +25,32 @@ uint32_t register_character_play_thread_script_action(
     const uint32_t *action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CEDE0 (2004 release). Store two degree values as 16.16 turns, save the
+/* Target 0x001CFDC0. Store two degree values as 16.16 turns, save the
  * associated scalar, and dispatch character state action 0x14. */
 uint32_t set_character_animation_rotation_angles_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CEE80 (2004 release). Update one rotation component and dispatch action 0x14.
+/* Target 0x001CFE60. Update one rotation component and dispatch action 0x14.
  * The third script word is stored as its low byte without float conversion. */
 uint32_t set_character_animation_rotation_component_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CED20 (2004 release). Set the parameter for state action 0x12 unless that
+/* Target 0x001CFD00. Set the parameter for state action 0x12 unless that
  * action is already active, then choose between actions 0x12 and 0x10 from
  * the character's two mode bytes. */
 uint32_t apply_character_animation_state_parameter_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CEF00 (2004 release). Copy the script parameters used by state action 0x10,
+/* Target 0x001CFEE0. Copy the script parameters used by state action 0x10,
  * clear its parameter selector, and dispatch that action. */
 uint32_t set_character_animation_action_10_parameters(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CEFF0 (2004 release). Dispatch the default character state action (zero). */
+/* Target 0x001CFFC0. Dispatch the default character state action (zero). */
 uint32_t dispatch_character_state_action_zero_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 
@@ -77,7 +77,7 @@ uint32_t select_character_animation_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-/* Target 0x001CD930 (2004 release). Arguments are resource index, character-state index. */
+/* Target 0x001CE9B0. Arguments are resource index, character-state index. */
 uint32_t store_character_resource_selector_result(
     uint64_t unused_action_state, ScriptVmContext *context);
 

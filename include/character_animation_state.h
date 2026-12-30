@@ -38,7 +38,7 @@ extern const char g_character_animation_se_play_task_name[]; /* 0x004695B8 (2004
 extern const char g_character_hyper_control_task_name[]; /* 0x004695A0 (2004 release) */
 void update_character_se_play_task(void *task_record);
 extern const CharacterAnimationCallback
-    g_character_animation_callbacks[]; /* ELF table 0x004692E0 (2004 release) */
+    g_character_animation_callbacks[]; /* ELF table 0x004208F0 */
 extern void * volatile g_current_character_animation_event_records; /* 0x00470588 (2004 release) */
 /* Pointer word at 0x004284E8; the pointed-to status block has selector fields
  * at offsets +0x32..+0x3C. */

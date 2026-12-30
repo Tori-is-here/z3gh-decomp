@@ -178,7 +178,7 @@ extern void FUN_old_002B5FD0(s64, s64);
 extern void func_001F3620(s32, s32);
 extern void func_001F3600(s32, s32);
 extern void FUN_old_00299240(s32);
-extern s32 FUN_old_001F04C0(s32);
+extern s32 func_001F32D0(s32);
 extern void func_old_002A8CE0(s32, void *);
 extern void cleanup_audio_routes(s32);
 extern s32 func_0031C630(void);

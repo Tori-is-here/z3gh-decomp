@@ -5,9 +5,9 @@
 
 /* Pointer cursors installed by transform-resource and motion-object setup. */
 #define DBZ3_TRANSFORM_RESOURCE_SELECTOR_CURSOR \
-    (*(uint32_t * volatile *)(uintptr_t)0x004702f0u)
+    (*(uint32_t * volatile *)(uintptr_t)0x00427F70u)
 #define DBZ3_TRANSFORM_MATRIX_OUTPUT_CURSOR \
-    (*(uint8_t * volatile *)(uintptr_t)0x00470300u)
+    (*(uint8_t * volatile *)(uintptr_t)0x00427F80u)
 
 void build_resource_transform_matrix_hierarchy(const void *root);
 void build_motion_object_matrix_hierarchy(const void *root);

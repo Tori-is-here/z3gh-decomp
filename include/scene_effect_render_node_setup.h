@@ -6,7 +6,7 @@
 #include "scene_effect_track_state.h"
 
 #ifndef DBZ3_ADDR_SCENE_EFFECT_NODE_SETUP_RESET_WORD
-#define DBZ3_ADDR_SCENE_EFFECT_NODE_SETUP_RESET_WORD 0x00470238u
+#define DBZ3_ADDR_SCENE_EFFECT_NODE_SETUP_RESET_WORD 0x00427EB8u
 #endif
 
 void initialize_scene_effect_render_nodes(SceneEffectRenderContext *context);

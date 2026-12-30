@@ -58,7 +58,7 @@ enum {
  * the complete game linker map is still being recovered.
  */
 #define g_character_motion_profiles \
-    ((const CharacterMotionProfile *)(uintptr_t)0x00447440u)
+    ((const CharacterMotionProfile *)(uintptr_t)0x00400210u)
 #define g_character_motion_scale_constants \
     ((const float *)(uintptr_t)0x00469050u)
 #define g_character_motion_scale_row_pointers \
@@ -67,22 +67,22 @@ enum {
     ((CharacterMotionScalePair (*)[CHARACTER_MOTION_SCALE_ROW_CAPACITY]) \
         (uintptr_t)0x0049E960u)
 #define g_character_motion_scale_ratio_rows \
-    (*(CharacterMotionScalePair ***)(uintptr_t)0x004702E8u)
+    (*(CharacterMotionScalePair ***)(uintptr_t)0x00427F68u)
 
 #define g_character_motion_init_flag_old_004B41F0 \
-    (*(uint32_t *)(uintptr_t)0x004B41F0u)
+    (*(uint32_t *)(uintptr_t)0x00469C60u)
 #define g_character_motion_init_flag_old_004B41F4 \
-    (*(uint32_t *)(uintptr_t)0x004B41F4u)
+    (*(uint32_t *)(uintptr_t)0x00469C64u)
 #define g_character_motion_init_flag_old_004B41F8 \
-    (*(uint32_t *)(uintptr_t)0x004B41F8u)
+    (*(uint32_t *)(uintptr_t)0x00469C68u)
 #define g_character_motion_init_flag_old_004B41FC \
-    (*(uint32_t *)(uintptr_t)0x004B41FCu)
+    (*(uint32_t *)(uintptr_t)0x00469C6Cu)
 #define g_character_motion_init_flag_old_004B4200 \
-    (*(uint32_t *)(uintptr_t)0x004B4200u)
+    (*(uint32_t *)(uintptr_t)0x00469C70u)
 #define g_character_motion_init_flag_old_004B4204 \
-    (*(uint32_t *)(uintptr_t)0x004B4204u)
+    (*(uint32_t *)(uintptr_t)0x00469C74u)
 #define g_character_motion_init_flag_old_004B4208 \
-    (*(uint32_t *)(uintptr_t)0x004B4208u)
+    (*(uint32_t *)(uintptr_t)0x00469C78u)
 
 void initialize_character_motion_scale_tables(void);
 

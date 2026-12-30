@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 #ifndef DBZ3_ADDR_EFFECT_TRACK_DELTA_TIME
-#define DBZ3_ADDR_EFFECT_TRACK_DELTA_TIME 0x0051cd24u
+#define DBZ3_ADDR_EFFECT_TRACK_DELTA_TIME 0x004D27E4u
 #endif
 
 /* Pointer fields are stored as 32-bit target addresses. */

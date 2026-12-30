@@ -16,7 +16,7 @@ typedef struct Big { char pad[0x8974]; void *tbl[2]; } Big;
 extern Big *g_render_data_base;
 typedef struct Arg { char pad[0x2c]; int *p; } Arg;
 extern void func_001AA3A0(int, void *);
-extern void func_001E5900(void *, int);
+extern void apply_character_animation_constraint_transform(void *, int);
 extern void memset_00125858(void *, s32, s32);
 extern f32 D_00469C84[];
 extern f32 D_00469C80[];
@@ -73,10 +73,10 @@ int func_001CE0D0(void *unused, Arg *a) {
     case 0x40000: buf.b = 3; break;
     }
     if (hi == 0x200000 || lo == 0x20000) {
-        func_001E5900(f, -1);
+        apply_character_animation_constraint_transform(f, -1);
     }
     if (hi == 0x300000 || lo == 0x30000) {
-        func_001E5900(*(void **)(f + 0x1354), -1);
+        apply_character_animation_constraint_transform(*(void **)(f + 0x1354), -1);
     }
     buf.one0 = 1.0f;
     buf.f0 = z;

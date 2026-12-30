@@ -4,10 +4,10 @@
 #include <stdint.h>
 
 #ifndef DBZ3_ADDR_VU_RENDER_STATE_CONTEXT
-#define DBZ3_ADDR_VU_RENDER_STATE_CONTEXT 0x003f0800u
+#define DBZ3_ADDR_VU_RENDER_STATE_CONTEXT 0x003A7000u
 #endif
 #ifndef DBZ3_ADDR_VU_MATRIX_ROTATION_SCRATCH
-#define DBZ3_ADDR_VU_MATRIX_ROTATION_SCRATCH 0x0047e000u
+#define DBZ3_ADDR_VU_MATRIX_ROTATION_SCRATCH 0x00436000u
 #endif
 
 /* The VU matrix occupies vf28-vf31; these helpers preserve its hidden ABI. */

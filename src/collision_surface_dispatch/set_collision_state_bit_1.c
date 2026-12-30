@@ -1,0 +1,119 @@
+#include "collision_surface_dispatch.h"
+
+#include "collision_surface_groups.h"
+
+#include <stdint.h>
+#include <string.h>
+
+extern uint32_t D_004D27EC[];
+
+extern void FUN_old_001F9B60(int32_t scene_index,
+                         int32_t event_ordinal,
+                         CollisionSurfaceEvent *event);
+extern void func_0020B990(uint32_t mask, uint32_t enabled);
+extern void func_0020BB50(uint32_t mask, uint32_t enabled);
+extern void func_002D7B40(int32_t scene_index, int32_t action_code);
+extern void FUN_old_002CF750(void);
+extern void FUN_old_001F3EC0(void);
+extern void func_001EA470(int32_t int_arg0, int32_t int_arg1,
+                          int32_t int_arg2, int32_t int_arg3,
+                          float float_arg0, float float_arg1);
+extern uint32_t func_001A7190(uint32_t resource_context, uint32_t resource_key);
+extern uint32_t FUN_old_001FFBA0(float x, float z);
+extern uint32_t FUN_old_00209540(uint32_t resource, uint32_t mask, uint32_t arg2);
+extern void func_0020C220(uint32_t resource, CollisionSurfaceEvent *event,
+                         uint32_t arg2);
+
+extern uint32_t read_collision_word(uint32_t address);
+
+extern int32_t read_collision_sword(uint32_t address);
+
+extern int32_t read_collision_half(uint32_t address);
+
+extern uint32_t collision_group_address(int32_t group_id);
+
+extern uint32_t collision_group_flags_address(uint32_t model_index,
+                                              uint32_t element_index);
+
+extern int collision_group_has_dispatch_flag(int32_t group_id, uint32_t flag);
+
+/* Unmatched historical candidate for 0x001F9CD0 (2004 release). Keep its six-argument hypothesis separate from the accepted five-argument dispatch. */
+void dispatch_collision_event_slot_legacy_candidate(int32_t scene_index,
+                                   int32_t event_slot,
+                                   CollisionSurfaceEvent *event,
+                                   void *event_payload,
+                                   uint32_t flags,
+                                   uint32_t inherited_s4);
+
+/* Target 0x001FC810. Each scene owns a 16-byte slot in the short-ID table. */
+void *set_collision_scene_event_ids(int16_t event_count,
+                                    const int16_t *event_ids,
+                                    int32_t scene_index);
+
+/* Target 0x001FC850. */
+void clear_collision_state_bit_6(void);
+
+/* Target 0x001FC870. */
+void set_collision_state_bit_6(void);
+
+/* Target 0x001FC890. */
+void clear_collision_state_bit_4(void);
+
+/* Target 0x001F9B60 (2004 release). The caller's event ordinal arrives in $a1. */
+void dispatch_collision_event_ordinal(int32_t scene_index,
+                                      int32_t event_ordinal,
+                                      CollisionSurfaceEvent *event);
+
+/* Target 0x001F9BB0 (2004 release). action_code is an explicit second register argument. */
+void apply_collision_scene_action(int32_t scene_index, int32_t action_code);
+
+/* Target 0x001FD300 (2004 release). The event record and dispatch table are only partly named. */
+void dispatch_collision_action_sequence(CollisionSurfaceEvent *event,
+                                        int32_t count_minus_one,
+                                        uint32_t mode);
+
+/* Target 0x001FC8B0. The value is a mask, not a normalized boolean. */
+uint32_t collision_dispatch_flag_8(void);
+
+/* Target 0x001FC8E0. */
+void clear_collision_state_bit_2(void);
+
+/* Target 0x001FC900. Returns the raw mask, not a normalized boolean. */
+uint32_t collision_state_bit_1(void);
+
+/* Target 0x001FC8C0. */
+void clear_collision_dispatch_flag_8(void);
+
+/* Target 0x001FC910. */
+void clear_collision_dispatch_pending(void);
+
+/* Target 0x001FC930. */
+void set_collision_state_bit_1(void)
+{
+    uint32_t *state = D_004D27EC;
+    *state &= ~2u;
+    *state |= 2u;
+}
+
+/* Target 0x001FC950. */
+void clear_collision_state_bit_0(void);
+
+/* Target 0x001FC970. */
+void set_collision_state_bit_0(void);
+
+/* Target 0x001FC990. */
+void set_collision_state_word_001FC990(uint16_t value);
+
+/* Target 0x001FC9A0. */
+uint32_t get_collision_state_word_001FC9A0(void);
+
+/* Target 0x001FC9B0 is a tail-call wrapper; forward the lookup result. */
+uint32_t touch_collision_resource_key_7f(void);
+
+/* Target 0x001FC9C0. Bit zero selects resource lookup or the scene state table. */
+uint32_t get_collision_mode_dependent_scene_value(void);
+
+/* Target 0x001FD520 (2004 release). The third argument selects the query-result branch. */
+int32_t dispatch_collision_surface_event(int32_t group_id,
+                                         CollisionSurfaceEvent *event,
+                                         int32_t *result_index);

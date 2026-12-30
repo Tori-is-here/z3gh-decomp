@@ -88,7 +88,7 @@ typedef char CharacterAnimationControllerState_selector_offset_check[
         ? 1 : -1];
 
 #ifndef DBZ3_ADDR_CHARACTER_ANIMATION_CONTROLLER_STATES
-#define DBZ3_ADDR_CHARACTER_ANIMATION_CONTROLLER_STATES 0x0058bbb0u
+#define DBZ3_ADDR_CHARACTER_ANIMATION_CONTROLLER_STATES 0x00541920u
 #endif
 
 #define character_animation_controller_state(index) \

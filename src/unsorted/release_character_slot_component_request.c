@@ -83,7 +83,7 @@ void release_character_slot_component_request(void *character_state, int32_t slo
 void release_character_render_component_requests(void *character_state);
 
 
-/* Target 0x001C8E60 (2004 release). Release each active character's render-component
+/* Target 0x001CA0E0. Release each active character's render-component
  * requests using the shared render-record stride. */
 void release_active_character_render_component_requests(void);
 

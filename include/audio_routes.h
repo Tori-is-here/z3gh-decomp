@@ -10,13 +10,13 @@ typedef struct AudioRouteRecord {
     int32_t last_applied_level;     /* +0x0c, 0.1 dB-style units */
 } AudioRouteRecord;
 
-#define AUDIO_ROUTE_COUNT (*(volatile int8_t *)(uintptr_t)0x00470204u)
-#define AUDIO_ROUTE_GLOBAL_GAIN (*(volatile float *)(uintptr_t)0x00470200u)
-#define AUDIO_ROUTE_TABLE (*(AudioRouteRecord **)(uintptr_t)0x0047020cu)
-#define AUDIO_ROUTE_BUFFER_TABLE (*(void ***)(uintptr_t)0x00470210u)
-#define AUDIO_ROUTE_ORDER_LENGTH (*(volatile int32_t *)(uintptr_t)0x0047021cu)
-#define AUDIO_ROUTE_ORDER (*(int8_t **)(uintptr_t)0x00470214u)
-#define AUDIO_ROUTE_ENABLED (*(uint8_t **)(uintptr_t)0x00470218u)
+#define AUDIO_ROUTE_COUNT (*(volatile int8_t *)(uintptr_t)0x00427E84u)
+#define AUDIO_ROUTE_GLOBAL_GAIN (*(volatile float *)(uintptr_t)0x00427E80u)
+#define AUDIO_ROUTE_TABLE (*(AudioRouteRecord **)(uintptr_t)0x00427E8Cu)
+#define AUDIO_ROUTE_BUFFER_TABLE (*(void ***)(uintptr_t)0x00427E90u)
+#define AUDIO_ROUTE_ORDER_LENGTH (*(volatile int32_t *)(uintptr_t)0x00427E9Cu)
+#define AUDIO_ROUTE_ORDER (*(int8_t **)(uintptr_t)0x00427E94u)
+#define AUDIO_ROUTE_ENABLED (*(uint8_t **)(uintptr_t)0x00427E98u)
 
 /* Symbolic data references for sources intended to emit GP-relative access. */
 extern AudioRouteRecord *g_audio_route_table_00427E8C;

@@ -51,7 +51,7 @@ int collision_sphere_contact_from_overlap(
     const CollisionSphereContactRecord *second);
 
 
-/* Target 0x001FD180 (2004 release). Compare two float4 centers in XZ only, then compare the
+/* Target 0x001FFF40. Compare two float4 centers in XZ only, then compare the
  * squared distance directly against the sum of their +0x14 bounds. */
 int collision_sphere_bounds_overlap_xz(
     const CollisionSphereOverlapRecord *first,

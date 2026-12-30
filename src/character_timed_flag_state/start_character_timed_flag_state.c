@@ -13,7 +13,7 @@ void set_character_action_state_flags(void *character_state,
                                       uint32_t requested_flags);
 
 
-/* Target 0x001E3950 (2004 release). Tick an active timed state using the shared frame step. */
+/* Target 0x001E43A0. Tick an active timed state using the shared frame step. */
 void update_character_timed_flag_state(void *character_state);
 
 

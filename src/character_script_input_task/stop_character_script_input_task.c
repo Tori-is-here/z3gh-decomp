@@ -39,7 +39,7 @@ void start_character_script_input_task(void *character_state,
                                        int32_t callback_argument);
 
 
-/* Target 0x001D6C70 (2004 release). Dispatch the selected player-input callback while the
+/* Target 0x001D79D0. Dispatch the selected player-input callback while the
  * global input gate is clear. The table index and payload layout come from
  * the scheduler record; individual callback meanings remain unresolved. */
 void dispatch_character_script_input_task(void *task_record);

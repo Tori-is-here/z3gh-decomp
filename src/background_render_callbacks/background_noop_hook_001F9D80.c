@@ -46,15 +46,15 @@ void background_noop_hook_001F9D80(void)
 void background_after_draw_callback(void);
 
 
-/* Target 0x001F9360 (2004 release). */
+/* Target 0x001FC2C0. */
 void background_screen_effect_callback(void);
 
 
-/* Target 0x001F93C0 (2004 release). */
+/* Target 0x001FC330. */
 void background_translucent_draw_callback(void);
 
 
-/* Target 0x001F9600 (2004 release). */
+/* Target 0x001FC5A0. */
 void background_draw_callback(void);
 
 

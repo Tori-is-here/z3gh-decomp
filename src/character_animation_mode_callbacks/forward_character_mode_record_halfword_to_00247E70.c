@@ -5,7 +5,7 @@
 extern void FUN_old_00209530(void *task_record);
 extern void func_00244F20(uint32_t character_id, int32_t selector);
 extern void func_002457E0(uint32_t character_id, int32_t selector);
-extern void *FUN_old_00241600(uint32_t character_id);
+extern void *func_002458E0(uint32_t character_id);
 extern void func_00217620(int32_t signed_value, int32_t selector);
 extern void func_002461D0(uint32_t character_id, int32_t value);
 extern void func_002462C0(uint32_t character_id, int32_t value);

@@ -26,13 +26,13 @@ void dispatch_character_light_scene_callback(
     int32_t callback_index, int32_t selector, const void *setup_context);
 
 
-/* Target 0x001E57F0 (2004 release). Seed the shared config from the current scene and ask
+/* Target 0x001E6160. Seed the shared config from the current scene and ask
  * callback zero to initialize either the full entry span or entry zero. */
 void dispatch_character_light_scene_with_current_vector(
     int32_t initialize_all);
 
 
-/* Target 0x001E5870 (2004 release). Retire five fixed owner slots and clear both words of
+/* Target 0x001E61D0. Retire five fixed owner slots and clear both words of
  * each render-data entry after releasing the owner/transform pair. */
 void release_character_light_scene_owners(void);
 
