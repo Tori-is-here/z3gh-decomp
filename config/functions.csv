@@ -4575,7 +4575,7 @@ address,size,name,code,status
 001CE8D0,88,reset_character_animation_event_from_command,game,matched
 001CE930,64,complete_character_animation_from_command,game,matched
 001CE970,52,func_001CE970,game,matched
-001CE9B0,80,func_001CE9B0,game,original
+001CE9B0,80,store_character_resource_selector_result,game,matched
 001CEA00,52,func_001CEA00,game,matched
 001CEA40,76,func_001CEA40,game,matched
 001CEA90,76,func_001CEA90,game,matched
@@ -4624,11 +4624,11 @@ address,size,name,code,status
 001CF960,108,func_001CF960,game,matched
 001CF9D0,812,func_001CF9D0,game,original
 001CFD00,184,apply_character_animation_state_parameter_script_action,game,matched
-001CFDC0,148,func_001CFDC0,game,original
-001CFE60,124,func_001CFE60,game,original
-001CFEE0,92,func_001CFEE0,game,original
+001CFDC0,148,set_character_animation_rotation_angles_script_action,game,matched
+001CFE60,124,set_character_animation_rotation_component_script_action,game,matched
+001CFEE0,92,set_character_animation_action_10_parameters,game,matched
 001CFF40,124,set_character_animation_state_11_direction_script_action,game,matched
-001CFFC0,64,func_001CFFC0,game,original
+001CFFC0,64,dispatch_character_state_action_zero_script_action,game,matched
 001D0000,108,apply_character_animation_constraint_mode_2_and_heading,game,matched
 001D0070,92,set_character_animation_transform_flags_from_command,game,matched
 001D00D0,416,func_001D00D0,game,original
