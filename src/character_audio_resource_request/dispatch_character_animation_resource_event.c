@@ -244,7 +244,7 @@ typedef struct Game {
     char pad8AB4[0xEC3];
     s8 f9977;
 } Game;
-extern Game *g_render_data_base;
+extern Game *D_00428160;
 extern s32 func_00145710(void *);
 extern void reset_character_audio_resource_request_state(void *);
 void reset_character_animation_track_selection(Fighter *c);
@@ -260,7 +260,7 @@ void dispatch_character_animation_resource_event(Fighter *c, s32 a1) {
     s32 k;
     s32 *p;
 
-    s0 = (char *)g_render_data_base + ((c->f1350 + 3) << 5) + 0x5C4;
+    s0 = (char *)D_00428160 + ((c->f1350 + 3) << 5) + 0x5C4;
     s1 = c->fB9C;
     k = c->fBA8;
     if (c->fBA4 != k) {

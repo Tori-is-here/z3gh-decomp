@@ -13,10 +13,10 @@ int32_t query_character_script_input_low_mask(void *character_state);
 /* Target 0x001E94F0. */
 int32_t query_character_script_input_roll(void *character_state);
 
-/* Target 0x001E89B0 (2004 release). The observed gate paths all return zero. */
+/* Target 0x001E93C0. The observed gate paths all return zero. */
 int32_t query_character_script_input_disabled_a(void *character_state);
 
-/* Target 0x001E89F0 (2004 release). The observed gate paths all return zero. */
+/* Target 0x001E9400. The observed gate paths all return zero. */
 int32_t query_character_script_input_disabled_b(void *character_state);
 
 /* Target 0x001E9160. The range evaluator at 0x00233850 (2004 release) remains separate. */

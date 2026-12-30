@@ -2,7 +2,7 @@
 
 s32 test_character_animation_event_condition();
 extern s16 D_004208A0[];
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001CC7A0(void *arg0, s32 *arg1)
 {
@@ -11,7 +11,7 @@ s32 func_001CC7A0(void *arg0, s32 *arg1)
   s16 *new_var2;
   s32 var_v1;
 
-  temp_s2 = *((u8 **) (((s8 *) g_render_data_base) + 0x8974));
+  temp_s2 = *((u8 **) (((s8 *) D_00428160) + 0x8974));
   *arg1 = -1;
   var_s1 = &(*(new_var2 = D_004208A0));
   var_v1 = *new_var2;

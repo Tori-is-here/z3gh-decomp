@@ -3,7 +3,7 @@
 M2C_UNK dispatch_registered_resource_format();
 s32 get_resource_header_entry();
 M2C_UNK release_file_request();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_001B15B0(void)
 {
@@ -13,8 +13,8 @@ void func_001B15B0(void)
     s32 *new_var;
     unsigned char new_var2;
     u8 *var_s1;
-    temp_s1 = *((void **)(g_render_data_base + 0x82C));
-    new_var3 = g_render_data_base;
+    temp_s1 = *((void **)(D_00428160 + 0x82C));
+    new_var3 = D_00428160;
     temp_s0 = new_var3 + 0x810;
     if (temp_s1 != 0) {
         s32 var_s2;

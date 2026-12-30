@@ -142,7 +142,7 @@ extern char D_00426F88[];
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0042803C;
 extern f32 D_004960CC[];
 extern s16 D_004960B4[];
@@ -300,7 +300,7 @@ void func_002F6840(Task *t)
       D_00428300 = (n = 0x2000);
       D_004282FC = 0;
       set_resource_translation_context(v, n);
-      g_mode_render_context_reset_word_00427EB8 = 0;
+      D_00427EB8 = 0;
     }
     w->f10 = build_render_node_from_source(w->model->obj[0], 0.0f);
     sample_render_track_c_from_segment_chain(w->model->f1C[9], pos, -1, 0.0f);

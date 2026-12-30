@@ -18,7 +18,7 @@ void push_render_state_mask(s32,s32);
 void pop_render_state_record(void);
 void pop_render_state_mask(void);
 void set_resource_translation_context(s32,s32);
-extern s32 g_mode_render_context_reset_word_00427EB8,D_004282F8,D_004282FC,D_00428300;
+extern s32 D_00427EB8,D_004282F8,D_004282FC,D_00428300;
 extern float D_0042803C;
 void func_00268370(Object *arg0){
  u8 *nodes[3]={0};
@@ -34,7 +34,7 @@ void func_00268370(Object *arg0){
  nodes[0]=arg0->nodes[0];nodes[1]=arg0->nodes[1];nodes[2]=arg0->nodes[2];
  context=arg0->context;
  D_004282F8=context;D_00428300=0x1000;D_004282FC=0;
- set_resource_translation_context(context,0x1000);g_mode_render_context_reset_word_00427EB8=0;
+ set_resource_translation_context(context,0x1000);D_00427EB8=0;
  for(i=0;i<arg0->count;i++){
  node=nodes[i];load_default_render_state_record(&state);
  if(!node)switch(i){

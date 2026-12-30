@@ -16,8 +16,8 @@ void set_resource_translation_context(s32, s32);
 extern s16 D_00421FB2[];
 extern void (*D_00422120[])(State *);
 extern u8 *D_00427A04;
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 extern s32 D_004282F8, D_004282FC, D_00428300;
 extern f32 D_00428304;
 extern s32 D_00428320;
@@ -33,7 +33,7 @@ void func_0023C130(u8 *arg0) {
     u8 *p;
     base = D_00427A04;
     s = (State *)(arg0 + 0x30);
-    if (*(s32 *)(g_render_data_base + 0x892C) != 0) return;
+    if (*(s32 *)(D_00428160 + 0x892C) != 0) return;
     cb = D_00422120[s->index];
     if (cb) { cb(s); return; }
     if (s->limit == -1.0f) return;
@@ -49,7 +49,7 @@ void func_0023C130(u8 *arg0) {
         D_00428300 = b;
         D_004282FC = 0;
         set_resource_translation_context(a,b);
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         push_render_state_record(0);
         load_default_render_state_record(0);
         advance_render_animation_node(s->node, 1.0f);

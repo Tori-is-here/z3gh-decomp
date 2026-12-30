@@ -20,9 +20,9 @@ typedef struct SceneState {
     u8 pad400[0x40];
     s32 mode;
 } SceneState;
-extern SceneState *D_00428500;
+extern SceneState *g_mode_reset_word_00428500;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 
 extern void push_render_state_record(const RenderStateRecord *);
 extern void pop_render_state_record(void);
@@ -56,7 +56,7 @@ static inline void render_node(SceneState *state, RenderRecordNode *node, const 
     D_004282FC = 0;
     D_00428300 = 0;
     set_resource_translation_context(resource, 0);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     advance_render_animation_node(node, 1.0f);
     pop_render_state_record();
     restore_position(node, restore);
@@ -78,7 +78,7 @@ void func_002DDE70(void)
     SceneDisplaySettings *display = &D_00496098;
     SceneState *scene;
     RenderRecordNode *node;
-    scene = D_00428500;
+    scene = g_mode_reset_word_00428500;
     {
         u8 *dst = (u8 *)(&c);
         const u8 *src = scene->vector_3e0;
@@ -92,7 +92,7 @@ void func_002DDE70(void)
     func_002DD890(&a, &c);
     b.w = c.w;
     node = scene->node;
-    render_node(D_00428500, node, &a.x, (const u8 *)(&c));
+    render_node(g_mode_reset_word_00428500, node, &a.x, (const u8 *)(&c));
     if (display->index == 0)
         func_002DDD40((const u8 *)(&c), (const u8 *)(&b));
     else

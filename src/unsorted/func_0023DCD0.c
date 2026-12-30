@@ -8,7 +8,7 @@ M2C_UNK pop_render_state_record();
 M2C_UNK push_render_state_record();
 M2C_UNK set_resource_translation_context();
 extern u8 *D_00427A04;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -25,7 +25,7 @@ void func_0023DCD0(u8 *arg0, u32 arg1)
   D_00428300 = 0x04010000;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0, 0x04010000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   push_render_state_record(0);
   new_var2 = (s8 *) arg0;
   load_default_render_state_record(0);

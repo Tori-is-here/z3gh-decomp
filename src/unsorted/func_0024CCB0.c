@@ -6,7 +6,7 @@ typedef struct {u8 pad0[0x10];f32 vec[4];u8 pad20[0x30];s16 flags,selector,w54,w
 typedef struct {u8 pad0[0x10];Actor *actor;s16 group,command;u8 tail[8];} ModeCommand;
 typedef struct {u8 pad0[0x10];Actor *actor;u8 pad14[0x14];s16 lookup,resource,flags,effect;} AtrRequest;
 extern ScriptTable *D_00427A60;
-extern u8 *D_00427A5C,*g_render_data_base;
+extern u8 *D_00427A5C,*D_00428160;
 extern s32 func_002119D0(void);
 extern void *memset_00125858(void *,s32,u32);
 extern void prepare_shot_resource_message(void *),dispatch_character_shot_resource_operation(s32,void *);
@@ -32,7 +32,7 @@ void func_0024CCB0(s32 index,Actor *actor,s32 event) {
         message.w94=entry->w52;message.w96=entry->w54;message.w98=entry->w56;message.w9A=entry->w58;
         message.w9E=entry->w5A;message.wA0=entry->w5C;message.wA2=entry->w5E;message.wA4=entry->w60;message.wA6=entry->w62;message.wAA=entry->w64;
         message.actor=actor;message.w90=(s16)func_002119D0();message.f80=entry->f78;message.index=index;
-        {s32 mode=g_render_data_base?*(s16 *)(g_render_data_base+0x8984):0;u8 *banks;
+        {s32 mode=D_00428160?*(s16 *)(D_00428160+0x8984):0;u8 *banks;
         if(mode&&(banks=D_00427A5C,*(s16 *)(banks+0x914))) message.word78=*(s32 *)(banks+0x910);
         else message.word78=entry->word80;}
         message.event=event;message.word7C=entry->wordA4;message.f84=entry->f84;message.word70=entry->word7C;

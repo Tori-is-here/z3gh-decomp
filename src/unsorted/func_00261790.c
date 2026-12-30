@@ -5,7 +5,7 @@ s32 func_0020CDB0();
 M2C_UNK func_0020CE20();
 M2C_UNK retire_tcb_record();
 extern s8 D_00428074;
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void func_00261790(void *arg0)
 {
@@ -14,9 +14,9 @@ void func_00261790(void *arg0)
   s32 var_v0;
   void *temp_s0;
   temp_s0 = ((u8 *) arg0) + 0x30;
-  if (g_render_data_base != ((void *) 0))
+  if (D_00428160 != ((void *) 0))
   {
-    var_v0 = *((s32 *) (((s8 *) g_render_data_base) + 0x892C));
+    var_v0 = *((s32 *) (((s8 *) D_00428160) + 0x892C));
   }
   else
   {
@@ -25,9 +25,9 @@ void func_00261790(void *arg0)
   new_var = (s8 *) temp_s0;
   if ((var_v0 == 0) && ((*((f32 *) (new_var + 8))) != (-1.0f)))
   {
-    if (g_render_data_base != ((void *) 0))
+    if (D_00428160 != ((void *) 0))
     {
-      var_f1 = *((f32 *) (((s8 *) g_render_data_base) + 0x8930));
+      var_f1 = *((f32 *) (((s8 *) D_00428160) + 0x8930));
     }
     else
     {

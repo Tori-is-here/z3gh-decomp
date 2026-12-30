@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 /*
- * Dimps' amSofdec playback record. The 0x108-byte stride and accessed
+ * Dimps' amSofdec playback record. The 0x110-byte stride and accessed
  * offsets are established by 0x00142670 (2004 release) and neighboring slot routines;
  * unnamed regions remain opaque.
  */
@@ -31,7 +31,7 @@ typedef struct SofdecPlaybackSlot {
     uint32_t tile_rows;                  /* +0x4C */
     uint8_t unknown_50_7f[0x30];
     uint32_t frame_output_word_80;      /* +0x80 */
-    char movie_path[0x84];              /* +0x84, copied by mw_strcpy */
+    char movie_path[0x8C];              /* +0x84, copied by mw_strcpy */
 } SofdecPlaybackSlot;
 
 typedef struct SofdecPlayerCreateOptions {

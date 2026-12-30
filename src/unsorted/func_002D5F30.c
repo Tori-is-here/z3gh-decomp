@@ -6,19 +6,19 @@ s32 push_vu_register_state(const void *);
 void queue_zbuf_register_update(u32,u32);
 void set_resource_translation_context(const void *,u32);
 void transform_four_vectors_with_two_global_matrices(const void *);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 extern u8 D_004346C0[];
 typedef struct SceneDrawPayload { void *resource_header; void *descriptor; } SceneDrawPayload;
 void func_002D5F30(u8 *arg0)
 {
     SceneDrawPayload *payload;
     const u8 *matrix;
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     payload = (SceneDrawPayload *)(arg0 + 0x30);
     set_resource_translation_context(payload->resource_header, 0x02003000u);
     push_vu_register_state(0);
-    matrix = g_render_data_base + 0x60;
+    matrix = D_00428160 + 0x60;
     /* VU0 macro code */
 asm volatile {
 lqc2 vf28, 0(matrix)

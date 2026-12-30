@@ -10,8 +10,8 @@ void set_descriptor_context_pointer(void *);
 void set_resource_translation_context(u8 *, s32);
 typedef union { s128 value; f32 lanes[4]; } Vec;
 extern Vec D_00404760[];
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 
 void func_00214580(u8 *arg0)
 {
@@ -30,7 +30,7 @@ void func_00214580(u8 *arg0)
   temp_s0 = arg0 + 0x20;
   if (*((s32 *) (arg0 + 0x10)))
   {
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     temp_a0 = *((u8 **) (temp_s0 + 0x20));
     if (temp_a0)
     {
@@ -41,12 +41,12 @@ void func_00214580(u8 *arg0)
     {
       set_descriptor_context_pointer(temp_a0);
     }
-    owner = g_render_data_base;
+    owner = D_00428160;
     gate = owner != 0 ? *(const s32 *)(owner + 0x892c) : 0;
     if (gate == 0)
     {
       u8 *src;
-      (void)scale_normalize_xyz_copy_and_return_length(*(f32 *)(temp_s0 + 0x30), sp50.lanes, (const f32 *)(temp_s0 + 0x10));
+      (void)scale_normalize_xyz_copy_and_return_length(sp50.lanes, (const f32 *)(temp_s0 + 0x10), *(f32 *)(temp_s0 + 0x30));
       src = (u8 *) (&sp50);
       /* VU0 macro code */
 asm volatile {

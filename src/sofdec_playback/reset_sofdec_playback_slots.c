@@ -18,7 +18,7 @@ typedef struct Slot {
     signed char c;
     char rest[0xFA];
 } Slot;
-extern Slot D_004360A0[];
+extern Slot sofdec_playback_slots[];
 extern signed char D_00427F98[1];
 extern int D_00427F9C;
 extern void release_pool_block(void *);
@@ -27,7 +27,7 @@ void reset_sofdec_playback_slots(void)
     int i;
     volatile Slot *s;
     i = 0;
-    s = D_004360A0;
+    s = sofdec_playback_slots;
     for (; i <= 0; i++, s++) {
         if (s->obj != 0) {
             s->obj->vt->f1C(s->obj);

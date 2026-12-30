@@ -24,7 +24,7 @@ extern void set_resource_translation_context(u8 *, s32);
 extern void dispatch_descriptor_record_phase_callbacks(u8 *);
 extern void func_0020C300(void);
 
-extern u8 * g_render_data_base;
+extern u8 * D_00428160;
 extern void func_0020C410(const f32 *);
 typedef struct EffectRecord EffectRecord;
 extern void func_0020C220(EffectRecord *, const u128 *, s32);
@@ -56,10 +56,10 @@ void func_002544B0(EffectDrawRecord *effect)
     }
     if (effect->record) {
         push_vu_register_state(0);
-        vu_load_transform(g_render_data_base + 0x60);
+        vu_load_transform(D_00428160 + 0x60);
         {
             const EffectVec *position = &effect->position;
-            vu_subtract(&delta, (void *)(*((const EffectVec **)(g_render_data_base + 0x264))), (void *)position);
+            vu_subtract(&delta, (void *)(*((const EffectVec **)(D_00428160 + 0x264))), (void *)position);
         }
         func_0020C410(delta.lanes);
         copy_vu_matrix_stack_top_or_load(0);

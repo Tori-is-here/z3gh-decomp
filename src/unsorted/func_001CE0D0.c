@@ -13,7 +13,7 @@ typedef float f32;
 #endif
 #endif
 typedef struct Big { char pad[0x8974]; void *tbl[2]; } Big;
-extern Big *g_render_data_base;
+extern Big *D_00428160;
 typedef struct Arg { char pad[0x2c]; int *p; } Arg;
 extern void func_001AA3A0(int, void *);
 extern void apply_character_animation_constraint_transform(void *, int);
@@ -51,7 +51,7 @@ int func_001CE0D0(void *unused, Arg *a) {
     f32 w = p[3];
     f32 u = p[4];
     f32 t = p[5];
-    char *f = (char *)g_render_data_base->tbl[0];
+    char *f = (char *)D_00428160->tbl[0];
     s32 hi;
     s32 lo;
     memset_00125858(&buf, 0, 0x50);

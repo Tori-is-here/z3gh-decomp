@@ -10,8 +10,8 @@ s32 push_vu_register_state(const void *);
 float scale_normalize_xyz_copy_and_return_length(float, float *, const float *);
 void set_descriptor_context_pointer(void *);
 void set_resource_translation_context(u8 *, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 * g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 * D_00428160;
 
 void func_00214670(u8 *arg0)
 {
@@ -24,7 +24,7 @@ void func_00214670(u8 *arg0)
     u8 *temp_s0;
     temp_s0 = arg0 + 0x20;
     if (*((s32 *)((new_var = (s8 *)arg0) + 0x10)) != 0) {
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         temp_a0 = *((u8 **)(temp_s0 + 0x20));
         if (temp_a0 != 0) {
             set_resource_translation_context(temp_a0, *((s32 *)(temp_s0 + 0x28)));
@@ -35,17 +35,17 @@ void func_00214670(u8 *arg0)
         }
         push_vu_register_state(0);
         {
-            u8 *vu_ptr0 = g_render_data_base + 0x60;
+            u8 *vu_ptr0 = D_00428160 + 0x60;
             vu_load_transform(vu_ptr0);
         }
         {
             u8 *vu_ptr0;
-            vu_ptr0 = *((u8 **)(g_render_data_base + 0x264));
+            vu_ptr0 = *((u8 **)(D_00428160 + 0x264));
             vu_subtract(&storage30, vu_ptr0, temp_s0);
         }
         func_0020C410(&storage30);
-        if (g_render_data_base != 0) {
-            var_v0 = *((const s32 *)(g_render_data_base + 0x892c));
+        if (D_00428160 != 0) {
+            var_v0 = *((const s32 *)(D_00428160 + 0x892c));
         } else {
             var_v0 = 0;
         }

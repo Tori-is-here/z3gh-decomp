@@ -18,7 +18,7 @@ typedef struct CharacterPlayThreadTask {
     int32_t requested_track;       /* +0x40 */
 } CharacterPlayThreadTask;
 
-/* Target 0x001CE610 (2004 release). Register a delayed animation-track request from the
+/* Target 0x001CF680. Register a delayed animation-track request from the
  * script's four-word argument block. The request fires on the first
  * unpaused frame whose accumulated frame delta reaches its duration. */
 uint32_t register_character_play_thread_script_action(
@@ -82,7 +82,7 @@ uint32_t store_character_resource_selector_result(
     uint64_t unused_action_state, ScriptVmContext *context);
 
 
-extern CharacterScriptRuntimeContext *g_render_data_base;
+extern CharacterScriptRuntimeContext *D_00428160;
 /* Target 0x001CF2A0. Request a meta-control transition on the selected
  * character animation subrecord. */
 uint32_t register_character_meta_control_script_action(uint64_t unused_action_state, ScriptVmContext *context)
@@ -97,7 +97,7 @@ uint32_t register_character_meta_control_script_action(uint64_t unused_action_st
   value = arguments[0];
   index[0] = arguments[2] * 4;
   subrecord = arguments[1];
-  character_state = *(uint8_t **)((uint8_t *)(index[0] + (uintptr_t)g_render_data_base) + 0x8974);
+  character_state = *(uint8_t **)((uint8_t *)(index[0] + (uintptr_t)D_00428160) + 0x8974);
   animation_state = character_state + subrecord * 0x680u + 0x650u;
   if (subrecord == 0)
   {

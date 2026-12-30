@@ -17,9 +17,9 @@ typedef struct SceneState {
     SceneCallback post_draw;
 } SceneState;
 
-extern SceneState *D_00428500;
+extern SceneState *g_mode_reset_word_00428500;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 
 extern void push_render_state_record(const RenderStateRecord *);
 extern void pop_render_state_record(void);
@@ -53,7 +53,7 @@ static inline void render_node(SceneState *state, RenderRecordNode *node, const 
     D_004282FC = 0;
     D_00428300 = 0;
     set_resource_translation_context(resource, 0);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     advance_render_animation_node(node, 1.0f);
     pop_render_state_record();
     restore_position(node, restore);
@@ -65,12 +65,12 @@ void func_002DE930(void);
 
 void func_002DED40(void)
 {
-    SceneState *saved_scene = D_00428500;
+    SceneState *saved_scene = g_mode_reset_word_00428500;
     RenderRecordNode *node;
     SceneCallback tail;
     func_002DE930();
-    node = D_00428500->node_at_2b0;
-    render_node(D_00428500, node, 0, 0);
+    node = g_mode_reset_word_00428500->node_at_2b0;
+    render_node(g_mode_reset_word_00428500, node, 0, 0);
     tail = saved_scene->post_draw;
     if (tail != 0) {
         tail();

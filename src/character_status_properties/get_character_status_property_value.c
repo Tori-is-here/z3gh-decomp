@@ -1,12 +1,12 @@
 #include "m2c_prelude.h"
 
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s16 get_character_status_property_value(void *arg0, s32 arg1)
 {
   s32 var_a0;
   s32 new_var;
-  new_var = g_render_data_base;
+  new_var = D_00428160;
   if ((*((s8 *) (((s8 *) arg0) + 0x2015))) != 0)
   {
     var_a0 = *((s32 *) (((s8 *) (*((void **) (((s8 *) arg0) + 0x1358)))) + 0x1350));

@@ -5,7 +5,7 @@ typedef struct PanelCoordinates {
     f32 y, x;
 } PanelCoordinates;
 
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern u8 *D_00543278[];
 extern s32 func_0025F450(u32);
 
@@ -14,7 +14,7 @@ s32 func_0025F900(void *unused, u8 *message)
     const s32 *packet = *(const s32 **)(message + 0x2c);
     s32 x;
     s32 y;
-    const u8 *work = *(const u8 **)((const u8 *)g_render_data_base + 0x8974);
+    const u8 *work = *(const u8 **)((const u8 *)D_00428160 + 0x8974);
     PanelCoordinates *panel;
     x = packet[0];
     y = packet[1];

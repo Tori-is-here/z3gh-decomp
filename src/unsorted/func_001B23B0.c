@@ -1,15 +1,15 @@
 #include "m2c_prelude.h"
 #include "task_callback.h"
 
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern void func_001B2360();
 
 void func_001B23B0(void *arg0)
 {
     void *temp_v1;
     s8 *new_var;
-    temp_v1 = *((void **)(((s8 *)g_render_data_base) + 0x89b0));
-    new_var = g_render_data_base;
+    temp_v1 = *((void **)(((s8 *)D_00428160) + 0x89b0));
+    new_var = D_00428160;
     if (temp_v1 == 0 || *((s16 *)(((s8 *)temp_v1) + 4)) != 3) {
         return;
     }

@@ -23,7 +23,7 @@ void *memset_00125858(void *, s32, s32);
 void process_atr_track_records(Record *);
 void *register_tcb(void (*)(), s32, s32, s32, s32, void *);
 extern s32 D_004279D4;
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 extern u8 D_00421318[];
 extern void func_00218E00();
 
@@ -39,7 +39,7 @@ void func_00219200(Args *arg0)
     if (temp_v0 != 0) {
         memset_00125858(&sp40, 0, 0x30);
         index = arg0->field10;
-        new_var = (void *)(g_render_data_base + index * 0x2030 + 0x830);
+        new_var = (void *)(D_00428160 + index * 0x2030 + 0x830);
         sp40.field2E = 0x400;
         sp40.field2C |= -0x8000;
         sp40.field10 = new_var;

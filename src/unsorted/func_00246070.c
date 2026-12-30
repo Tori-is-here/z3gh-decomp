@@ -2,7 +2,7 @@
 
 u8 *func_00244F20(s32, s32);
 extern s32 D_00427A54;
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 extern s32 D_0040AFB0[];
 
 void func_00246070(s32 arg0)
@@ -17,7 +17,7 @@ void func_00246070(s32 arg0)
     s32 *table;
     u8 *walk;
     s32 value;
-    base = g_render_data_base + arg0 * 0x2030 + 0x830;
+    base = D_00428160 + arg0 * 0x2030 + 0x830;
     obj = (u8 *)(D_00427A54 + (arg0 << 7));
     p0 = func_00244F20(arg0, 0);
     p1 = func_00244F20(arg0, 1);

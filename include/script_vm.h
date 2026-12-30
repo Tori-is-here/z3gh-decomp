@@ -9,7 +9,7 @@
 /* Probable shared math-runtime aliases; addresses remain linker-controlled. */
 /* Existing powf-like wrapper at 0x0011F610 (tail-calls 0x0011CBA0 (2004 release)). */
 float script_vm_powf_like(float base, float exponent);
-/* Target routines: sinf 0x0011F4C0 (2004 release), cosf 0x0011F220 (2004 release), tanf 0x0011F508. */
+/* Target routines: sinf 0x0011F420, cosf 0x0011F220 (2004 release), tanf 0x0011F508. */
 float script_vm_sinf(float radians);
 float script_vm_cosf(float radians);
 float script_vm_tanf(float radians);
@@ -311,7 +311,7 @@ uint32_t store_script_stack_word_to_global_002577A0(
 uint32_t handle_script_register_global_action(uint32_t *slot_address_field,
                                               ScriptVmContext *context,
                                               uint8_t **pc);
-uint32_t script_audio_route_state_probe(const uint32_t *record_fields);
+uint32_t script_audio_route_state_probe(uint32_t *record_fields);
 void store_global_word_0024C9C0(uint32_t value);
 void register_script_global_action(void);
 void cleanup_script_global_action_context(void *callback_context);

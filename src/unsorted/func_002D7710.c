@@ -14,7 +14,7 @@ typedef float f32;
 #endif
 #endif
 extern u8 D_00576764[];
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern f32 D_00427D60;
 extern f32 distance_between_xyz_points(s32, s32);
 extern u8 D_00576758[];
@@ -33,7 +33,7 @@ s32 func_002D7710(u8 *s0) {
     *(s32 *)(s0 + 8) = 3;
     *(s32 *)(s0 + 0xC) = 0;
     *(s32 *)(s0 + 0x10) = 0;
-    f0 = distance_between_xyz_points(*(s32 *)(g_render_data_base + 0x264), *(s32 *)(s0 + 4));
+    f0 = distance_between_xyz_points(*(s32 *)(D_00428160 + 0x264), *(s32 *)(s0 + 4));
     f0 = D_00427D60 / f0;
     f0 = (f0 > 1.0f) ? 1.0f : f0;
     *(f32 *)(s0 + 0x14) = f20 * f0;

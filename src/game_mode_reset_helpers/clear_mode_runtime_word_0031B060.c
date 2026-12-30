@@ -40,7 +40,7 @@ void clear_mode_runtime_word_002966F0(void);
 void clear_mode_runtime_word_002C5520(void);
 
 void clear_mode_runtime_word_0031B060(void) { g_mode_reset_word_00428578 = 0; }
-void clear_mode_runtime_word_old_00470934(void);
+void clear_mode_runtime_word_002EA1B0(void);
 
 void clear_mode_runtime_word_002CC290(void);
 

@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 extern s32 D_00427A04;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 find_character_animation_scale_key_index(s32 arg0)
 {
@@ -10,7 +10,7 @@ s32 find_character_animation_scale_key_index(s32 arg0)
   s32 var_v0;
   var_v0 = 0;
   new_var = D_00427A04;
-  if (0 < (*((s32 *) (((s8 *) g_render_data_base) + 0x8918))))
+  if (0 < (*((s32 *) (((s8 *) D_00428160) + 0x8918))))
   {
     loop_2:
     if ((*((s8 *) (((s8 *) (new_var + var_v0)) + 0xF20))) == (new_var2 = arg0))
@@ -19,7 +19,7 @@ s32 find_character_animation_scale_key_index(s32 arg0)
     }
 
     var_v0 += 1;
-    if (var_v0 >= (*((s32 *) (((s8 *) g_render_data_base) + 0x8918))))
+    if (var_v0 >= (*((s32 *) (((s8 *) D_00428160) + 0x8918))))
     {
       goto block_6;
     }

@@ -62,7 +62,7 @@ const uint32_t *get_render_float_quad_source(void)
     return D_0040D480;
 }
 
-/* Target 0x0029D4D0 (2004 release) copies a source vec4 or installs the vf0 default. */
+/* Target 0x002A3C90 copies a source vec4 or installs the vf0 default. */
 void set_render_float_quad_source(const uint32_t source[4]);
 
 
@@ -93,7 +93,7 @@ const float (*get_active_render_direction_pair(void))[4]
 void update_derived_render_direction(const float source_vector[4]);
 
 
-/* Targets 0x0029D660 (2004 release) and 0x002A3E50 write/read this VU vec4 state. */
+/* Targets 0x002A3E20 and 0x002A3E50 write/read this VU vec4 state. */
 void set_shared_render_aux_vector(const float source_vector[4]);
 
 

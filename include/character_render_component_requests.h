@@ -24,7 +24,7 @@ typedef char CharacterRenderComponentRequestSlot_ready_must_be_at_0x18[
         ? 1 : -1];
 
 /* Twenty-byte per-slot setup record at character state +0x1d14. Only the
- * fields written by 0x001C8A50 (2004 release) are named; the table pointer is selected from
+ * fields written by 0x001C9CC0 are named; the table pointer is selected from
  * a signed halfword in g_animation_variant_definition_data. */
 typedef struct CharacterRenderSlotMetadata {
     uint16_t unknown_00;
@@ -61,7 +61,7 @@ typedef char CharacterRenderVariantSelectionRecord_selector_16_must_be_at_16[
     (offsetof(CharacterRenderVariantSelectionRecord, slot_selector_16) == 0x16)
         ? 1 : -1];
 
-/* Pointer table at ELF address 0x00428ab0 (2004 release), used by the slot setup path. */
+/* Pointer table at ELF address 0x003E0B20, used by the slot setup path. */
 extern void *const g_character_render_resource_view_table[];
 
 void update_character_slot_component_request(void *character_state,

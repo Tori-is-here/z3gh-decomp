@@ -31,7 +31,7 @@ sqc2 vf1, 0(delta)
 }
           if (squared_length_xyz(sp70) <= (*((f32 *) (sphere + 0x34))))
           {
-            scale_normalize_xyz_copy_and_return_length(*(f32 *)(sphere + 0x30), sp70, sp70);
+            scale_normalize_xyz_copy_and_return_length(sp70, sp70, *(f32 *)(sphere + 0x30));
             {
               u8 *delta = (u8 *) (&sp70);
               /* VU0 macro code */
@@ -43,7 +43,7 @@ sqc2 vf1, 0(sample)
 }
             }
             normalize_vector3_in_place(sp70);
-            scale_vector4(dot_product_xyz(sp70, (const f32 *)(sample + 0x40)), sp60, sp70);
+            scale_vector4(sp60, sp70, dot_product_xyz(sp70, (const f32 *)(sample + 0x40)));
             {
               u8 *velocity = sample + 0x40;
               u8 *scaled = (u8 *) (&sp60);

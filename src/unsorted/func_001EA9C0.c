@@ -4,7 +4,7 @@ s32 * get_character_slot_resource_address_plus_0x24(s32);
 s32 * get_scene_resource_file_id_for_row(s32);
 s32 queue_file_read_by_id(s32, s32, s32);
 void set_character_resource_file_mode(s32);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 typedef struct {
   s32 id;
@@ -19,7 +19,7 @@ typedef struct { u8 pad[0x290]; Ent ents[4]; } Big;
 
 s32 func_001EA9C0(u8 *arg0)
 {
-  u8 *base = g_render_data_base;
+  u8 *base = D_00428160;
   Ent *e;
   s32 r;
   s32 i;

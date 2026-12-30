@@ -5,7 +5,7 @@ void collect_and_render_records_for_node(s32);
 void pop_render_state_record(void);
 void push_render_state_record(s32);
 void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern u8 *g_mode_reset_word_004284DC;
 void func_002C2C80(void)
 {
@@ -26,7 +26,7 @@ void func_002C2C80(void)
   D_00428300 = 0x600000;
   D_004282FC = 0;
   set_resource_translation_context(resource, 0x600000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   node = *((s32 *) (g_mode_reset_word_004284DC + 0x1BC));
   advance_render_animation_node(node, 1.0f);
   pos[2] = 0.0f;

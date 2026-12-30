@@ -10,7 +10,7 @@ extern void pop_render_state_record(void);
 extern void push_render_state_mask(s32, s32);
 extern void push_render_state_record(Rec *);
 extern void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern void func_00267880(void *);
 
 void func_00267AE0(void *arg0)
@@ -26,7 +26,7 @@ void func_00267AE0(void *arg0)
   D_00428300 = 0x1000;
   D_004282FC = 0;
   set_resource_translation_context(a, 0x1000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   load_default_render_state_record(&r);
   r.c = 7000.0f;
   push_render_state_record(&r);
@@ -38,7 +38,7 @@ void func_00267AE0(void *arg0)
   D_00428300 = 0x1000;
   D_004282FC = 0;
   set_resource_translation_context(a, 0x1000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   if (s1) {
     advance_render_animation_node(s1, 1.0f);
     collect_render_queue_records(s1);

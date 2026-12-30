@@ -21,7 +21,7 @@ extern void func_00134800(uint32_t, uint32_t);
 extern void func_001347D0(uint32_t, uint32_t);
 extern void set_render_control_flag_0x80(uint32_t);
 extern void func_0012FD00(void);
-extern void FUN_old_001F64E0(void);
+extern void dispatch_record_word_14_when_0x8000_flag_set(void);
 
 extern uint8_t background_mode_byte(void);
 
@@ -66,6 +66,6 @@ void background_main_callback(void);
 void background_pre_draw_callback(void);
 
 
-/* Target 0x001F9420 (2004 release). The three byte loads use lbu; their following bltz
+/* Target 0x001FC3A0. The three byte loads use lbu; their following bltz
  * branches are unreachable, which explains Ghidra's discarded-block notes. */
 void background_post_draw_callback(void);

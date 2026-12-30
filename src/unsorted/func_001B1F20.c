@@ -3,7 +3,7 @@
 extern void set_render_animation_time_scale(f32);
 extern void thunk_FUN_002361f0_001EA290(void);
 extern void (*D_0041F980[])(void);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern f32 D_004D3468[], D_004D346C[];
 #define F32(p,o) (*(f32 *)((p)+(o)))
 #define S32(p,o) (*(s32 *)((p)+(o)))
@@ -11,7 +11,7 @@ extern f32 D_004D3468[], D_004D346C[];
 #define S8(p,o) (*(s8 *)((p)+(o)))
 void func_001B1F20(void)
 {
-    u8 *base = g_render_data_base;
+    u8 *base = D_00428160;
     s32 i;            /* controller ordinal */
     u8 *p;            /* current controller block */
     s32 count;        /* run-time controller count */
@@ -40,7 +40,7 @@ void func_001B1F20(void)
     F32(base,0x8930) = value * F32(base,0x8934);
     S8(base,0x8AF0) = 0;
     if (S16(base,0x7E2) == 3) {
-        state = S8(g_render_data_base,0x89B8);
+        state = S8(D_00428160,0x89B8);
         if (state != S8(base,0x8AF5)) {
             S8(base,0x8AF5) = state;
             thunk_FUN_002361f0_001EA290();

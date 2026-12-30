@@ -3,7 +3,7 @@
 extern void dispatch_character_action_callback(s32, void *);
 extern s32 test_character_animation_event_condition(void *, s32, s32);
 extern s16 D_004208A0[];
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern s32 D_00428168;
 extern s32 D_0042816C;
 extern void func_001B27F0();
@@ -20,7 +20,7 @@ s32 func_001CC680(void *arg0, s32 *arg1)
     void *temp_s0;
     Character *temp_s2;
     s16 *var_s1;
-    temp_s0 = g_render_data_base;
+    temp_s0 = D_00428160;
     temp_s2 = *(void **)((s8 *)temp_s0 + 0x8974);
     D_00428168 = -1;
     D_0042816C = 0;

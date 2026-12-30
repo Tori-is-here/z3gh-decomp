@@ -419,7 +419,7 @@ uint32_t yield_script_thread_if_route_state_not_3(
     record_index = *(const uint32_t *)(uintptr_t)context->registers[0][11];
     base = g_character_script_runtime_context_pointer_00428160;
     result = script_audio_route_state_probe(
-        (const uint32_t *)(uintptr_t)(base + (record_index << 5) + 0x5c4u));
+        (uint32_t *)(uintptr_t)(base + (record_index << 5) + 0x5c4u));
     return result ? 1u : 3u;
 }
 

@@ -3,7 +3,7 @@
 typedef struct Node Node;
 typedef void (*MenuHook)(void);
 typedef struct { u8 prefix[0x1C]; MenuHook callback; } MenuTask;
-extern void *D_00428500;
+extern void *g_mode_reset_word_00428500;
 void set_render_record_value(Node *, s32, f32);
 void func_002E3ED0(void), func_002DE7F0(void);
 void func_002E3BA0(void), func_002DE2A0(void);
@@ -19,7 +19,7 @@ void func_002E6640(void)
 {
     MenuHook mode = 0;
     MenuHook input = 0;
-    u8 *menu = D_00428500;
+    u8 *menu = g_mode_reset_word_00428500;
     s32 selected = *(s32 *)(menu + 0x3A8);
     *(f32 *)(menu + 0x3B4) = 0.0f;
     switch (selected) {

@@ -4,7 +4,7 @@ typedef struct SofdecSlot {
     u8 ** volatile object;
     u8 pad[0x10C];
 } SofdecSlot;
-extern SofdecSlot D_004360A0[];
+extern SofdecSlot sofdec_playback_slots[];
 
 s32 is_sofdec_playback_inactive_or_complete(s32 arg0)
 {
@@ -13,7 +13,7 @@ s32 is_sofdec_playback_inactive_or_complete(s32 arg0)
   s32 r;
   if (arg0 != (-1))
   {
-    slot = &D_004360A0[arg0];
+    slot = &sofdec_playback_slots[arg0];
     if (slot->object == 0)
     {
       return 1;
@@ -27,7 +27,7 @@ s32 is_sofdec_playback_inactive_or_complete(s32 arg0)
   else
   {
     i = 0;
-    slot = D_004360A0;
+    slot = sofdec_playback_slots;
     while (i <= 0)
     {
       if (slot->object != 0)

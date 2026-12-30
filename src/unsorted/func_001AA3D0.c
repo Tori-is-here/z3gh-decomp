@@ -5,14 +5,14 @@
 M2C_UNK memcpy_001256A0();
 M2C_UNK save_vu_matrix_and_load_optional();
 M2C_UNK transform_view_direction_and_accumulate();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_001AA3D0(void)
 {
     ViewTransformRecord sp30;
     u8 *temp_s0;
     u8 *temp_s1;
-    temp_s1 = g_render_data_base;
+    temp_s1 = D_00428160;
     temp_s0 = temp_s1 + 0xA0;
     save_vu_matrix_and_load_optional(0);
     memcpy_001256A0(&sp30, *((s32 *)(temp_s1 + 0x264)), 0x40);

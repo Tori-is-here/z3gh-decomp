@@ -19,12 +19,12 @@ typedef char dbz_size_check_Obj_001CBA50_a1_2C[1 - 2 * (sizeof(Obj_001CBA50_a1_2
 
 
 void set_character_audio_resource_gain(s32 arg0, f32 arg1);
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s32 func_001CD190(s32 arg0, Obj_001CBA50_a1 *arg1) {
     Obj_001CBA50_a1_2C *temp_a0;
 
     temp_a0 = arg1->unk_2C;
-    set_character_audio_resource_gain(g_render_data_base + (temp_a0->unk_4 << 5) + 0x5C4, temp_a0->unk_0);
+    set_character_audio_resource_gain(D_00428160 + (temp_a0->unk_4 << 5) + 0x5C4, temp_a0->unk_0);
     return 1;
 }

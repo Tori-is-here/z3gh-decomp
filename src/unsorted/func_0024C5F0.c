@@ -10,7 +10,7 @@ typedef struct MotionEffectState {
     u32 template_block;
 } MotionEffectState;
 
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern void *D_004D27C0[];
 extern void func_001F6BE0(u8 *);
 extern void func_001F6B60(void *);
@@ -20,7 +20,7 @@ void func_0024C5F0(void *record)
     MotionEffectState *effect = (MotionEffectState *)((u8 *)record + 0x30);
     const void *header = *(const void **)((u8 *)D_004D27C0[0] + 0x1c);
     if (header != 0) {
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         set_resource_translation_context(header, 0x02001000);
     }
     store_effect_template_block_index(effect->template_block);

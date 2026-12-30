@@ -28,7 +28,7 @@ typedef struct {
     f32 opacity, remaining;
 } RenderState;
 extern u8 *D_004282F8;
-extern u32 D_00428300,D_004282FC,g_mode_render_context_reset_word_00427EB8;
+extern u32 D_00428300,D_004282FC,D_00427EB8;
 extern f32 D_0042803C;
 extern void set_resource_translation_context(u8 *,s32);
 extern void advance_render_animation_node(RenderRecordNode *,f32);
@@ -44,7 +44,7 @@ void func_003165E0(tcb_record *task) {
     header=state->header;
     D_004282F8=header; D_00428300=0x2000; D_004282FC=0;
     set_resource_translation_context(header,0x2000);
-    g_mode_render_context_reset_word_00427EB8=0;
+    D_00427EB8=0;
     for(i=0;i<1;i++) {
         RenderRecordNode *node=nodes[i];
         if(node) { advance_render_animation_node(node,1.0f); collect_render_queue_records((u8 *)node); }

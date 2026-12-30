@@ -3,7 +3,7 @@
 extern s32 D_00427D54;
 extern s32 D_00427D58;
 extern s32 D_00427D5C;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern s32 D_00576750[];
 
 void func_002D7CD0(void)
@@ -13,7 +13,7 @@ void func_002D7CD0(void)
   s32 v;
 
   i = 0;
-  if (0 < *((s32 *) (((s8 *) g_render_data_base) + 0x8918)))
+  if (0 < *((s32 *) (((s8 *) D_00428160) + 0x8918)))
   {
     p = D_00576750;
     do
@@ -48,6 +48,6 @@ void func_002D7CD0(void)
       p += 10;
       i++;
     }
-    while (i < *((s32 *) (((s8 *) g_render_data_base) + 0x8918)));
+    while (i < *((s32 *) (((s8 *) D_00428160) + 0x8918)));
   }
 }

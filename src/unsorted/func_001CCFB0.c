@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s32 func_001CCFB0(void *arg0, void *arg1)
 {
@@ -12,9 +12,9 @@ s32 func_001CCFB0(void *arg0, void *arg1)
   s32 d = p[3];
   if (b >= 0)
   {
-    s32 base = *((s32 *) ((((((s8 *) ((d << 2) + g_render_data_base)) + 0x18974) - 0x10000) + 0x10000) - 0x10000));
+    s32 base = *((s32 *) ((((((s8 *) ((d << 2) + D_00428160)) + 0x18974) - 0x10000) + 0x10000) - 0x10000));
     s32 *q = *(*((s32 ***) (((s8 *) (base + (c * 0x680))) + 0xB88)));
-    if (((!g_render_data_base) && (!g_render_data_base)) && (!g_render_data_base))
+    if (((!D_00428160) && (!D_00428160)) && (!D_00428160))
     {
     }
     new_var = &q;

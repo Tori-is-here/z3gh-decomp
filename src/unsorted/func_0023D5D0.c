@@ -10,8 +10,8 @@ void push_render_state_record(s32);
 void retire_tcb_record(void *);
 void set_resource_translation_context(u8 *,s32);
 extern u8 *D_00427A04;
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 extern u8 *D_004282F8;
 extern s32 D_004282FC,D_00428300;
 extern f32 D_00428304;
@@ -39,7 +39,7 @@ void func_0023D5D0(Task *task)
   Task *child;
   u8 *resource;
   void *callback;
-  if ((*((s32 *) (g_render_data_base + 0x892C))) != 0)
+  if ((*((s32 *) (D_00428160 + 0x892C))) != 0)
   {
     return;
   }
@@ -87,7 +87,7 @@ void func_0023D5D0(Task *task)
       D_00428300 = 0x04010000;
       D_004282FC = 0;
       set_resource_translation_context(resource, 0x04010000);
-      g_mode_render_context_reset_word_00427EB8 = 0;
+      D_00427EB8 = 0;
       push_render_state_record(0);
       load_default_render_state_record(0);
       func_0023C4B0(s->data, s->flags, s->index, 1, s->time);
@@ -143,7 +143,7 @@ void func_0023D5D0(Task *task)
       D_00428300 = 0x04010000;
       D_004282FC = 0;
       set_resource_translation_context(resource, 0x04010000);
-      g_mode_render_context_reset_word_00427EB8 = 0;
+      D_00427EB8 = 0;
       push_render_state_record(0);
       load_default_render_state_record(0);
       func_0023C4B0(s->data, s->flags, s->index, 2, s->time);
@@ -176,7 +176,7 @@ void func_0023D5D0(Task *task)
     D_00428300 = 0x04010000;
     D_004282FC = 0;
     set_resource_translation_context(resource, 0x04010000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     push_render_state_record(0);
     load_default_render_state_record(0);
     func_0023C4B0(s->data, s->flags, s->index, 0, s->time);

@@ -11,7 +11,7 @@ void advance_render_animation_node(s32, float);
 void collect_render_queue_records(s32);
 void flush_render_queue_records(void);
 void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -36,7 +36,7 @@ static inline void setctx(s32 a)
   D_00428300 = 0x2000;
   D_004282FC = 0;
   set_resource_translation_context(a, 0x2000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
 }
 
 void func_002C9E10(u8 *arg0)

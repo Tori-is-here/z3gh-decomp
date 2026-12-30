@@ -2,12 +2,12 @@
 
 void *memcpy_001256A0(void *dst, void *src, u32 n);
 extern u8 D_0040FD60[];
-extern void *D_00428500;
+extern void *g_mode_reset_word_00428500;
 extern u8 D_0046A5B0[];
 
 void func_002E83A0(void)
 {
-  void *g = D_00428500;
+  void *g = g_mode_reset_word_00428500;
   s32 i;
   for (i = 0; i < 2; i++)
   {

@@ -45,12 +45,12 @@ void reset_character_audio_resource_requests(int32_t reset_all);
 void reset_character_audio_route_gains(int32_t reset_all);
 
 
-/* Target 0x00219A80 (2004 release). Install the five per-route request defaults, enable
+/* Target 0x0021BD10. Install the five per-route request defaults, enable
  * routes 2 through 4, and clear the adjacent shared request state. */
 void initialize_character_audio_resource_requests(void);
 
 
-/* Target 0x00219880 (2004 release). Reset routes 2..4 and retire their fade tasks. If the
+/* Target 0x0021BB00. Reset routes 2..4 and retire their fade tasks. If the
  * signed mode at render-data +0x7e6 is negative, re-arm the selected route's
  * ADX fade task when a route index is pending. Otherwise dispatch the table
  * resource selected by that mode. The 0x44f494 table is still only identified

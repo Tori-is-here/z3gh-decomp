@@ -12,11 +12,11 @@ typedef signed char s8;
 #endif
 #endif
 typedef struct Big { char pad[0x8974]; void *tbl[2]; } Big;
-extern Big *g_render_data_base;
+extern Big *D_00428160;
 typedef struct Arg { char pad[0x2c]; int *p; } Arg;
 int func_001CF420(void *unused, Arg *a) {
     int *p = a->p;
-    s8 *f = (s8 *)((char *)g_render_data_base->tbl[p[2]] + p[1] * 0x680 + 0xCBD);
+    s8 *f = (s8 *)((char *)D_00428160->tbl[p[2]] + p[1] * 0x680 + 0xCBD);
     *f = p[0] ? 0 : 1;
     return 1;
 }

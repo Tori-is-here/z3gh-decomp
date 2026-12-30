@@ -13,7 +13,7 @@ extern f32 D_003A6BE8[];
 extern f32 D_003A6BEC[];
 extern s32 D_00427918;
 extern u8 *D_00427EA8;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_00427EF0;
 extern s32 D_00427EF4;
 extern u8 *D_00427EF8;
@@ -87,7 +87,7 @@ void func_00137930(s32 arg0, f32 *arg1, s32 arg2, u64 arg3, u64 packet_arg)
   sp8C = (void *) 0;
   if (arg2 >= 0)
   {
-    temp_v0 = get_or_update_render_resource_state(g_mode_render_context_reset_word_00427EB8, arg2, 0, 1, &sp8C, 0);
+    temp_v0 = get_or_update_render_resource_state(D_00427EB8, arg2, 0, 1, &sp8C, 0);
     if (temp_v0 & 2)
     {
       *((s32 *) (((s8 *) var_s1) + 0)) = 0x50000000;

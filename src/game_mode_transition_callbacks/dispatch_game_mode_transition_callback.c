@@ -54,7 +54,7 @@ extern void FUN_old_001EC5E0(void *task_context);
 extern void FUN_old_001ED150(void *task_context);
 extern void FUN_old_001ED300(void *task_context);
 extern void FUN_old_001ED9E0(void *task_context);
-extern void FUN_old_00307430(void);
+extern void func_00312D70(void);
 extern void FUN_old_00304E70(void);
 extern void func_0029F210(void);
 extern void func_002F6AB0(void);
@@ -106,11 +106,11 @@ extern void func_001B30D0(uint32_t first, uint32_t second);
 extern void func_001B3090(void);
 extern void FUN_old_002D1AE0(int8_t mode_parameter);
 extern void func_0026D090(int16_t mode_parameter, int32_t zero);
-extern void FUN_old_00264EE0(int16_t mode_parameter);
+extern void func_00268080(int16_t mode_parameter);
 extern void func_002724F0(void);
 extern void func_002EAD10(void);
 extern void func_002C1390(int16_t mode_parameter, int32_t zero);
-extern void FUN_old_002C4010(void);
+extern void func_002CC480(void);
 extern void func_002A3580(void);
 extern void queue_scene_effect_resource_pair(void);
 extern void func_0026D1F0(void);
@@ -176,7 +176,7 @@ void dispatch_game_mode_5_transition_callback(void *task_context);
 /* 0x001EC240: continue the scene-mode handoff and start selected subsystems. */
 void dispatch_scene_mode_0x18_followup_callback(void *task_context);
 
-/* 0x001EE530 (2004 release): continue the mode-5 handoff through its mode-specific helpers. */
+/* 0x001F0BD0: continue the mode-5 handoff through its mode-specific helpers. */
 void dispatch_game_mode_5_followup_callback(void *task_context);
 
 /* 0x001EB3F0 (2004 release): consume the mode request and continue the scene-mode handoff. */

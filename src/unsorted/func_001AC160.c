@@ -59,7 +59,7 @@ typedef struct BattleWork {
       s8 unk8AB2;
       s8 unk8AB3;
 } BattleWork;
-extern BattleWork *g_render_data_base;
+extern BattleWork *D_00428160;
 #endif
 typedef struct BtlRank {
       u8 unk00[0x44];
@@ -96,7 +96,7 @@ void func_001AC160(BtlRank *a0) {
     s32 v;
     idx = a0->idx;
     if (idx >= 0) {
-        fl = (s8 *)g_render_data_base + idx * 8 + 0x88F0;
+        fl = (s8 *)D_00428160 + idx * 8 + 0x88F0;
         a0->f48 = 0x80000000;
         a0->f4C = 0x80000000;
         a0->f50 = 0x80000000;

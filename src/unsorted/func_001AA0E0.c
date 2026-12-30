@@ -59,7 +59,7 @@ typedef struct BattleWork {
       s8 unk8AB2;
       s8 unk8AB3;
 } BattleWork;
-extern BattleWork *g_render_data_base;
+extern BattleWork *D_00428160;
 #endif
 typedef struct MotEntry {
       s32 data;
@@ -91,7 +91,7 @@ void func_001AA0E0(void *a0x) {
     u8 *cur;
 
     p = (u8 *)a0x;
-    w = (u8 *)g_render_data_base;
+    w = (u8 *)D_00428160;
     e = w + 0xA0;
     if (*(s32 *)(p + 0x20) == 0) {
         *(f32 *)(e + 0x130) = 1.0f;

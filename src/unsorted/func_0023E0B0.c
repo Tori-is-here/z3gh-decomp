@@ -18,7 +18,7 @@ extern s32 *func_0021EA50(s32);
 typedef struct LSub4 { f32 t; s32 f4; s32 f8; u8 pc[0x10]; s32 f1C; struct LObj4 *link; s32 f24; } LSub4;
 typedef struct LObj4 { u8 p0[0x1C]; void *cb; u8 p1[0x10]; LSub4 sub; s32 f34; } LObj4;
 extern f32 D_00428304;
-extern void *g_render_data_base;
+extern void *D_00428160;
 void func_0023DA70(char *self);
 void func_0023DCD0(LSub4 *o, s32 a1);
 extern void func_0023DCD0(LSub4 *, s32);
@@ -31,7 +31,7 @@ void func_0023E0B0(LObj4 *a0)
     s32 v;
     void *t;
     LObj4 *l;
-    if (*((s32 *)(((u8 *)g_render_data_base) + 0x892C)) != 0) {
+    if (*((s32 *)(((u8 *)D_00428160) + 0x892C)) != 0) {
         return;
     }
     s0 = &a0->sub;

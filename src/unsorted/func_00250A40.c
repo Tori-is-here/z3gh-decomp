@@ -53,7 +53,7 @@ s32 pop_vu_register_states(u32);
 s32 push_vu_register_state(const void *);
 void set_descriptor_context_pointer(void *);
 void set_resource_translation_context(u8 *, s32);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_00250A40(Obj_0024B6A0_a0 *arg0)
 {
@@ -79,7 +79,7 @@ void func_00250A40(Obj_0024B6A0_a0 *arg0)
     }
   }
   push_vu_register_state(0);
-  temp_v0_3 = g_render_data_base + 0x60;
+  temp_v0_3 = D_00428160 + 0x60;
   {
     /* VU0 macro code */
 asm volatile {
@@ -89,7 +89,7 @@ lqc2 vf30, 0x20(temp_v0_3)
 lqc2 vf31, 0x30(temp_v0_3)
 }
     {
-    u8 *vu_ptr0 = *(u8 **)(g_render_data_base + 0x264);
+    u8 *vu_ptr0 = *(u8 **)(D_00428160 + 0x264);
     u8 *vu_ptr2 = (u8 *) (&sp50);
     u8 *vu_ptr1 = (u8 *) (&arg0->pad_10[0x10]);
     /* VU0 macro code */

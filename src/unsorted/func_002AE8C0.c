@@ -11,7 +11,7 @@ void push_render_state_record(s32);
 void query_render_animation_mask(s32, f32);
 void set_render_runtime_word_00231E00(s32);
 void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -32,7 +32,7 @@ void func_002AE8C0(void *arg0)
     D_00428300 = 0x890100;
     D_004282FC = 0;
     set_resource_translation_context(temp_a0, 0x890100);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     temp_s2 = *((s32 *)(s0 + 0x80));
     push_render_state_record(0);
     push_render_state_record(0);

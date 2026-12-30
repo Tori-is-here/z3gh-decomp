@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 s32 evaluate_character_resource_selector(u8 *, s32);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 D_00496120[];
 void evaluate_character_animation_condition(u8 *arg0, u32 arg1)
 {
@@ -14,7 +14,7 @@ void evaluate_character_animation_condition(u8 *arg0, u32 arg1)
   u8 *var_a3;
   s16 temp_a1;
   s32 var_a1;
-  temp_s0 = g_render_data_base;
+  temp_s0 = D_00428160;
   if ((((*((s32 *) (temp_s0 + 0x8938))) != 5) && ((*((s16 *) (temp_s0 + 0x7FA))) == arg1)) && ((*((s16 *) (arg0 + 0x13A4))) > (-1)))
   {
     temp_a2 = *((s16 *) (temp_s0 + 0x7FC));
@@ -103,7 +103,7 @@ void evaluate_character_animation_condition(u8 *arg0, u32 arg1)
 
     if (var_v1)
     {
-      u8 *new_var = g_render_data_base;
+      u8 *new_var = D_00428160;
       if (*((s8 *) (arg0 + 0x2015)))
       {
         var_a1 = *((s32 *) ((*((u8 **) (arg0 + 0x1358))) + 0x1350));

@@ -21,8 +21,8 @@ typedef char EffectLayout[(sizeof(EffectSlot) == 0x2140 &&
     offsetof(EffectSlot, matrix) == 0x40) ? 1 : -1];
 
 extern EffectSlot D_0051E750[];
-extern u8 *g_render_data_base;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern u8 *D_00428160;
+extern s32 D_00427EB8;
 extern void set_descriptor_context_pointer(void *descriptor);
 extern void set_resource_translation_context(u8 *resource, s32 slot);
 extern void dispatch_descriptor_record_phase_callbacks(u8 *phases);
@@ -35,7 +35,7 @@ void func_00210FC0(s32 slot)
 {
     EffectSlot *entry;
 
-    if (*(s8 *)(g_render_data_base + 0x89B5) == 1)
+    if (*(s8 *)(D_00428160 + 0x89B5) == 1)
         return;
     entry = (EffectSlot *)((u32)D_0051E750 + (u32)slot * 0x2140u);
     if (entry->phases == 0)
@@ -43,7 +43,7 @@ void func_00210FC0(s32 slot)
     if (entry->descriptor != 0)
         set_descriptor_context_pointer(entry->descriptor);
     if (entry->resource != 0) {
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         set_resource_translation_context(entry->resource, entry->resource_slot);
     }
     if (entry->flags & 0x80) {
@@ -61,7 +61,7 @@ void func_00210FC0(s32 slot)
         }
         func_0020F8C0(entry->matrix, 0, pos, 7);
     }
-    push_vu_register_state(g_render_data_base + 0x60);
+    push_vu_register_state(D_00428160 + 0x60);
     transform_vectors_with_vu_matrix(entry->matrix);
     func_0020C3C0(0);
     {

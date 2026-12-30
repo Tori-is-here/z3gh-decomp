@@ -3,7 +3,7 @@
 M2C_UNK func_00210F40();
 M2C_UNK retire_tcb_record();
 extern s8 D_00428074;
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void func_00261590(void *arg0)
 {
@@ -14,9 +14,9 @@ void func_00261590(void *arg0)
   void *new_var2;
   unsigned char new_var3;
   new_var2 = ((u8 *) arg0) + 0x30;
-  if (g_render_data_base != ((void *) 0))
+  if (D_00428160 != ((void *) 0))
   {
-    var_v0 = *((s32 *) (((s8 *) g_render_data_base) + 0x892C));
+    var_v0 = *((s32 *) (((s8 *) D_00428160) + 0x892C));
   }
   else
   {
@@ -28,9 +28,9 @@ void func_00261590(void *arg0)
     if (((D_00428074 && D_00428074) && D_00428074) != 0U)
     {
     }
-    if (g_render_data_base != ((void *) 0))
+    if (D_00428160 != ((void *) 0))
     {
-      var_f1 = *((f32 *) (((s8 *) g_render_data_base) + 0x8930));
+      var_f1 = *((f32 *) (((s8 *) D_00428160) + 0x8930));
     }
     else
     {

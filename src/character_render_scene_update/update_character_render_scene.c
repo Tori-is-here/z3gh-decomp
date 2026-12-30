@@ -3,18 +3,18 @@
 M2C_UNK func_0012FD00();
 M2C_UNK prepare_character_render_contexts();
 M2C_UNK set_render_feature_bit_0();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void update_character_render_scene(void)
 {
     s8 *new_var;
     u8 *var_s0;
     s32 var_s2;
-    var_s0 = g_render_data_base + 0x830;
-    if (*(((s8 *)g_render_data_base) + 0x89b5) == 1) {
+    var_s0 = D_00428160 + 0x830;
+    if (*(((s8 *)D_00428160) + 0x89b5) == 1) {
         return;
     }
-    new_var = (s8 *)g_render_data_base;
+    new_var = (s8 *)D_00428160;
     set_render_feature_bit_0(*((s32 *)(new_var + 0x892C)));
     var_s2 = 0;
     if (0 < *((s32 *)(new_var + 0x8918))) {

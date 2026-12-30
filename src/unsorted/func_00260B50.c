@@ -4,14 +4,14 @@ void func_00210180(s32 slot, s32 phase);
 typedef struct TaskRecord TaskRecord;
 void retire_tcb_record(TaskRecord *);
 extern void *D_00427A5C;
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void func_00260B50(void *arg0)
 {
     s16 temp_a1;
     s32 var_v1;
-    if (g_render_data_base != 0) {
-        var_v1 = *((s32 *)(((s8 *)g_render_data_base) + 0x892C));
+    if (D_00428160 != 0) {
+        var_v1 = *((s32 *)(((s8 *)D_00428160) + 0x892C));
     } else {
         var_v1 = 0;
     }

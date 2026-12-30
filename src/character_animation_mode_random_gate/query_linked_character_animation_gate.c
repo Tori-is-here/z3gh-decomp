@@ -2,16 +2,16 @@
 
 s32 lookup_animation_hyper_mode_mask();
 s32 roll_linked_character_animation_gate(void *);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 query_linked_character_animation_gate(void *arg0)
 {
   if (*(s8 *)((u8 *)arg0 + 0x1FF8) < 2)
     return 0;
-  switch (*(s16 *)(g_render_data_base + 0x7E2))
+  switch (*(s16 *)(D_00428160 + 0x7E2))
   {
     case 3:
-      if (*(s8 *)(g_render_data_base + 0x89B7) != 3)
+      if (*(s8 *)(D_00428160 + 0x89B7) != 3)
         return 0;
       break;
     case 4:

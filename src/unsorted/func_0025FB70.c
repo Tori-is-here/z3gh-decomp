@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 M2C_UNK func_0025EBA0();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 *D_00543284[64];
 
 s32 func_0025FB70(void *arg0, u8 *arg1)
@@ -10,8 +10,8 @@ s32 func_0025FB70(void *arg0, u8 *arg1)
     u8 *temp_s0;
     temp_s1 = *(*((s32 **)(arg1 + 0x2C)));
     temp_s0 = D_00543284[0];
-    func_0025EBA0(*((s32 *)(*((u8 **)(g_render_data_base + 0x8974)) + 0x1350)),
-                 *((s32 *)(*((u8 **)(g_render_data_base + 0x8978)) + 0x1350)));
+    func_0025EBA0(*((s32 *)(*((u8 **)(D_00428160 + 0x8974)) + 0x1350)),
+                 *((s32 *)(*((u8 **)(D_00428160 + 0x8978)) + 0x1350)));
     if (temp_s0 != 0) {
         *((f32 *)(temp_s0 + 0x40)) = temp_s1;
     }

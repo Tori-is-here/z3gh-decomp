@@ -18,7 +18,7 @@ typedef struct CharacterPlayThreadTask {
     int32_t requested_track;       /* +0x40 */
 } CharacterPlayThreadTask;
 
-/* Target 0x001CE610 (2004 release). Register a delayed animation-track request from the
+/* Target 0x001CF680. Register a delayed animation-track request from the
  * script's four-word argument block. The request fires on the first
  * unpaused frame whose accumulated frame delta reaches its duration. */
 uint32_t register_character_play_thread_script_action(

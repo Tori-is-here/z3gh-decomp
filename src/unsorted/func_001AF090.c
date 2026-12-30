@@ -1,14 +1,14 @@
 #include "m2c_prelude.h"
 
 void func_0022AA80(s32, void *);
-extern s8 *g_render_data_base;
+extern s8 *D_00428160;
 
 typedef struct { s32 a; s32 b; s32 c; } Arg;
 
 void func_001AF090(void)
 {
   Arg arg;
-  s8 *p = g_render_data_base;
+  s8 *p = D_00428160;
   s8 *t;
   *(s32 *)(p + 0x8938) = 7;
   *(s32 *)(p + 0x894C) = 0;

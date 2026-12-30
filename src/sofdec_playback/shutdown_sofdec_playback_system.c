@@ -59,11 +59,11 @@ int32_t set_sofdec_playback_frame_parameters(int32_t slot_index,
 void reset_sofdec_playback_slots(void);
 
 
-/* 0x001429B0 (2004 release): destroy one player slot, or delegate the all-slot sentinel. */
+/* 0x00143780: destroy one player slot, or delegate the all-slot sentinel. */
 void destroy_sofdec_playback_slot(int32_t slot_index);
 
 
-/* 0x00142D00 (2004 release): query the player's state, preserving the no-player sentinel. */
+/* 0x00143BB0: query the player's state, preserving the no-player sentinel. */
 int32_t query_sofdec_playback_state(int32_t slot_index);
 
 

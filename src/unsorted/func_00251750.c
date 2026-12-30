@@ -11,7 +11,7 @@ void copy_vu_matrix_stack_top_or_load(void *);
 void dispatch_descriptor_record_phase_callbacks(void *);
 s32 pop_vu_register_states(u32);
 void func_0020C300(void);
-extern u8 * g_render_data_base;
+extern u8 * D_00428160;
 typedef struct { u8 pad[0x10]; u8 position[0x10]; u8 pad2[0x24]; u8 *descriptor; } Object;
 void func_00251750(Object *arg0)
 {
@@ -32,9 +32,9 @@ void func_00251750(Object *arg0)
     }
     if (arg0->descriptor) {
         push_vu_register_state(0);
-        matrix = g_render_data_base + 0x60;
+        matrix = D_00428160 + 0x60;
         vu_load_transform(matrix);
-        matrix = *((u8 **)(g_render_data_base + 0x264));
+        matrix = *((u8 **)(D_00428160 + 0x264));
         vu_subtract(&sp50, matrix, ((u8 *)arg0) + 0x10);
         func_0020C410(&sp50);
         copy_vu_matrix_stack_top_or_load(0);

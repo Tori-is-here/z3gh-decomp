@@ -8,7 +8,7 @@ extern u8 func_00256F20[];
 extern void (*D_00409010[])(u8 *);
 extern u8 *D_00427A5C;
 extern u8 *D_00427A64;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 D_00422450[];
 typedef struct Header { u32 a[2]; u8 *data; void (*callback)(void); u32 b[2]; float time; } Header;
 void func_00257070(u8 *arg0, u8 *arg1, u8 *arg2)
@@ -34,9 +34,9 @@ void func_00257070(u8 *arg0, u8 *arg1, u8 *arg2)
     entry = (D_00427A5C + ((*((s32 *) (arg0 + 0x1350))) * 0x480)) + 0x10;
     if (arg2)
     {
-      if (g_render_data_base)
+      if (D_00428160)
       {
-        enabled = *((s16 *) (g_render_data_base + 0x8984));
+        enabled = *((s16 *) (D_00428160 + 0x8984));
       }
       else
       {

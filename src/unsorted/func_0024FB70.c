@@ -3,7 +3,7 @@
 M2C_UNK func_001E3010();
 M2C_UNK func_0020B650();
 extern s8 D_00428074;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_0024FB70(u8 *arg0)
 {
@@ -19,18 +19,18 @@ s32 func_0024FB70(u8 *arg0)
   temp_a1 = *((u8 **) (new_var + 0xC));
   new_var2 = (s32 *) (new_var + 8);
   new_var3 = *new_var2;
-  if (g_render_data_base != ((void *) 0))
+  if (D_00428160 != ((void *) 0))
   {
-    var_f2 = *((f32 *) (((s8 *) g_render_data_base) + 0x8930));
+    var_f2 = *((f32 *) (((s8 *) D_00428160) + 0x8930));
   }
   else
   {
     var_f2 = (D_00428074 != 3) ? 1.0f : 1.2f;
   }
   *((f32 *) (new_var + 0x4C)) = (f32) ((*((f32 *) (new_var + 0x4C))) + ((*((f32 *) (((s8 *) temp_a1) + 0xD0))) * var_f2));
-  if (g_render_data_base != ((void *) 0))
+  if (D_00428160 != ((void *) 0))
   {
-    var_f2_2 = *((f32 *) (((s8 *) g_render_data_base) + 0x8930));
+    var_f2_2 = *((f32 *) (((s8 *) D_00428160) + 0x8930));
   }
   else
   {

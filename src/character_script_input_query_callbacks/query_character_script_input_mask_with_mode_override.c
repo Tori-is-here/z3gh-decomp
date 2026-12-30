@@ -2,7 +2,7 @@
 s32 advance_pseudorandom_state();
 s32 lookup_animation_hyper_mode_mask();
 s32 select_character_script_input_mask();
-extern void *g_render_data_base;
+extern void *D_00428160;
 typedef struct Character { u8 pad[0x1350]; s32 owner; struct Character *other; } Character;
 
 s32 query_character_script_input_mask_with_mode_override(Character *arg0, s32 arg1)
@@ -18,7 +18,7 @@ s32 query_character_script_input_mask_with_mode_override(Character *arg0, s32 ar
   s32 mode;
   s32 index;
   s32 mask;
-  temp_s0 = g_render_data_base;
+  temp_s0 = D_00428160;
   if (((*((s16 *) (((u8 *) temp_s0) + 0x8984))) == 0) || ((*((s16 *) (((u8 *) arg0) + 0x1AD0))) == 0))
   {
     return 0;

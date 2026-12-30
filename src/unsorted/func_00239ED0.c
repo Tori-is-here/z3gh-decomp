@@ -3,7 +3,7 @@
 M2C_UNK memset_00125858();
 M2C_UNK release_file_request();
 M2C_UNK release_file_work_reference();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern M2C_UNK D_00541920[];
 
 void func_00239ED0(void)
@@ -13,7 +13,7 @@ void func_00239ED0(void)
     s32 temp_a0;
     s8 *new_var;
     var_s0 = 0;
-    if (0 < *((s32 *)(g_render_data_base + 0x8918))) {
+    if (0 < *((s32 *)(D_00428160 + 0x8918))) {
         var_s1 = D_00541920;
         do {
             new_var = var_s1;
@@ -30,7 +30,7 @@ void func_00239ED0(void)
             }
             var_s0 += 1;
             var_s1 += 0xC0;
-        } while (var_s0 < *((s32 *)(g_render_data_base + 0x8918)));
+        } while (var_s0 < *((s32 *)(D_00428160 + 0x8918)));
     }
     memset_00125858(D_00541920, 0, 0x300);
 }

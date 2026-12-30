@@ -3,7 +3,7 @@
 u8 *func_00244F20(s32, s32);
 extern s32 D_0040AFB0[];
 extern s32 D_00427A54;
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 void func_00245F20(s32 arg0)
 {
@@ -22,7 +22,7 @@ void func_00245F20(s32 arg0)
     p1 = func_00244F20(arg0, 1);
     p2 = func_00244F20(arg0, 2);
     p3 = func_00244F20(arg0, 3);
-    base = *((s32 *)(g_render_data_base + arg0 * 0x2030 + 0x1b84)) + 0xcd0;
+    base = *((s32 *)(D_00428160 + arg0 * 0x2030 + 0x1b84)) + 0xcd0;
     *((s32 *)(obj + 0x20)) = base;
     *((s32 *)(p3 + 0x6c)) = base;
     *((s32 *)(p2 + 0x6c)) = base;

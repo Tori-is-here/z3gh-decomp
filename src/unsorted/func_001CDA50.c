@@ -3,7 +3,7 @@
 void dispatch_character_light_scene_callback(s32, s32, void *);
 s32 get_character_slot_word_0x2710(s32);
 void *memset_00125858(void *, s32, u32);
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 typedef struct {
     s32 object;
@@ -43,13 +43,13 @@ s32 func_001CDA50(void *arg0, void *arg1)
     switch (mode) {
     case 0:
     case 1:
-        base = g_render_data_base;
+        base = D_00428160;
         index = mode * 4;
         data->object = get_character_slot_word_0x2710(
             *(s32 *)((u8 *)((void **)(base + 0x8974))[mode] + 0x1350));
         break;
     case 2:
-        data->object = *(s32 *)((u8 *)g_render_data_base + 0x820);
+        data->object = *(s32 *)((u8 *)D_00428160 + 0x820);
         break;
     }
     data->first = first;

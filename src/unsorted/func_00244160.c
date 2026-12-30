@@ -3,7 +3,7 @@
 M2C_UNK func_00258B60();
 M2C_UNK release_file_work_reference();
 extern u8 *D_00427A04;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern M2C_UNK D_00541CC0[];
 
 void func_00244160(void)
@@ -15,7 +15,7 @@ void func_00244160(void)
     u8 *var_s1;
     var_s0 = 0;
     var_s1 = D_00427A04;
-    if (0 < *((s32 *)(g_render_data_base + 0x8918))) {
+    if (0 < *((s32 *)(D_00428160 + 0x8918))) {
         var_s2 = D_00541CC0;
         do {
             temp_a0 = (u8 *)(*((s32 *)(var_s2 + 0x10)));
@@ -31,7 +31,7 @@ void func_00244160(void)
             var_s0 += 1;
             var_s2 += 4;
             var_s1 += 4;
-        } while (var_s0 < *((s32 *)(g_render_data_base + 0x8918)));
+        } while (var_s0 < *((s32 *)(D_00428160 + 0x8918)));
         var_s2++;
         var_s2--;
     }

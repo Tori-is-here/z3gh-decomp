@@ -4,8 +4,8 @@ s32 func_0021E7B0();
 M2C_UNK collect_and_render_records_for_node();
 M2C_UNK set_resource_translation_context();
 extern void *D_00427A04;
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern void *g_render_data_base;
+extern s32 D_00427EB8;
+extern void *D_00428160;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -21,7 +21,7 @@ void func_0025BA30(s32 arg0)
     var_s1 = ((u8 *)arg0) + 0x30;
     temp_s0 = D_00427A04;
     var_s0 = func_0021E7B0(0x80000000);
-    if (var_s0 == 0 || *(((s8 *)g_render_data_base) + 0x89b5) != 0) {
+    if (var_s0 == 0 || *(((s8 *)D_00428160) + 0x89b5) != 0) {
         return;
     }
     temp_a0 = *((s32 *)(((s8 *)temp_s0) + 0x10EC));
@@ -30,7 +30,7 @@ void func_0025BA30(s32 arg0)
     D_004282FC = 0;
     D_004282FC = 0;
     set_resource_translation_context(temp_a0, 0x04000000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     collect_and_render_records_for_node(*((s32 *)(var_s1 + 4)));
     var_s0 = 0;
     do {

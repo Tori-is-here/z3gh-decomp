@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern void *D_004284E8;
 
 s32 func_002D2CC0(void)
@@ -20,7 +20,7 @@ s32 func_002D2CC0(void)
   {
     *new_var = 1;
   }
-  if (((*((s32 *) new_var2)) != 0) && ((*((s16 *) (((s8 *) g_render_data_base) + 0x8984))) == 0))
+  if (((*((s32 *) new_var2)) != 0) && ((*((s16 *) (((s8 *) D_00428160) + 0x8984))) == 0))
   {
     return 1;
   }

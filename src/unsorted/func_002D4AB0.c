@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 M2C_UNK func_002F5A00();
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern void *D_004284E8;
 
 void func_002D4AB0(void)
@@ -10,7 +10,7 @@ void func_002D4AB0(void)
   void *new_var3;
   s8 *new_var2;
   new_var3 = D_004284E8;
-  new_var = g_render_data_base;
+  new_var = D_00428160;
   new_var2 = (s8 *) new_var3;
   if (new_var3 != ((void *) 0))
   {

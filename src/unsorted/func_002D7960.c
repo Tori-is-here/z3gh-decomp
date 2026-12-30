@@ -3,7 +3,7 @@
 u32 advance_pseudorandom_state();
 f32 distance_between_xyz_points();
 extern f32 D_00427D60;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern s32 D_004D27E0[];
 extern u8 D_00576750[];
 extern u8 D_00576764[];
@@ -45,7 +45,7 @@ s32 func_002D7960(Obj *arg0)
   arg0->state = D_004D27E0[0] << 4;
   arg0->timer = 0;
   arg0->count = 0;
-  ratio = D_00427D60 / distance_between_xyz_points(*((s32 *) (g_render_data_base + 0x264)), arg0->pos);
+  ratio = D_00427D60 / distance_between_xyz_points(*((s32 *) (D_00428160 + 0x264)), arg0->pos);
   arg0->scale = scale * ((ratio > 1.0f) ? (1.0f) : (ratio));
   return 1;
 }

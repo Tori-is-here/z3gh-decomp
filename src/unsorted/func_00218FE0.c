@@ -8,18 +8,18 @@ void save_vu_matrix_and_load_optional(const void *);
 
 extern u8 *D_004279D0;
 extern u8 *D_004279D4;
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 void func_00218FE0(void)
 {
     u8 *scene;
-    if (*(s8 *)(g_render_data_base + 0x89B5) == 1)
+    if (*(s8 *)(D_00428160 + 0x89B5) == 1)
         return;
     scene = D_004279D4;
     if (*(void **)(scene + 0x1a0) || *(void **)(scene + 0x1a4))
     {
-        save_vu_matrix_and_load_optional(g_render_data_base + 0x60);
-        func_0020C410(*(void **)(g_render_data_base + 0x260));
+        save_vu_matrix_and_load_optional(D_00428160 + 0x60);
+        func_0020C410(*(void **)(D_00428160 + 0x260));
         /* VU0 macro code */
         asm volatile {
             vmove.xyzw vf28, vf24
@@ -31,11 +31,11 @@ void func_00218FE0(void)
         if (*(void **)(scene + 0x1a0))
         {
             u8 *slots = scene + 0x188;
-            u8 *actor = g_render_data_base + 0x830;
+            u8 *actor = D_00428160 + 0x830;
             u8 *position;
             if (*(void **)scene)
             {
-                g_mode_render_context_reset_word_00427EB8 = 0;
+                D_00427EB8 = 0;
                 set_resource_translation_context(*(void **)scene, 0x03001000u);
             }
             save_vu_matrix_and_load_optional(0);
@@ -63,11 +63,11 @@ void func_00218FE0(void)
         if (*(void **)(scene + 0x1a4))
         {
             u8 *slots = scene + 0x188;
-            u8 *actor = g_render_data_base + 0x2860;
+            u8 *actor = D_00428160 + 0x2860;
             u8 *position;
             if (*(void **)scene)
             {
-                g_mode_render_context_reset_word_00427EB8 = 0;
+                D_00427EB8 = 0;
                 set_resource_translation_context(*(void **)scene, 0x03001000u);
             }
             save_vu_matrix_and_load_optional(0);

@@ -16,7 +16,7 @@ typedef float f32;
 #endif
 #endif
 typedef struct DbVec { f32 x, y, z, w; } DbVec;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s8 D_00428074;
 extern void set_render_scalar_value(f32);
 extern void func_001CB900(s32, s32);
@@ -33,7 +33,7 @@ void func_002A4150(u8 *s1, f32 rate) {
     f32 k;
 
     if (s1 != 0) {
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         if (*(s32 *)s1 != 0) {
             if (D_00428074 != 3) {
                 k = 1.0f;

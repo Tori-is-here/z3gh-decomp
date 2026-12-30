@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 #include "character_animation_action_abi.h"
 M2C_UNK func_0022AA80();
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 typedef struct { s16 x0; s16 x2; s16 x4; s16 pad[2]; s16 best; } Record;
 void func_001DE180(void *actor, s32 completion_mode) {
  u8 *arg0 = actor;
@@ -15,23 +15,23 @@ void func_001DE180(void *actor, s32 completion_mode) {
  temp_v0 = *(s32 *)(arg0 + 0x1A28) + *(s32 *)(arg0 + 0x1A24);
  if (temp_v0 > 0) {
   temp_a2 = *(s32 *)(arg0 + 0x1A2C);
-  base = g_render_data_base;
+  base = D_00428160;
   if (*(s8 *)(arg0 + 0x2015))
    index = *(s32 *)(*(u8 **)(arg0 + 0x1358) + 0x1350);
   else index = *(s32 *)(arg0 + 0x1350);
   record = (Record *)((u8 *)(base + index * 0x48) + 0x89BE);
   if (record->best < temp_a2) record->best = temp_a2;
-  base = g_render_data_base;
+  base = D_00428160;
   if (*(s8 *)(arg0 + 0x2015))
    index = *(s32 *)(*(u8 **)(arg0 + 0x1358) + 0x1350);
   else index = *(s32 *)(arg0 + 0x1350);
   *(s16 *)((u8 *)(base + index * 0x48) + 0x89C0) = 0;
-  base = g_render_data_base;
+  base = D_00428160;
   if (*(s8 *)(arg0 + 0x2015))
    index = *(s32 *)(*(u8 **)(arg0 + 0x1358) + 0x1350);
   else index = *(s32 *)(arg0 + 0x1350);
   *(s16 *)((u8 *)(base + index * 0x48) + 0x89BE) = 0;
-  base = g_render_data_base;
+  base = D_00428160;
   if (*(s8 *)(arg0 + 0x2015))
    index = *(s32 *)(*(u8 **)(arg0 + 0x1358) + 0x1350);
   else index = *(s32 *)(arg0 + 0x1350);

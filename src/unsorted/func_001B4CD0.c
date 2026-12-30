@@ -11,7 +11,7 @@ M2C_UNK reset_character_animation_request_state();
 M2C_UNK set_character_animation_transform();
 extern M2C_UNK (*D_0041FAD0[])(u8 *);
 extern M2C_UNK (*D_0041FB8C[])(u8 *);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_001B4CD0(u8 *arg0)
 {
@@ -28,7 +28,7 @@ void func_001B4CD0(u8 *arg0)
   temp_f2 = *((f32 *) (((s8 *) arg0) + 0x184C));
   new_var = (s8 *) arg0;
   new_var4 = new_var + 0xCB6;
-  new_var2 = (s8 *) g_render_data_base;
+  new_var2 = (s8 *) D_00428160;
   temp_s0 = arg0 + 0x1360;
   if (!(temp_f2 < 0.0f))
   {

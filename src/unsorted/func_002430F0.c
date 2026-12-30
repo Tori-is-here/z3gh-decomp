@@ -3,7 +3,7 @@
 s32 func_0021E790();
 M2C_UNK func_0023EF70();
 M2C_UNK func_0023F560();
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void func_002430F0(void)
 {
@@ -12,14 +12,14 @@ void func_002430F0(void)
   if (func_0021E790(0x200000) != 0)
   {
     var_s0 = 0;
-    if (0 < (*((s32 *) (((s8 *) g_render_data_base) + 0x8918))))
+    if (0 < (*((s32 *) (((s8 *) D_00428160) + 0x8918))))
     {
       do
       {
         func_0023F560(var_s0);
         var_s0 += 1;
       }
-      while (var_s0 < (*((s32 *) (((s8 *) g_render_data_base) + (0x8918 & 0xFFFFFFFFFFFFFFFFu)))));
+      while (var_s0 < (*((s32 *) (((s8 *) D_00428160) + (0x8918 & 0xFFFFFFFFFFFFFFFFu)))));
     }
     func_0023EF70();
   }

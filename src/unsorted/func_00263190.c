@@ -3,7 +3,7 @@
 s32 func_0020D360();
 s32 func_0020D630();
 void * func_00211A10();
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s32 func_00263190(void *arg0, void *arg1)
 {
@@ -19,7 +19,7 @@ s32 func_00263190(void *arg0, void *arg1)
   temp_s1 = *((s32 *) (((s8 *) temp_a0) + 4));
   new_var2 = (*((s32 *) (((s8 *) temp_a0) + 8))) * 4;
   temp_s0 = *((s32 *) (((s8 *) temp_a0) + 0));
-  temp_s3 = *((void **) (((s8 *) (new_var2 + g_render_data_base)) + 0x8974));
+  temp_s3 = *((void **) (((s8 *) (new_var2 + D_00428160)) + 0x8974));
   new_var = (s8 *) temp_s3;
   new_var = new_var + 0x1350;
   new_var3 = func_00211A10(*((s32 *) (((s8 *) temp_a0) + 0xC)));

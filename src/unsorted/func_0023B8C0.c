@@ -10,7 +10,7 @@ void set_render_record_value(void *, s32, f32);
 M2C_UNK set_resource_translation_context();
 M2C_UNK update_render_animation_node();
 extern u8 *D_00427A04;
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern f32 D_00428304;
 extern s32 D_00428320;
 extern s32 D_00541C20[];
@@ -83,7 +83,7 @@ void func_0023B8C0(State *self)
     D_00428300 = 0x04010000;
     D_004282FC = 0;
     set_resource_translation_context(context, 0x04010000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     push_render_state_record(0);
     load_default_render_state_record(0);
     set_render_record_value(self->render, 1, self->time);

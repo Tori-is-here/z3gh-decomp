@@ -3,11 +3,11 @@
 void func_00210DF0(s32);
 void retire_tcb_record(unsigned int);
 extern s8 D_00428074;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_00261380(void *arg0)
 {
-  u8 *g = g_render_data_base;
+  u8 *g = D_00428160;
   f32 *p = (f32 *) (((u8 *) arg0) + 0x30);
   s32 busy;
   f32 step;

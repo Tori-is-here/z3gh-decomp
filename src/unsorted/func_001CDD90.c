@@ -1,12 +1,12 @@
 #include "m2c_prelude.h"
 
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 s32 func_001CDD90(void *arg0, void *arg1) {
     f32 var_f0;
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(g_render_data_base, void **, 0x260);
+    temp_v0 = M2C_FIELD(D_00428160, void **, 0x260);
     if (temp_v0 != NULL) {
         var_f0 = M2C_FIELD(temp_v0, f32 *, 0x10);
     } else {

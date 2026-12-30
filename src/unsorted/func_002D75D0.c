@@ -4,7 +4,7 @@ typedef struct { s32 idx; s32 pos; s32 s8; s32 sc; s32 s10; f32 s14; } O;
 
 f32 distance_between_xyz_points(s32, s32);
 extern f32 D_00427D60;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern s32 D_00576750[];
 extern s32 D_0057675C[];
 extern f32 D_00576760[];
@@ -21,7 +21,7 @@ s32 func_002D75D0(O *o)
   o->s8 = 9;
   o->sc = 0;
   o->s10 = 0;
-  f = D_00427D60 / distance_between_xyz_points(*(s32 *)(g_render_data_base + 0x264), o->pos);
+  f = D_00427D60 / distance_between_xyz_points(*(s32 *)(D_00428160 + 0x264), o->pos);
   if (f > 1.0f)
     f = 1.0f;
   else

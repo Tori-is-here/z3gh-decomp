@@ -1,11 +1,11 @@
 #include "m2c_prelude.h"
 
 s32 acquire_render_record_node(s32, float);
-extern u8 *D_00428500;
+extern u8 *g_mode_reset_word_00428500;
 
 void func_002E12E0(void)
 {
-  u8 *p = D_00428500;
+  u8 *p = g_mode_reset_word_00428500;
   s32 index;
   *(s32 *)(p + 0x80) = acquire_render_record_node(*(s32 *)(*(u8 **)(*(u8 **)(p + 16) + 0x1C) + 0xd8), 0.0f);
   *(s32 *)(p + 0xA0) = acquire_render_record_node(*(s32 *)(*(u8 **)(*(u8 **)(p + 16) + 0x1C) + 0x324), 0.0f);

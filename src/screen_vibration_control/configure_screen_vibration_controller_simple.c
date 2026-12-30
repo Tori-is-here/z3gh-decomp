@@ -2,7 +2,7 @@
 
 M2C_UNK memset_00125858();
 u8 *register_tcb();
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 extern M2C_UNK D_00428170;
 extern s32 D_004208D0[];
 extern void clear_screen_vibration_controller();
@@ -25,7 +25,7 @@ s32 configure_screen_vibration_controller_simple(u8 **arg0, u8 *arg1)
     temp_s2 = params[2];
     temp_s1 = params[3];
     offset = temp_s1 * 4;
-    temp_s0 = *((u8 **)(((s8 *)(offset + g_render_data_base)) + 0x8974));
+    temp_s0 = *((u8 **)(((s8 *)(offset + D_00428160)) + 0x8974));
     if (*((s16 *)(temp_s0 + 0x13A4)) <= -1) {
         return 1;
     }

@@ -6,10 +6,10 @@ typedef struct {u8 unknown00[0x10ec]; u8 *translation; u32 unknown_10f0; ModelBa
 typedef struct {u8 unknown00[0x892c]; s32 paused;} BattleRuntime;
 
 extern SceneAssets *D_00427A04;
-extern BattleRuntime *g_render_data_base;
+extern BattleRuntime *D_00428160;
 extern f32 D_00428304;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 extern s32 func_0021EA90(s32);
 extern void set_resource_translation_context(u8 *,s32);
 typedef struct RenderStateRecord RenderStateRecord;
@@ -30,14 +30,14 @@ void func_0025DA20(PreviewTask *task)
     s32 i;
     u8 *translation;
     func_0021EA90(state->character);
-    if ((g_render_data_base ? g_render_data_base->paused : 0) != 0) return;
+    if ((D_00428160 ? D_00428160->paused : 0) != 0) return;
     state->frame += D_00428304;
     translation = assets->translation;
     D_004282F8 = translation;
     D_00428300 = 0x04000000;
     D_004282FC = 0;
     set_resource_translation_context(translation, 0x04000000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     push_render_state_record(0);
 
     i = 0;

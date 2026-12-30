@@ -19,7 +19,7 @@ typedef struct EffectTrackState {
     float parameter_1c;          /* +0x1C */
 } EffectTrackState;
 
-/* Target entries 0x001F5D50 (2004 release) and 0x001F8C70. */
+/* Target entries 0x001F8B90 and 0x001F8C70. */
 void advance_effect_timeline_track(void *action_context);
 void advance_effect_render_track(void *action_context);
 

@@ -29,7 +29,7 @@ typedef struct {
     RenderRecordNode *node; f32 opacity,remaining;
 } RenderState;
 extern u8 *D_004282F8;
-extern u32 D_00428300,D_004282FC,g_mode_render_context_reset_word_00427EB8;
+extern u32 D_00428300,D_004282FC,D_00427EB8;
 extern s16 func_00318E30(void *);
 extern void func_00318F00(void *);
 extern s8 func_00282AF0(void *);
@@ -49,7 +49,7 @@ void func_00316040(tcb_record *task) {
     header=state->header;
     D_004282F8=header; D_00428300=0x2000; D_004282FC=0;
     set_resource_translation_context(header,0x2000);
-    g_mode_render_context_reset_word_00427EB8=0;
+    D_00427EB8=0;
     for(i=0;i<1;i++) {
         RenderRecordNode *node=nodes[i];
         if(node) { advance_render_animation_node(node,1.0f); collect_render_queue_records((u8 *)node); }

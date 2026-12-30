@@ -3,7 +3,7 @@
 M2C_UNK flush_render_queue_records();
 M2C_UNK pop_render_state_record();
 M2C_UNK set_resource_translation_context();
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -33,7 +33,7 @@ u8 func_002B6620(u8 *arg0, u8 *arg1)
   D_00428300 = temp_a1_2;
   D_004282FC = temp_a1;
   set_resource_translation_context(temp_a0_2, temp_a1_2);
-  g_mode_render_context_reset_word_00427EB8 = temp_a1;
+  D_00427EB8 = temp_a1;
   flush_render_queue_records();
   temp_f1 = (*((f32 *) (new_var + 0x30))) - 1.0f;
   *((f32 *) (new_var + 0x30)) = temp_f1;

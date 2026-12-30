@@ -10,7 +10,7 @@ void queue_zbuf_register_update(s32, s32);
 void set_render_control_flag_0x80(s32);
 extern u8 D_00403810[];
 extern u8 D_00403CA0[];
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern s32 g_scene_resource_context_clear_target[];
 extern s32 D_004D27E0[];
 extern s32 D_004D27EC[];
@@ -21,7 +21,7 @@ void background_pre_draw_callback(void)
     u8 *p;
     u8 *count;
     u8 *record;
-    if (*((s8 *)(((u8 *)g_render_data_base) + 0x89b5)) == 1) {
+    if (*((s8 *)(((u8 *)D_00428160) + 0x89b5)) == 1) {
         return;
     }
     index = *((s32 *)(D_00403CA0 + g_scene_resource_context_clear_target[0] * 0x5C + D_004D27E0[0] * 32 + 0x20));

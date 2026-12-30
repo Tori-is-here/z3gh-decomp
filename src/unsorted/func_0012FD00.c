@@ -58,7 +58,7 @@ extern void (*D_0043473C[])(RenderQueuedItem *);
 extern u8 *D_00428010, *D_00427EA8;
 extern s32 D_00428018, D_00427EB0;
 extern RenderQueuedEntry *D_00427EB4;
-extern s32 g_mode_render_context_reset_word_00427EB8, D_00427EC8, D_00427EDC, D_00427EE0, D_00427EE4, D_00427EE8;
+extern s32 D_00427EB8, D_00427EC8, D_00427EDC, D_00427EE0, D_00427EE4, D_00427EE8;
 extern u32 D_00427ED4;
 extern f32 D_00427924, D_00427928, D_0042792C, D_00427930, D_00427ED8;
 extern s32 D_00427918, D_0042791C;
@@ -147,7 +147,7 @@ void func_0012FD00(void)
         saved_header = D_00428010;
         saved_selector = D_00428018;
         saved_mode = D_00427EE8;
-        saved_context = g_mode_render_context_reset_word_00427EB8;
+        saved_context = D_00427EB8;
         saved_depth = D_00427ED4;
         saved_scalar0 = D_00427924;
         saved_scalar1 = D_00427928;
@@ -194,7 +194,7 @@ void func_0012FD00(void)
                 set_resource_translation_context(item->resource_header, item->resource_selector);
             }
             D_00427EE8 = item->mode & 1;
-            g_mode_render_context_reset_word_00427EB8 = (item->mode >> 1) & 1;
+            D_00427EB8 = (item->mode >> 1) & 1;
             D_00427ED4 = (u32)item->depth;
             D_00427924 = item->render_scalars[0];
             D_00427928 = item->render_scalars[1];
@@ -244,7 +244,7 @@ void func_0012FD00(void)
 
         set_resource_translation_context(saved_header, saved_selector);
         D_00427EE8 = saved_mode;
-        g_mode_render_context_reset_word_00427EB8 = saved_context;
+        D_00427EB8 = saved_context;
         D_00427ED4 = saved_depth;
         D_00427924 = saved_scalar0;
         D_00427928 = saved_scalar1;

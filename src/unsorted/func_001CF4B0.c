@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s32 func_001CF4B0(void *arg0, void *arg1)
 {
@@ -14,7 +14,7 @@ s32 func_001CF4B0(void *arg0, void *arg1)
   void *a1 = arg1;
   temp_a1 = *((void **) (((s8 *) a1) + 0x2C));
   new_var2 = (*((s32 *) (((s8 *) temp_a1) + 0x14))) * 4;
-  temp_v1 = *((void **) (((s8 *) (new_var2 + g_render_data_base)) + 0x8974));
+  temp_v1 = *((void **) (((s8 *) (new_var2 + D_00428160)) + 0x8974));
   new_var5 = (f32) (*((f32 *) (((s8 *) temp_a1) + 0)));
   new_var4 = (f32) (*((f32 *) (((s8 *) temp_a1) + 4)));
   new_var3 = (f32) (*((f32 *) (((s8 *) temp_a1) + 8)));

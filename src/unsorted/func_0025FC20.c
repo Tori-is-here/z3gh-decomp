@@ -4,7 +4,7 @@ void *register_tcb(void *, void *, s32, s32, s32, void *);
 M2C_UNK set_resource_translation_context(s32, s32);
 extern u8 *D_00427A04;
 extern u8 D_00422560[];
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern void func_0025E600();
 extern void func_0025E640();
 
@@ -26,7 +26,7 @@ s32 func_0025FC20(s32 arg0, u8 *arg1)
     D_00428300 = 0x04000000;
     D_004282FC = 0;
     set_resource_translation_context(resource, 0x04000000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     state = entry + 0x30;
     *((s32 *)state) = 0;
     *((s32 *)(state + 4)) =

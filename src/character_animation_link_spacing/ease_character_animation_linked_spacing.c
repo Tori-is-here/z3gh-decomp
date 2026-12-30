@@ -33,7 +33,7 @@ void ease_character_animation_linked_spacing(void *animation_state)
     if (*(int8_t *)(state + 0x1ff9)) {
         { uint8_t *linked = *(uint8_t **)(state + 0x1354) + 0x40; float *out = tmp; uint8_t *position = state + 0x40; sub(out,linked,position); }
         tmp[1] = 0.0f;
-        scale_normalize_xyz_copy_and_return_length(13.0f, tmp, tmp);
+        scale_normalize_xyz_copy_and_return_length(tmp, tmp, 13.0f);
         sub(tmp, *(uint8_t **)(state + 0x1354) + 0x40, tmp);
         interpolate(state + 0x40, state + 0x40, 0.1f, tmp);
     }

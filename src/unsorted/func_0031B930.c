@@ -13,7 +13,7 @@ typedef struct {
     u8 *header;
 } TransitionResources;
 
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0042803C;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
@@ -45,7 +45,7 @@ void func_0031B930(u8 *task)
     D_00428300 = 0x6000;
     D_004282FC = 0;
     set_resource_translation_context(header, 0x6000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     if (state->nodes[0]) {
         advance_render_animation_node(state->nodes[0], 1.0f);
         collect_render_queue_records((u8 *)state->nodes[0]);

@@ -31,7 +31,7 @@ typedef struct { u128 b, c; } PushPair;
 typedef struct { RenderVector a; PushPair pair; RenderVector d, e; } PushStateRecord;
 extern TimerState *g_mode_reset_word_004283C4;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 extern f32 D_0042803C;
 void set_resource_translation_context(u8 *, s32);
 void queue_zbuf_register_update(u32, u32);
@@ -61,7 +61,7 @@ void func_002896C0(void)
     D_00428300 = mode;
     D_004282FC = 0;
     set_resource_translation_context(translation, mode);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     queue_zbuf_register_update(0, 1);
     graph = g_mode_reset_word_004283C4->graph;
     push_render_state_record(0);

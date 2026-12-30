@@ -13,7 +13,7 @@ typedef struct {
 } Scene;
 extern Scene *D_00428480;
 extern u8 *D_004282F8;
-extern s32 D_004282FC,D_00428300,g_mode_render_context_reset_word_00427EB8,D_00427CB8;
+extern s32 D_004282FC,D_00428300,D_00427EB8,D_00427CB8;
 extern const char D_004261C0[];
 extern void begin_fade_decrement(s32,s32), set_resource_translation_context(u8 *,s32);
 extern RenderNode *build_render_node_from_source(RenderSource *,f32);
@@ -35,7 +35,7 @@ void func_002AEFC0(u8 *task)
         D_00428300=0x870000;
         D_004282FC=0;
         set_resource_translation_context(translation,0x870000);
-        g_mode_render_context_reset_word_00427EB8=0;
+        D_00427EB8=0;
         switch(mode) {
         case 0:
         case 4:

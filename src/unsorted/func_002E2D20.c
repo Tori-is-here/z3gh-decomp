@@ -12,9 +12,9 @@ typedef struct SceneState {
     RenderRecordNode *node_at_18;
 } SceneState;
 
-extern SceneState *D_00428500;
+extern SceneState *g_mode_reset_word_00428500;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 
 extern void push_render_state_record(const RenderStateRecord *);
 extern void pop_render_state_record(void);
@@ -38,7 +38,7 @@ static inline void restore_position(RenderRecordNode *node, const u8 *restore)
 
 static inline void render_node(RenderRecordNode *node, const f32 *position, const u8 *restore)
 {
-    SceneState *state = D_00428500;
+    SceneState *state = g_mode_reset_word_00428500;
     u8 *resource;
     push_render_state_record(0);
     push_render_state_record(0);
@@ -49,7 +49,7 @@ static inline void render_node(RenderRecordNode *node, const f32 *position, cons
     D_004282FC = 0;
     D_00428300 = 0;
     set_resource_translation_context(resource, 0);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     advance_render_animation_node(node, 1.0f);
     pop_render_state_record();
     restore_position(node, restore);
@@ -59,6 +59,6 @@ static inline void render_node(RenderRecordNode *node, const f32 *position, cons
 
 void func_002E2D20(void)
 {
-    SceneState *scene = D_00428500;
+    SceneState *scene = g_mode_reset_word_00428500;
     render_node(scene->node_at_18, 0, 0);
 }

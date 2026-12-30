@@ -10,7 +10,7 @@ M2C_UNK render_scene_resource_with_callback();
 M2C_UNK set_render_source_vector();
 M2C_UNK set_scene_render_source_addresses();
 extern M2C_UNK func_001FCDA0[];
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void update_character_scene_render_fades(void)
 {
@@ -25,7 +25,7 @@ void update_character_scene_render_fades(void)
   u8 *new_var2;
   u8 *var_s1;
   f32 *fade;
-  temp_s6 = g_render_data_base;
+  temp_s6 = D_00428160;
   new_var = temp_s6;
   var_s5 = temp_s6 + 0x830;
   if (((*((s8 *) (temp_s6 + 0x89B5))) != 1) && ((*((f32 *) (temp_s6 + 0x8970))) < 1.0f))

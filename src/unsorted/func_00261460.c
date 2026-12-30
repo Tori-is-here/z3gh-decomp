@@ -4,7 +4,7 @@ void func_002116B0(s32 a0, f32 a1, f32 a2, f32 a3, f32 a4);
 void *register_tcb(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, void *a5);
 extern u8 D_00422670[];
 extern s8 D_00428074;
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern void func_00261380();
 
 typedef struct {
@@ -35,9 +35,9 @@ s32 func_00261460(void *arg0, void *arg1)
   temp_v0 = register_tcb(&func_00261380, 0, temp_s1, 0x400, 0x800002, D_00422670);
   data = (u8 *)temp_v0 + 0x30;
   *(s32 *)data = temp_s2;
-  if (g_render_data_base != 0)
+  if (D_00428160 != 0)
   {
-    var_f0 = *((f32 *) (((s8 *) g_render_data_base) + 0x8930));
+    var_f0 = *((f32 *) (((s8 *) D_00428160) + 0x8930));
   }
   else
   {

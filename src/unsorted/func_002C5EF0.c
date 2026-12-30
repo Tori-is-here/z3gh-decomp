@@ -12,7 +12,7 @@ extern void set_resource_translation_context(s32, s32);
 extern void transform_four_vectors_with_two_global_matrices(s32);
 extern u8 g_mode_vu_render_state_context_003A7000[128];
 extern void *D_00427D24;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 
 void func_002C5EF0(void)
 {
@@ -30,7 +30,7 @@ void func_002C5EF0(void)
     vector[3] = 1.0f;
     vu_translate(vector);
     func_0020C3C0(0);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     temp_a0 = *((s32 *)(((u8 *)D_00427D24) + 0xD0));
     if (temp_a0 != 0) {
         set_resource_translation_context(temp_a0, *((s32 *)(((u8 *)D_00427D24) + 0xD8)));

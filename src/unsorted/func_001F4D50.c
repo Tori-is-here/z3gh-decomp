@@ -6,15 +6,15 @@ u8 *get_current_collision_scene_record(void);
 void set_render_alpha_factor(f32);
 void set_resource_translation_context(u8 *, s32);
 void update_render_state_words(s32, s32, s32, s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 extern u8 *D_0042823C;
 extern union { u128 quad; f32 lanes[4]; } D_004D2790;
 
 void func_001F4D50(u8 *arg0)
 {
   u8 *record = arg0 + 0x30;
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   set_resource_translation_context(*((u8 **) (arg0 + 0x54)), 0x02003000);
   {
     u32 flags = *((u32 *) (arg0 + 0x20));
@@ -32,10 +32,10 @@ void func_001F4D50(u8 *arg0)
         D_004D2790.lanes[3] = 1.0f;
         D_0042823C = (u8 *)&D_004D2790;
       }
-      if (!((*((f32 *) (g_render_data_base + 0x896C))) <= 0.0f))
+      if (!((*((f32 *) (D_00428160 + 0x896C))) <= 0.0f))
       {
-        exchange_render_packed_color_word(*((s32 *) (g_render_data_base + 0x8968)));
-        set_render_alpha_factor(*((f32 *) (g_render_data_base + 0x896C)));
+        exchange_render_packed_color_word(*((s32 *) (D_00428160 + 0x8968)));
+        set_render_alpha_factor(*((f32 *) (D_00428160 + 0x896C)));
         update_render_state_words(0x8000, 0, 0, 0x8000, 0);
       }
     }
@@ -47,7 +47,7 @@ void func_001F4D50(u8 *arg0)
     if ((flags & 0x800) || (flags & 0x8000))
     {
       D_0042823C = 0;
-      if (!((*((f32 *) (g_render_data_base + 0x896C))) <= 0.0f))
+      if (!((*((f32 *) (D_00428160 + 0x896C))) <= 0.0f))
       {
         update_render_state_words(0, 0x8000, 0, 0, 0);
       }

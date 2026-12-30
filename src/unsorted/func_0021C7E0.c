@@ -8,8 +8,8 @@ void dispatch_descriptor_record_phase_callbacks(u8 *);
 s32 pop_vu_register_states(u32);
 s32 push_vu_register_state(const void *);
 void set_resource_translation_context(const void *,u32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 static inline u8 *state_ptr(u8 *p) {
     if (p) return p + 0x60;
     return 0;
@@ -27,14 +27,14 @@ void func_0021C7E0(u8 *arg0)
   u8 *dst;
   temp_s0 = *((s16 *) (arg0 + 0x54));
   temp_s2 = *((u8 **) (arg0 + 0x30));
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   temp_v0 = (u8 *)(uintptr_t)(u32)func_00248190(*(s32 *)(temp_s2 + 0x1350));
   temp_a3 = (*((s32 *) (temp_v0 + 8))) + temp_s0;
   temp_a2 = (u8 *)&((const void **)(temp_v0 + 0x14))[temp_a3];
   set_resource_translation_context(*(const void **)temp_a2, *(u32 *)(temp_s2 + 0x1350) * 0x600u + 0x03004000u + (u32)temp_s0 * 0x30u);
-  var_a0 = state_ptr(g_render_data_base);
+  var_a0 = state_ptr(D_00428160);
   push_vu_register_state(var_a0);
-  src = *((u8 **) (g_render_data_base + 0x264));
+  src = *((u8 **) (D_00428160 + 0x264));
   dst = (u8 *) (&sp40);
   /* VU0 macro code */
 asm volatile {

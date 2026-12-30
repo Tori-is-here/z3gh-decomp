@@ -12,7 +12,7 @@ extern void func_0020B990(uint32_t mask, uint32_t enabled);
 extern void func_0020BB50(uint32_t mask, uint32_t enabled);
 extern void func_002D7B40(int32_t scene_index, int32_t action_code);
 extern void func_002D7BB0(void);
-extern void FUN_old_001F3EC0(void);
+extern void func_001F6CA0(void);
 extern void func_001EA470(int32_t int_arg0, int32_t int_arg1,
                           int32_t int_arg2, int32_t int_arg3,
                           float float_arg0, float float_arg1);
@@ -74,7 +74,7 @@ void dispatch_collision_event_ordinal(int32_t scene_index,
                                       CollisionSurfaceEvent *event);
 
 
-/* Target 0x001F9BB0 (2004 release). action_code is an explicit second register argument. */
+/* Target 0x001FCB50. action_code is an explicit second register argument. */
 void apply_collision_scene_action(int32_t scene_index, int32_t action_code);
 
 

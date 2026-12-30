@@ -1,5 +1,5 @@
 #include "m2c_prelude.h"
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 D_00541920[];
 typedef struct { u8 prefix[0x14]; u8 *relocated_entries[19]; } SceneResourceBlob;
 
@@ -14,7 +14,7 @@ extern void process_resource_tree_character_fields(u8 *,u8 *);
 #define F(p,o) (*(f32 *)((p)+(o)))
 void func_00239FB0(void)
 {
-    u8 *scene=g_render_data_base;
+    u8 *scene=D_00428160;
     u8 *actor;
     s32 i=0;
     s32 offset;
@@ -24,8 +24,8 @@ void func_00239FB0(void)
         offset=0;
         do {
             u8 *desc;
-            actor=g_render_data_base+offset+0x830;
-            switch(H(g_render_data_base,0x7e2)) {
+            actor=D_00428160+offset+0x830;
+            switch(H(D_00428160,0x7e2)) {
             case 0:
                 B(row,0x16)=((const SceneResourceBlob *)P(row,4))->relocated_entries[B(scene,0x8af5)][H(P(actor,0x1cf4),0x1c)];
                 break;
@@ -91,7 +91,7 @@ void func_00239FB0(void)
             H(row,0xbc)=-1;
             H(row,0xbe)=0;
             process_resource_tree_character_fields(actor,P(P(actor,0x1544),8));
-            scene=g_render_data_base;
+            scene=D_00428160;
             ++i;
             offset+=0x2030;
             row+=0xc0;

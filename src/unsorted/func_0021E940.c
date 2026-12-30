@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 extern u8 *D_00427A04;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_0021E940(s32 arg0)
 {
@@ -12,7 +12,7 @@ s32 func_0021E940(s32 arg0)
     return -1;
   }
   var_v0 = 0;
-  if (0 < (*((s32 *) (((s8 *) g_render_data_base) + 0x8918))))
+  if (0 < (*((s32 *) (((s8 *) D_00428160) + 0x8918))))
   {
     var_a2 = D_00427A04;
     loop_5:
@@ -23,7 +23,7 @@ s32 func_0021E940(s32 arg0)
 
     var_v0 += 1;
     var_a2 += 0x1E0;
-    if (var_v0 >= (*((s32 *) (((s8 *) g_render_data_base) + 0x8918))))
+    if (var_v0 >= (*((s32 *) (((s8 *) D_00428160) + 0x8918))))
     {
       goto block_10;
     }

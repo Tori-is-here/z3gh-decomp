@@ -3,7 +3,7 @@ u8 *get_current_collision_scene_record(void);
 s32 exchange_render_packed_color_word(s32);
 void set_render_alpha_factor(f32);
 void update_render_state_words(s32,s32,s32,s32,s32);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 *D_0042823C;
 extern union { u128 quad; f32 lanes[4]; } D_004D2790;
 void func_001F6BE0(u8 *arg0)
@@ -26,10 +26,10 @@ void func_001F6BE0(u8 *arg0)
         D_004D2790.lanes[3] = 1.0f;
         D_0042823C = (u8 *)&D_004D2790;
       }
-      if (!((*((f32 *) (((u8 *) g_render_data_base) + 0x896C))) <= 0.0f))
+      if (!((*((f32 *) (((u8 *) D_00428160) + 0x896C))) <= 0.0f))
       {
-        exchange_render_packed_color_word(*((s32 *) (((u8 *) g_render_data_base) + 0x8968)));
-        set_render_alpha_factor(*((f32 *) (((u8 *) g_render_data_base) + 0x896C)));
+        exchange_render_packed_color_word(*((s32 *) (((u8 *) D_00428160) + 0x8968)));
+        set_render_alpha_factor(*((f32 *) (((u8 *) D_00428160) + 0x896C)));
         update_render_state_words(0x8000, 0, 0, 0x8000, 0);
       }
     }

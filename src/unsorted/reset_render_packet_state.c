@@ -7,7 +7,7 @@ extern s32 D_00427EA4;
 extern s32 D_00427EA8;
 extern s32 D_00427EAC;
 extern s32 D_00427EB0;
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern volatile s32 D_00427EC0;
 extern volatile s32 D_00427EC4;
 extern volatile s32 D_00427EC8;
@@ -30,7 +30,7 @@ void reset_render_packet_state(void)
   D_00427EF0 = -1;
   D_00427F08 = 0;
   D_00427F0C = 0;
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   D_00427EC8 = -1;
   D_00427ECC = -1;
   *D_00434540 = 0x3000001E;

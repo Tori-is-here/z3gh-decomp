@@ -11,7 +11,7 @@ void sample_render_track_c_from_segment_chain(void *,void *,s32,float);
 void sample_render_track_d_from_segment_chain(void *,void *,s32,float);
 void set_resource_translation_context(s32,s32);
 void update_render_state_record(void *);
-extern s32 g_mode_render_context_reset_word_00427EB8,D_004282F8,D_004282FC,D_00428300;
+extern s32 D_00427EB8,D_004282F8,D_004282FC,D_00428300;
 extern float D_0042803C;
 typedef struct Node { char pad[16]; float time; } Node;
 typedef struct Obj { s8 selected,p1,kind,p3,mode,oldmode; char pad[10]; Node *main; Node *nodes[2]; Node *extra; } Obj;
@@ -38,7 +38,7 @@ void func_002EBAA0(Obj *obj)
   D_00428300 = 0x6000;
   D_004282FC = 0;
   set_resource_translation_context(resource, 0x6000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   node = obj->main;
   if (node)
   {

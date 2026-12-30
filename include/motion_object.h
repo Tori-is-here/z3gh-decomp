@@ -252,7 +252,7 @@ void solve_motion_chain_point_constraint(MotionObject *object,
                                          int32_t chain_index,
                                          const MotionVector4 *target_point,
                                          int32_t mode);
-/* Target 0x001D5900 (2004 release); applies one half-angle rotation and refreshes chain state. */
+/* Target 0x001D6620; applies one half-angle rotation and refreshes chain state. */
 void apply_motion_chain_point_rotation(MotionObject *object,
                                        int32_t chain_index,
                                        const MotionVector4 *target_point);

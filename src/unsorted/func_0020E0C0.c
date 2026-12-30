@@ -9,7 +9,7 @@ void set_global_float_quad(f32, f32, f32, f32);
 void set_resource_translation_context(u8 *, s32);
 void transform_vectors_with_vu_matrix(const f32 [4][4]);
 void update_render_state_words(s32, s32, s32, s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0044AAB8[];
 extern f32 D_0044AAF8[];
 
@@ -18,7 +18,7 @@ void func_0020E0C0(u8 *arg0)
     f32 sp20[4] __attribute__((aligned(16)));
     f32 temp_f12;
     if (*(s32 *)(arg0 + 0x88)) {
-        g_mode_render_context_reset_word_00427EB8 = 0;
+        D_00427EB8 = 0;
         set_resource_translation_context(*(u8 **)(arg0 + 0x88), *(s32 *)(arg0 + 0x20E4));
     }
     if (*(s32 *)(arg0 + 0x20EC) & 8) {

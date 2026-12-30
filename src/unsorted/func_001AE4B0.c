@@ -6,7 +6,7 @@ M2C_UNK memcpy_001256A0();
 M2C_UNK set_render_feature_bit_0();
 M2C_UNK update_character_audio_resource_transition_routes();
 extern s32 D_00428154;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern M2C_UNK D_00586640[];
 
 void func_001AE4B0(s32 arg0)
@@ -19,7 +19,7 @@ void func_001AE4B0(s32 arg0)
   u8 *temp_s2;
   u8 *temp_v0;
   u8 *var_s0;
-  temp_s2 = g_render_data_base;
+  temp_s2 = D_00428160;
   if (arg0 != 0)
   {
     new_var = (s8 *) temp_s2;
@@ -67,6 +67,6 @@ void func_001AE4B0(s32 arg0)
     set_render_feature_bit_0(0);
     func_002D7AB0(0);
   }
-  *((s8 *) (((s8 *) g_render_data_base) + 0x89B5)) = 0;
+  *((s8 *) (((s8 *) D_00428160) + 0x89B5)) = 0;
   func_002D8360();
 }

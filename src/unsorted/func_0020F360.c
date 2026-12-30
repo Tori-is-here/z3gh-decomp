@@ -5,7 +5,7 @@ typedef union JointPosition {
     f32 lane[4];
 } JointPosition;
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern f32 scale_normalize_xyz_copy_and_return_length(f32, f32 *, const f32 *);
 
 void func_0020F360(JointPosition *out, const u8 *actor, u32 joint, f32 partner_scale, f32 scene_scale)
@@ -14,7 +14,7 @@ void func_0020F360(JointPosition *out, const u8 *actor, u32 joint, f32 partner_s
     {
         JointPosition *delta = &displacement;
         const u8 *origin = actor + 0x650;
-        const u8 *reference = *(const u8 **)(g_render_data_base + 0x264);
+        const u8 *reference = *(const u8 **)(D_00428160 + 0x264);
         /* VU0 macro code */
         asm volatile {
             lqc2 vf1, 0(reference)

@@ -1,6 +1,6 @@
 #include "m2c_prelude.h"
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001CF7B0(void *arg0, u8 *arg1)
 {
@@ -17,11 +17,11 @@ s32 func_001CF7B0(void *arg0, u8 *arg1)
   flag = *((s32 *) (params + 8));
   index = *((s32 *) (params + 12));
   new_var = index * 4;
-  dest = *((u8 **) (((u8 *) (new_var + ((s32) g_render_data_base))) + 0x8974));
+  dest = *((u8 **) (((u8 *) (new_var + ((s32) D_00428160))) + 0x8974));
   *((s8 *) (dest + 0x1A5E)) = flag;
   *((s8 *) (dest + 0x1A64)) = (~flag) != 0;
   *((s16 *) (dest + 0x1A66)) = value;
-  *((f32 *) (dest + 0x1A68)) = *((f32 *) (g_render_data_base + 0x8930));
+  *((f32 *) (dest + 0x1A68)) = *((f32 *) (D_00428160 + 0x8930));
   *((s32 *) (dest + 0x1A60)) = (s32) (65536.0f * (angle / 360.0f));
   return 1;
 }

@@ -5,7 +5,7 @@ M2C_UNK dispatch_character_audio_fade_mode();
 M2C_UNK dispatch_character_operation_callback();
 M2C_UNK memset_00125858();
 M2C_UNK select_character_audio_variant_and_request();
-extern void *g_render_data_base;
+extern void *D_00428160;
 void func_001B04F0(void) {
     s8 sp80[0x10];
     s8 sp30[0x50];
@@ -13,7 +13,7 @@ void func_001B04F0(void) {
     s32 var_a3;
     s8 *var_a2;
     struct State { s8 pad[0x8918]; s32 count; } *temp_s0;
-    temp_s0 = g_render_data_base;
+    temp_s0 = D_00428160;
     *((s32 *) ((s8 *) temp_s0 + 0x8938)) = 4;
     *((s32 *) ((s8 *) temp_s0 + 0x894C)) = 0;
     *((s32 *) ((s8 *) temp_s0 + 0x8950)) = 0;

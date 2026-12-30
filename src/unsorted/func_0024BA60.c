@@ -9,7 +9,7 @@ M2C_UNK func_002D2810();
 M2C_UNK retire_tcb_records_by_masks();
 M2C_UNK set_record_word_0x38_to_minus_one();
 extern void *D_00427A5C;
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 extern u8 D_00542810[];
 
 void func_0024BA60(void)
@@ -23,7 +23,7 @@ void func_0024BA60(void)
     off = 0;
     p = D_00542810;
     for (i = 0; i < 2; i++) {
-        r = ((u8 *)(g_render_data_base + off)) + 0x830;
+        r = ((u8 *)(D_00428160 + off)) + 0x830;
         q = p + 0x10;
         if (*((s16 *)(p + 0x3E)) == 0) {
             func_00249080(*((s32 *)(r + 0x1350)), 1);

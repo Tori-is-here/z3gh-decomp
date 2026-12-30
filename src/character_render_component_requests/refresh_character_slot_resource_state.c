@@ -33,7 +33,7 @@ void *queue_character_render_slot_component_file_request_if_idle(
     void *character_state, int32_t slot_index);
 
 
-/* Target 0x001C8A50 (2004 release). Initialize a slot's metadata and resource context from
+/* Target 0x001C9CC0. Initialize a slot's metadata and resource context from
  * the selected variant, then publish its context and selected view. */
 void *create_character_render_slot_resource_context(
     void *character_state, int32_t slot_index, int32_t selected_meta_index,

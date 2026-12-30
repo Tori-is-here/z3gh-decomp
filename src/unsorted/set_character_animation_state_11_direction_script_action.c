@@ -9,7 +9,7 @@ typedef struct {
     u32 state_parameter;
     u32 character_index;
 } DirectionArguments;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 uint32_t set_character_animation_state_11_direction_script_action(
     uint64_t unused_action_state, ScriptVmContext *context)
 {
@@ -17,7 +17,7 @@ uint32_t set_character_animation_state_11_direction_script_action(
     f32 scale = args->scale;
     u32 state_parameter = args->state_parameter;
     u32 character_index = args->character_index;
-    u8 *state = ((u8 **)(g_render_data_base + 0x8974))[character_index];
+    u8 *state = ((u8 **)(D_00428160 + 0x8974))[character_index];
     *(s16 *)(state + 0xcb4) = (s16)state_parameter;
     {
         f32 *direction = (f32 *)(state + 0xd0);
@@ -32,7 +32,7 @@ uint32_t set_character_animation_state_11_direction_script_action(
         }
     }
     ((f32 *)(state + 0xd0))[1] = 0.0f;
-    scale_normalize_xyz_copy_and_return_length(scale,(f32 *)(state + 0xd0),(const f32 *)(state + 0xd0));
+    scale_normalize_xyz_copy_and_return_length((f32 *)(state + 0xd0),(const f32 *)(state + 0xd0), scale);
     dispatch_character_state_action(state, 0x11);
     return 1;
 }

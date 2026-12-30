@@ -8,17 +8,17 @@
 #define CHARACTER_ACTION_CALLBACK_4 0x0046A750u
 #define CHARACTER_ACTION_SHARED_CONTEXT 0x00470570u
 
-extern void FUN_old_001F9BB0(int32_t first, int32_t second);
+extern void apply_collision_scene_action(int32_t first, int32_t second);
 extern void func_00217620(int32_t first, int32_t second);
-extern void FUN_old_00214FD0(void);
+extern void func_00217390(void);
 extern void func_0021A570(int32_t dispatch_index, const void *request_record);
 extern void func_0022AA80(int32_t event_code, const void *event_record);
-extern void FUN_old_00243DE0(int32_t mode, const void *record);
-extern void FUN_old_001DA4C0(void);
+extern void func_002481B0(int32_t mode, const void *record);
+extern void reset_character_shot_control_runtime(void);
 extern void FUN_old_001B0B10(void);
 extern void FUN_old_001B0810(void);
 
-/* Target 0x002366E0 (2004 release), callback-table selector 7. The two five-word payloads
+/* Target 0x0023A4B0, callback-table selector 7. The two five-word payloads
  * only have their final words initialized here; their other fields are
  * populated by the callees or consumed as opaque state. */
 void run_character_action_callback_7(void);

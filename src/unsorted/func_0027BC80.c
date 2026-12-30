@@ -13,7 +13,7 @@ void push_render_state_record(s32);
 void queue_zbuf_register_update(s32, s32);
 void render_record_if_active(u8 *);
 void set_resource_translation_context(s32,s32);
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern f32 D_0042803C;
 extern u8 *D_004283AC;
 #define S(p,o) (*(s32 *)((u8 *)(p)+(o)))
@@ -41,7 +41,7 @@ void func_0027BC80(void) {
  D_00428300=0x11401400;
  D_004282FC=0;
  set_resource_translation_context(context,0x11401400);
- g_mode_render_context_reset_word_00427EB8=0;
+ D_00427EB8=0;
  queue_zbuf_register_update(0,1);
  resources=*(Resources **)(D_004283AC+0x28);
  push_render_state_record(0);

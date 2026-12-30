@@ -10,8 +10,8 @@
 
 extern void FUN_old_0013C580(uint32_t allocation_address);
 
-/* Target entry 0x00218960 (2004 release): test the route index stored at record offset +8. */
-uint32_t script_audio_route_state_probe(const uint32_t *record_fields);
+/* Target entry 0x0021AB00: test the route index stored at record offset +8. */
+uint32_t script_audio_route_state_probe(uint32_t *record_fields);
 
 
 extern uint32_t g_script_vm_action_word_00428328;

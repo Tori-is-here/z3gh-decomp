@@ -39,7 +39,7 @@ extern const char g_character_hyper_control_task_name[]; /* 0x004695A0 (2004 rel
 void update_character_se_play_task(void *task_record);
 extern const CharacterAnimationCallback
     g_character_animation_callbacks[]; /* ELF table 0x004208F0 */
-extern void * volatile g_current_character_animation_event_records; /* 0x00470588 (2004 release) */
+extern void * volatile g_current_character_animation_event_records; /* 0x00428178 */
 /* Pointer word at 0x004284E8; the pointed-to status block has selector fields
  * at offsets +0x32..+0x3C. */
 extern volatile uint8_t * volatile g_character_animation_status_context;

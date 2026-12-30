@@ -4,7 +4,7 @@ s32 func_00230260();
 M2C_UNK advance_render_animation_node(s32 arg0, float arg1);
 M2C_UNK set_resource_translation_context();
 extern void *D_00410644[4];
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -23,7 +23,7 @@ void func_002F4E20(void)
   D_004282FC = 0;
   set_resource_translation_context(temp_a0, 0x05000000);
   new_var = (s8 *) temp_s0;
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   advance_render_animation_node(*((s32 *) (new_var + 4)), 1.0f);
   if (func_00230260(*((s32 *) (new_var + 4))) == 0xFF)
   {

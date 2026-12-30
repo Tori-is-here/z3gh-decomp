@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 2,553 / 4,760 (53.63%) | 421,748 / 1,667,488 (25.29%) |
+| game | 2,683 / 4,760 (56.36%) | 452,408 / 1,667,488 (27.13%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 2,553 / 8,434 (30.27%) | 421,748 / 2,199,616 (19.17%) |
+| all | 2,683 / 8,434 (31.81%) | 452,408 / 2,199,616 (20.56%) |
 <!-- /progress -->
 
 ## Building
@@ -58,12 +58,16 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   reads through; and the small inlined helper in `include/task_callback.h` for giving a task its next
   callback. Also: loops that index by the counter instead of stepping a pointer, `break` instead of `return`
   inside a final loop or `switch`, `switch` with a single case, `x += y` for a value computed in two steps, and
-  float parameters after the pointers.
+  float parameters after the pointers. Reading through a pointer to a structure, rather than
+  `*(s32 *)((s8 *)p + 0x10)`, also changes which offsets the compiler keeps in the load. When a value is
+  tested against zero, a pointer and an integer give a different branch layout. Functions that take `s16` or
+  `s8` arguments need that in their prototype.
 - The game mode callbacks all start with the inlined test in `include/mode_exit.h`. Greatest Hits added a
   button that leaves the mode there.
 - Structures that grew, by offset in the 2004 release: the battle context at `D_00428160` is 0x40 larger from
   about 0x88A0 on; a fighter is 0x2030 bytes instead of 0x2020, with fields 0x17D0-0x18AC four bytes later;
-  each of the eight records of 0x190 bytes in the scene context at `D_00427A04` is now 0x1E0.
+  each of the eight records of 0x190 bytes in the scene context at `D_00427A04` is now 0x1E0;
+  a video playback slot is 0x110 bytes instead of 0x108.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 

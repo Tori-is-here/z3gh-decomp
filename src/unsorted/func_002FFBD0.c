@@ -6,7 +6,7 @@ void append_render_queue_record(s32);
 void collect_render_queue_records(void *);
 void flush_render_queue_records(void);
 void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0042803C;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
@@ -35,13 +35,13 @@ void func_002FFBD0(void *arg0)
     D_00428300 = 0x6000;
     D_004282FC = 0;
     set_resource_translation_context(a, 0x6000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     a = *((s32 *)(((u8 *)D_00428550) + 0xC));
     D_004282F8 = a;
     D_00428300 = 0x6000;
     D_004282FC = 0;
     set_resource_translation_context(a, 0x6000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     node = s->node;
     if (node != 0) {
         advance_render_animation_node(node, 1.0f);

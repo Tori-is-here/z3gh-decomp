@@ -6,7 +6,7 @@ void set_resource_translation_context(s32 a, s32 b);
 extern u8 *D_00427A04;
 extern u8 D_00426EB0[];
 extern u8 D_00426EC0[];
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -33,7 +33,7 @@ void func_002F3B00(void)
   D_00428300 = 0x04001000;
   D_004282FC = 0;
   set_resource_translation_context(a, 0x04001000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   D_0057E858[0] = build_render_node_from_source(**(s32 **)(*(u8 **)(p + 0x10F8) + 0x14), 0.0f);
   D_0057E804[0] = 1;
   D_0057E864[0] = 300.0f;

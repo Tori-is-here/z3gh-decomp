@@ -17,9 +17,9 @@ typedef struct {
     RenderRecordNode *node_78;
 } SceneState;
 
-extern SceneState *D_00428500;
+extern SceneState *g_mode_reset_word_00428500;
 extern u8 *D_004282F8;
-extern s32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC, D_00428300, D_00427EB8;
 
 extern void push_render_state_record(const RenderStateRecord *);
 extern void pop_render_state_record(void);
@@ -53,7 +53,7 @@ static inline void render_node(SceneState *state, RenderRecordNode *node, const 
     D_004282FC = 0;
     D_00428300 = 0;
     set_resource_translation_context(resource, 0);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     advance_render_animation_node(node, 1.0f);
     pop_render_state_record();
     restore_color(node, color);
@@ -63,12 +63,12 @@ static inline void render_node(SceneState *state, RenderRecordNode *node, const 
 
 void func_002E2390(void)
 {
-    SceneState *scene = D_00428500;
+    SceneState *scene = g_mode_reset_word_00428500;
     RenderRecordNode *next;
     RenderRecordNode *last;
     render_node(scene, scene->node_78, 0, 0);
     next = scene->node_5c;
-    render_node(D_00428500, next, 0, 0);
+    render_node(g_mode_reset_word_00428500, next, 0, 0);
     last = scene->node_60;
-    render_node(D_00428500, last, 0, 0);
+    render_node(g_mode_reset_word_00428500, last, 0, 0);
 }

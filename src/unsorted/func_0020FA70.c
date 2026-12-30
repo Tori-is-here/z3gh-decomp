@@ -1,11 +1,11 @@
 #include "m2c_prelude.h"
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_0020FA70(void *output)
 {
     u128 delta;
-    const u8 *view = *(u8 **)(g_render_data_base + 0x264);
+    const u8 *view = *(u8 **)(D_00428160 + 0x264);
     const u8 *second = view + 0x10;
     u128 *scratch = &delta;
 

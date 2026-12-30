@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 M2C_UNK update_render_state_words();
-extern void *g_render_data_base;
+extern void *D_00428160;
 extern s32 D_0042823C;
 
 void func_001F6B60(void *arg0)
@@ -11,7 +11,7 @@ void func_001F6B60(void *arg0)
   if ((temp_a0 & 0x800) || (temp_a0 & 0x8000))
   {
     D_0042823C = 0;
-    if (!((*((f32 *) (((s8 *) g_render_data_base) + 0x896C))) <= 0.0f))
+    if (!((*((f32 *) (((s8 *) D_00428160) + 0x896C))) <= 0.0f))
     {
       update_render_state_words(0, 0x8000, 0, 0, 0);
     }

@@ -19,12 +19,13 @@ struct SelectionMenuState {
     s32 context, anim, pad0C, node;
     u8 pad14[0x14];
     s32 node2;
-    u8 pad2C[4];
+    u8 pad2C[0x19];
     u8 selected, count;
+    u8 pad47;
     u16 flags;
-    u8 pad34[12];
+    u8 pad4A[0xE];
     f32 value;
-    u8 pad44[8];
+    u8 pad5C[8];
     void *cue_node;
     s32 audio_route;
     u8 playback_phase;
@@ -37,7 +38,7 @@ struct SelectionMenuTask {
 };
 
 void func_00268E50(SelectionMenuState *);
-void FUN_old_00265A00(SelectionMenuTask *);
-void FUN_old_00265BF0(void *);
+void func_00268FF0(SelectionMenuTask *);
+void func_002691B0(void *);
 
 #endif

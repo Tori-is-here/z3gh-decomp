@@ -8,7 +8,7 @@ typedef struct {
 } Entry2B0CA0;
 
 s32 func_002B8190(u8 *arg0, s32 arg1);
-extern u8 *D_004284C8;
+extern u8 *g_mode_reset_word_004284C8;
 extern Entry2B0CA0 D_00496120[];
 
 static inline s32 is_free_old_002B0CA0(u8 *arg0, s32 id)
@@ -49,7 +49,7 @@ s32 func_002B8190(u8 *arg0, s32 arg1)
   id = *slot;
   if (!is_free_old_002B0CA0(arg0, id))
   {
-    *((s32 *) (D_004284C8 + 0x30)) = 4;
+    *((s32 *) (g_mode_reset_word_004284C8 + 0x30)) = 4;
     return 0;
   }
   for (i = 0, p = base; i < 7; i++, p++)

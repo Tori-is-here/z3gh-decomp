@@ -9,12 +9,12 @@ f32 normalize_vector3_in_place(f32 [4]);
 void save_vu_matrix_and_load_optional(const void *);
 extern s32 g_mode_vu_render_state_context_003A7000[];
 extern u8 *D_00427A5C;
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 static inline s32 get8944(void)
 {
-  if (g_render_data_base != 0)
-    return *((s16 *) (g_render_data_base + 0x8984));
+  if (D_00428160 != 0)
+    return *((s16 *) (D_00428160 + 0x8984));
   return 0;
 }
 

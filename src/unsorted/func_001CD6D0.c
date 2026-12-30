@@ -11,7 +11,7 @@ void retire_tcb_record(void *);
 extern void func_001CC130();
 extern void func_001CC160();
 extern u8 D_004208C0[];
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001CD6D0(u8 **arg0, u8 *arg1)
 {
@@ -34,7 +34,7 @@ s32 func_001CD6D0(u8 **arg0, u8 *arg1)
     *((s32 *)(t + 0x3C)) = c;
     *((s32 *)(t + 0x40)) = b;
     s = (Sub *)(t + 0x30);
-    g = g_render_data_base;
+    g = D_00428160;
     if (*((s32 *)(g + 0x892C)) == 0) {
         s->count++;
         if (!(s->count * *((f32 *)(g + 0x8930)) < s->limit)) {

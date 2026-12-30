@@ -2,7 +2,7 @@
 
 u32 lookup_animation_hyper_mode_mask(void);
 s32 roll_character_animation_mode_gate(void *,s32);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 query_character_animation_mode_gate(void *arg0, s32 selector_mode)
 {
@@ -10,7 +10,7 @@ s32 query_character_animation_mode_gate(void *arg0, s32 selector_mode)
   const u8 *runtime;
   if (*(s8 *)((u8 *)arg0 + 0x1FF8) < 2)
     return 0;
-  runtime = g_render_data_base;
+  runtime = D_00428160;
   switch (*(const s16 *)(runtime + 0x7E2))
   {
     case 3:

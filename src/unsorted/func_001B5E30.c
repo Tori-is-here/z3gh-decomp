@@ -15,7 +15,7 @@ void func_0021A570(s32, M2 *);
 void record_character_animation_status_event(s32, void *);
 void scale_vector4(f32, f32 *, const f32 *);
 extern void (*D_0041FB0C[])(u8 *);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_001B5E30(u8 *arg0)
 {
@@ -40,7 +40,7 @@ void func_001B5E30(u8 *arg0)
   p = *((u8 **) (arg0 + 0x1354));
   if ((*((s16 *) (p + 0xCAC))) == 0x14)
   {
-    scale_vector4(3.0f * (*(f32 *)(g_render_data_base + 0x8930) * *(f32 *)(p + 0xC9C)), v.vec, (const f32 *)(p + 0xD0));
+    scale_vector4(3.0f * (*(f32 *)(D_00428160 + 0x8930) * *(f32 *)(p + 0xC9C)), v.vec, (const f32 *)(p + 0xD0));
     src = *((u8 **) (arg0 + 0x1354));
     dst = arg0 + 0x40;
     tmp = (u8 *)&v;

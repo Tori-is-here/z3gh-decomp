@@ -413,7 +413,7 @@ uint32_t store_script_route_state_test_result(uint32_t *slot_address_field,
     record_index = *(const uint32_t *)(uintptr_t)context->registers[0][11];
     base = g_character_script_runtime_context_pointer_00428160;
     context->registers[0][0] = script_audio_route_state_probe(
-        (const uint32_t *)(uintptr_t)(base + (record_index << 5) + 0x5c4u));
+        (uint32_t *)(uintptr_t)(base + (record_index << 5) + 0x5c4u));
     return 1;
 }
 

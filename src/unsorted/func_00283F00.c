@@ -3,7 +3,7 @@ void *acquire_render_record_node(void *, float);
 void *build_render_node_from_source(void *, float);
 M2C_UNK collect_render_node_graph();
 M2C_UNK set_resource_translation_context();
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern void *D_004283B8;
 void func_00283F00(void *arg0)
 {
@@ -18,7 +18,7 @@ void func_00283F00(void *arg0)
   D_00428300 = 0x2000;
   D_004282FC = 0;
   set_resource_translation_context(context, 0x2000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   node = *(s32 *)(self + 20);
   if (node != 0) {
     collect_render_node_graph(node, 1);

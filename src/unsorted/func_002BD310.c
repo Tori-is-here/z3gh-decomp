@@ -49,7 +49,7 @@ M2C_UNK func_002BD060();
 RenderNode * build_render_node_from_source(s32, f32);
 M2C_UNK collect_render_node_graph();
 M2C_UNK set_resource_translation_context();
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -74,7 +74,7 @@ void func_002BD310(Obj_002B5B30_a0 *arg0)
   D_00428300 = 0xFF00;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0, 0xFF00);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   if ((*((u16 *) (((s8 *) temp_s2) + 0x2C))) & 1)
   {
     func_00145200(0, 0, *D_004960D0);

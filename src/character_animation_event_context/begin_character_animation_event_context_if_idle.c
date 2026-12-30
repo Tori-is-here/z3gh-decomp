@@ -1,13 +1,13 @@
 #include "m2c_prelude.h"
 
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void begin_character_animation_event_context_if_idle(void *arg0, s32 arg1)
 {
     s8 *new_var;
     s32 new_var2;
-    new_var = g_render_data_base;
-    if (*(((s8 *)g_render_data_base) + (0x8AF2 & 0xFFFFu)) > 0) {
+    new_var = D_00428160;
+    if (*(((s8 *)D_00428160) + (0x8AF2 & 0xFFFFu)) > 0) {
         return;
     }
     *(new_var + 0x8AED) = 1;

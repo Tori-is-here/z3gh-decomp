@@ -13,7 +13,7 @@ typedef struct SceneResourceBlob {
     u8 *relocated_entries[19];
 } SceneResourceBlob;
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern SceneResourceSlot D_00541920[];
 extern void relocate_resource_blob_pointers(void *);
 extern void release_file_request(u8 *, s32);
@@ -23,7 +23,7 @@ void func_0023A2C0(void)
     s32 index = 0;
     SceneResourceSlot *slot;
 
-    if (0 < *(s32 *)(g_render_data_base + 0x8918)) {
+    if (0 < *(s32 *)(D_00428160 + 0x8918)) {
         slot = D_00541920;
         do {
             u8 *request = slot->request_or_file;
@@ -34,7 +34,7 @@ void func_0023A2C0(void)
             *(u8 **)(request + 0x40) = 0;
             release_file_request(request, 0);
 
-            scene = g_render_data_base;
+            scene = D_00428160;
             switch (*(s16 *)(scene + 0x7E2)) {
             case 1: {
                 s32 row = *(s8 *)(scene + 0x8AF5);
@@ -55,6 +55,6 @@ void func_0023A2C0(void)
             }
             ++index;
             ++slot;
-        } while (index < *(s32 *)(g_render_data_base + 0x8918));
+        } while (index < *(s32 *)(D_00428160 + 0x8918));
     }
 }

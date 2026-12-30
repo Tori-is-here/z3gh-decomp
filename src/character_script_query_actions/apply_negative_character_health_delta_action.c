@@ -27,7 +27,7 @@ uint32_t apply_negative_character_health_delta_action(uint64_t unused_action_sta
     return 1;
 }
 
-/* Target 0x001CE080 (2004 release). Arguments are signed health amount, flags, state index. */
+/* Target 0x001CF110. Arguments are signed health amount, flags, state index. */
 uint32_t apply_character_health_delta_with_action_gates(
     uint64_t unused_action_state, ScriptVmContext *context);
 

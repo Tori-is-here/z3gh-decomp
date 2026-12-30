@@ -5,7 +5,7 @@ s32 initialize_resource_descriptor();
 M2C_UNK set_render_runtime_word_00231E00();
 M2C_UNK set_resource_translation_context();
 extern M2C_UNK func_001A6DD0[];
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -29,7 +29,7 @@ void func_0026A7A0(u8 *arg0)
     D_00428300 = 0x1000;
     D_004282FC = 0;
     set_resource_translation_context(temp_a0, 0x1000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     var_a0 = 0;
     *((s32 *)(arg0 + 0x10)) = 0;
     var_v1 = arg0;

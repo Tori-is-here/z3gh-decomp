@@ -2,7 +2,7 @@
 
 M2C_UNK dispatch_character_light_scene_callback();
 u32 read_character_light_mode_entry();
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 void update_character_animation_state_mask(u8 *arg0, u32 arg1)
 {
@@ -37,7 +37,7 @@ void update_character_animation_state_mask(u8 *arg0, u32 arg1)
       var_s0 = ((*((s32 *) (((s8 *) arg0) + 0x548))) == 0) ? (1) : (3);
       var_s0 = var_s0 + (*((s32 *) (((s8 *) (*((u8 **) (((s8 *) arg0) + 0x568)))) + 0x1350)));
       sp40[0] = var_a1;
-      sp40[4] = g_render_data_base + 0x264;
+      sp40[4] = D_00428160 + 0x264;
       dispatch_character_light_scene_callback(0, var_s0, &sp40[0], 3);
       break;
 

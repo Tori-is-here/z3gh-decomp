@@ -8,7 +8,7 @@ extern void flush_render_queue_records(void);
 extern void set_render_record_value(void *,s32,f32);
 extern void set_resource_translation_context(u8 *,s32);
 extern u8 *D_004282F8;
-extern s32 D_004282FC,D_00428300,g_mode_render_context_reset_word_00427EB8;
+extern s32 D_004282FC,D_00428300,D_00427EB8;
 void func_00313190(State *state)
 {
   s32 nodes[1] = {0};
@@ -23,7 +23,7 @@ void func_00313190(State *state)
   D_00428300 = 0x2000;
   D_004282FC = 0;
   set_resource_translation_context(header, 0x2000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   for (i = 0; i < 1; i++)
   {
     node = (void *) nodes[i];

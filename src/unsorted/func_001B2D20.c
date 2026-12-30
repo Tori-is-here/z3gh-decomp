@@ -1,13 +1,13 @@
 #include "m2c_prelude.h"
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001B2D20(void) {
-    if (g_render_data_base == NULL) {
+    if (D_00428160 == NULL) {
         return -2;
     }
-    if (M2C_FIELD(g_render_data_base, s8 *, 0x8AEC) != 0) {
-        return M2C_FIELD(g_render_data_base, s32 *, 0x8938);
+    if (M2C_FIELD(D_00428160, s8 *, 0x8AEC) != 0) {
+        return M2C_FIELD(D_00428160, s32 *, 0x8938);
     }
     return -1;
 }

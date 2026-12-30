@@ -2,13 +2,13 @@
 
 M2C_UNK func_002AFE70();
 extern M2C_UNK (*D_0041F95C[])();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001B26F0(void) {
     s16 temp_v1;
     u8 *temp_s0;
 
-    temp_s0 = g_render_data_base;
+    temp_s0 = D_00428160;
     if (temp_s0 == NULL) {
         return 0;
     }

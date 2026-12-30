@@ -13,12 +13,12 @@ typedef struct {
     volatile s8 disabled;
 } Animation;
 typedef struct { u8 opaque[0x892c]; s32 paused; f32 elapsed_step; } Scene;
-extern Scene *g_render_data_base;
+extern Scene *D_00428160;
 
 void advance_character_animation_track_request(void *context)
 {
     Animation *a = context;
-    Scene *scene = g_render_data_base;
+    Scene *scene = D_00428160;
     Model *model;
     s32 selection;
     f32 next;

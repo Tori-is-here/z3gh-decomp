@@ -51,7 +51,7 @@ f32 collision_point_segment_distance(const f32 point[4],const f32 segment_start[
     }
     scalar=dot_product_xyz(ap.f,ab.f);
     dist=distance_between_xyz_points(a.f,b.f);
-    scale_vector4(scalar/dist,projected.f,ab.f);
+    scale_vector4(projected.f,ab.f, scalar/dist);
     {
         Vector *out=&projected; Vector *second=&a;
         /* VU0 macro code */

@@ -2,14 +2,14 @@
 
 typedef struct { u8 pad[0x13A4]; s16 h; u8 pad2[0x1AC4 - 0x13A6]; s32 w; u8 pad3[0x2030 - 0x1AC8]; } Ent;
 void update_character_completion_state(Ent *p);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 func_001AE8E0(void)
 {
     s32 i;
     u8 *base;
     Ent *arr;
-    base = g_render_data_base;
+    base = D_00428160;
     arr = base + 0x830;
     for (i = 0; i < *((s32 *)(base + 0x8918)); i++) {
         update_character_completion_state(&arr[i]);

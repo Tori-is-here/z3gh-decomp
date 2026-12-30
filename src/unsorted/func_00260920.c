@@ -3,11 +3,11 @@
 M2C_UNK func_0020FE10();
 M2C_UNK retire_tcb_record();
 extern s8 D_00428074;
-extern void *g_render_data_base;
+extern void *D_00428160;
 
 void func_00260920(void *arg0)
 {
-  u8 *g = g_render_data_base;
+  u8 *g = D_00428160;
   f32 *p = (f32 *) (((u8 *) arg0) + 0x30);
   s32 busy;
   f32 step;

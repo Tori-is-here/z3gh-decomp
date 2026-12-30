@@ -5,7 +5,7 @@ s32 acquire_render_record_node(s32, f32);
 void collect_render_node_graph(s32, s32);
 void set_resource_translation_context(s32, s32);
 extern u8 D_00426D60[];
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0042803C;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
@@ -32,7 +32,7 @@ void func_002EF7C0(void *arg0)
     D_00428300 = 0x7000;
     D_004282FC = 0;
     set_resource_translation_context(a, 0x7000);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     a = *(s32 *)(s + 0x20);
     if (a != 0)
       collect_render_node_graph(a, 0);

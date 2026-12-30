@@ -26,7 +26,7 @@ typedef struct {
 extern InventoryMenu *volatile D_00428398;
 
 extern void *D_004282F8;
-extern u32 D_004282FC, D_00428300, g_mode_render_context_reset_word_00427EB8;
+extern u32 D_004282FC, D_00428300, D_00427EB8;
 extern f32 D_0042803C;
 extern void set_resource_translation_context(void *, u32);
 extern void queue_zbuf_register_update(s32, s32);
@@ -49,7 +49,7 @@ void func_00273480(void)
     D_00428300 = 0x11401500;
     D_004282FC = 0;
     set_resource_translation_context(header, 0x11401500);
-    g_mode_render_context_reset_word_00427EB8 = 0;
+    D_00427EB8 = 0;
     queue_zbuf_register_update(0, 1);
     bank = D_00428398->bank;
     push_render_state_record(0);

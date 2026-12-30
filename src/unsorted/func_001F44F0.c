@@ -7,8 +7,8 @@ s32 push_vu_register_state(const void *);
 void save_vu_matrix_and_load_optional(const void *);
 void set_resource_translation_context(u8 *, s32);
 void transform_vectors_with_vu_matrix(const f32 [4][4]);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 
 void func_001F44F0(u8 *arg0)
 {
@@ -16,14 +16,14 @@ void func_001F44F0(u8 *arg0)
   u8 *temp_s0;
   u128 matrix[4];
   u8 *dst;
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   temp_s0 = arg0 + 0x30;
   set_resource_translation_context(*(u8 **)(arg0 + 0x34), 0x02003000);
   if (!(*(f32 *)(temp_s0 + 0x54) < *(f32 *)(temp_s0 + 0x50)))
   {
     push_vu_register_state(temp_s0 + 0x10);
-    if (g_render_data_base) {
-      var_a0 = g_render_data_base + 0x60;
+    if (D_00428160) {
+      var_a0 = D_00428160 + 0x60;
     } else {
       var_a0 = 0;
     }

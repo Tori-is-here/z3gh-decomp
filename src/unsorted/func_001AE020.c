@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 
 M2C_UNK memset_00125858();
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern u8 D_00586640[];
 
 void func_001AE020(void)
@@ -11,7 +11,7 @@ void func_001AE020(void)
   u8 *p;
   s16 idx;
   u8 *e;
-  base = g_render_data_base;
+  base = D_00428160;
   i = 0;
   if (i < *((s32 *)(base + 0x8918)))
   {

@@ -10,8 +10,8 @@ void update_render_state_words(s32,s32,s32,s32,s32);
 void prepare_resource_transform_matrix(const void *);
 s32 process_resource_transform_object(const void *);
 void process_transform_matrix_descriptor(const void *);
-extern s32 g_mode_render_context_reset_word_00427EB8;
-extern u8 *g_render_data_base;
+extern s32 D_00427EB8;
+extern u8 *D_00428160;
 extern u8 *D_0042823C;
 extern u8 D_0044AAB8[], D_0044AAF8[];
 extern union { u128 quad; f32 lanes[4]; } D_004D2790;
@@ -43,7 +43,7 @@ void func_001F5880(Obj *arg0)
   context = base->entries[index].resource->context;
   if (context)
   {
-    g_mode_render_context_reset_word_00427EB8 = 1;
+    D_00427EB8 = 1;
     set_resource_translation_context(context, 0x02002000);
   }
   block = *((u8 **) (((s8 *) arg0->data) + 0x10));
@@ -70,10 +70,10 @@ sqc2 vf1, 0(dst)
       D_004D2790.lanes[3] = 1.0f;
       D_0042823C = (u8 *)&D_004D2790;
     }
-    if (!((*((f32 *) (((s8 *) g_render_data_base) + 0x896C))) <= 0.0f))
+    if (!((*((f32 *) (((s8 *) D_00428160) + 0x896C))) <= 0.0f))
     {
-      exchange_render_packed_color_word(*((s32 *) (((s8 *) g_render_data_base) + 0x8968)));
-      set_render_alpha_factor(*((f32 *) (((s8 *) g_render_data_base) + 0x896C)));
+      exchange_render_packed_color_word(*((s32 *) (((s8 *) D_00428160) + 0x8968)));
+      set_render_alpha_factor(*((f32 *) (((s8 *) D_00428160) + 0x896C)));
       update_render_state_words(0x8000, 0, 0, 0x8000, 0);
     }
   }
@@ -92,7 +92,7 @@ sqc2 vf1, 0(dst)
   if ((post_flags & 0x800) || (post_flags & 0x8000))
   {
     D_0042823C = 0;
-    if (!((*((f32 *) (((s8 *) g_render_data_base) + 0x896C))) <= 0.0f))
+    if (!((*((f32 *) (((s8 *) D_00428160) + 0x896C))) <= 0.0f))
     {
       update_render_state_words(0, 0x8000, 0, 0, 0);
     }

@@ -46,7 +46,7 @@ M2C_UNK func_001F3620();
 RenderNode * acquire_render_record_node(s32 record, f32 value);
 M2C_UNK collect_render_node_graph();
 M2C_UNK set_resource_translation_context();
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
 extern s32 D_00428300;
@@ -69,7 +69,7 @@ void func_00269FD0(Obj_00266AC0_a0 *arg0)
   D_00428300 = 0x1000;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0, 0x1000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   temp_a0_2 = arg0->unk_54;
   if (temp_a0_2 != ((void *) 0))
   {
@@ -99,7 +99,7 @@ void func_00269FD0(Obj_00266AC0_a0 *arg0)
   D_00428300 = 0x1000;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0_6, 0x1000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   temp_a0_7 = arg0->unk_80;
   if (temp_a0_7 != ((void *) 0))
   {
@@ -117,7 +117,7 @@ void func_00269FD0(Obj_00266AC0_a0 *arg0)
   D_00428300 = 0x1000;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0_9, 0x1000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   temp_a0_10 = arg0->unk_4C;
   if (temp_a0_10 != ((void *) 0))
   {

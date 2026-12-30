@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 #include "vector_math.h"
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void func_0020F600(void *out, const void *actor_record, s32 joint, f32 scale)
 {
@@ -11,7 +11,7 @@ void func_0020F600(void *out, const void *actor_record, s32 joint, f32 scale)
     {
         f32 *destination = delta.lane;
         const u8 *origin = (const u8 *)((u32)actor_record + 0x650u);
-        const u8 *target = *(const u8 **)(g_render_data_base + 0x264);
+        const u8 *target = *(const u8 **)(D_00428160 + 0x264);
         /* VU0 macro code */
         asm volatile {
             lqc2 vf1, 0(target)
@@ -20,7 +20,7 @@ void func_0020F600(void *out, const void *actor_record, s32 joint, f32 scale)
             sqc2 vf1, 0(destination)
         }
     }
-    scale_normalize_xyz_copy_and_return_length(scale, delta.lane, delta.lane);
+    scale_normalize_xyz_copy_and_return_length(delta.lane, delta.lane, scale);
     switch (joint) {
     case 24: {
         const u8 *second = (const u8 *)((u32)actor_record + 0x6e0u);

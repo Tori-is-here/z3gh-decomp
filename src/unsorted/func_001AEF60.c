@@ -3,10 +3,10 @@
 void func_001B2D60(void);
 s32 func_00229CD0(void);
 extern void (*D_0041F970[])(void);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 extern s32 D_00428164;
 
-#define F(o) (*(f32 *)(g_render_data_base + (o)))
+#define F(o) (*(f32 *)(D_00428160 + (o)))
 
 void func_001AEF60(void)
 {
@@ -14,7 +14,7 @@ void func_001AEF60(void)
   F(0x894C) = F(0x894C) + F(0x8930);
   if (!(F(0x894C) <= 1e8f))
   {
-    *(s32 *)(g_render_data_base + 0x8950) = 0;
+    *(s32 *)(D_00428160 + 0x8950) = 0;
     F(0x894C) = F(0x8930);
   }
   switch (func_00229CD0())

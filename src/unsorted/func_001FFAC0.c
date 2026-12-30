@@ -27,7 +27,7 @@ s32 func_001FFAC0(f32 *out, f32 *normal, const f32 *point, const f32 *unused_mot
     }
     normalize_vector3_in_place(vec);
     vu_copy(normal, vec);
-    scale_vector4(radius, vec, vec);
+    scale_vector4(vec, vec, radius);
     vu_add(out, vec, (void *)shape);
     out[1] = shape[8] - height;
     return 1;

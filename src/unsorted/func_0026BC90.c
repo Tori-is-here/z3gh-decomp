@@ -5,7 +5,7 @@ extern RenderNode *acquire_render_record_node(void *, float);
 extern RenderNode *build_render_node_from_source(void *, float);
 extern void collect_render_node_graph(RenderNode *, s32);
 extern void set_resource_translation_context(s32, s32);
-extern s32 g_mode_render_context_reset_word_00427EB8, D_004282F8, D_004282FC, D_00428300;
+extern s32 D_00427EB8, D_004282F8, D_004282FC, D_00428300;
 extern u8 *g_mode_reset_word_00428388;
 typedef struct Obj { RenderNode *n0,*n4,*n8,*nC,*n10,*n14,*n18,*n1C,*n20,*n24,*n28,*n2C,*n30,*n34,*n38,*n3C,*n40; void *n44; s32 n48,n4C; u8 n50,n51,n52,n53,n54,n55; } Obj;
 #define SLOT_0 n0
@@ -23,7 +23,7 @@ typedef struct Obj { RenderNode *n0,*n4,*n8,*nC,*n10,*n14,*n18,*n1C,*n20,*n24,*n
 #define SLOT_0x40 n40
 #define NODE(o) (arg0->SLOT_##o)
 #define RES(o) (*(void **)((u8 *)*(void **)((u8 *)*(void **)(s0+12)+0x1C)+(o)))
-#define CONTEXT() s0=g_mode_reset_word_00428388; a=*(s32 *)(s0+0x10); D_004282F8=a; D_00428300=0x1000; D_004282FC=0; set_resource_translation_context(a,0x1000); g_mode_render_context_reset_word_00427EB8=0
+#define CONTEXT() s0=g_mode_reset_word_00428388; a=*(s32 *)(s0+0x10); D_004282F8=a; D_00428300=0x1000; D_004282FC=0; set_resource_translation_context(a,0x1000); D_00427EB8=0
 void func_0026BC90(Obj *arg0) {
  u8 *s0;
  s32 i;

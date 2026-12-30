@@ -18,7 +18,7 @@ typedef struct {
     u8 *entity[4];
 } AnimationGlobals;
 
-extern AnimationGlobals *g_render_data_base;
+extern AnimationGlobals *D_00428160;
 
 s32 func_001CC530(void *arg0, void *arg1)
 {
@@ -26,7 +26,7 @@ s32 func_001CC530(void *arg0, void *arg1)
     AnimationEvent *source = *(AnimationEvent **)((u8 *)arg1 + 0x2C);
     s32 event = source->event;
     s32 index = source->entity;
-    u8 *entity = g_render_data_base->entity[index];
+    u8 *entity = D_00428160->entity[index];
     request.resource = *(s32 *)(entity + 0x1350);
     request.event = event;
     func_002481B0(0, &request);

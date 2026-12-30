@@ -1,16 +1,16 @@
 #include "m2c_prelude.h"
 
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 void apply_masked_character_render_slot_byte_updates(s32 *arg0)
 {
     s8 *var_a3;
     u8 *var_t1;
     s32 var_t0;
-    var_a3 = g_render_data_base + 0x830;
+    var_a3 = D_00428160 + 0x830;
     var_t1 = var_a3;
     var_t0 = 0;
-    if (0 < *((s32 *)(g_render_data_base + 0x8918))) {
+    if (0 < *((s32 *)(D_00428160 + 0x8918))) {
         var_a3 = arg0;
         do {
             if (*arg0 & 1 << var_t0) {
@@ -19,6 +19,6 @@ void apply_masked_character_render_slot_byte_updates(s32 *arg0)
             var_t0 += 1;
             var_a3 += 2;
             var_t1 += 0x2030;
-        } while (var_t0 < *((s32 *)(g_render_data_base + 0x8918)));
+        } while (var_t0 < *((s32 *)(D_00428160 + 0x8918)));
     }
 }

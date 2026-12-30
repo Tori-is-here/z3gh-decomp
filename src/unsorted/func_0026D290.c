@@ -7,7 +7,7 @@ M2C_UNK pop_render_state_record();
 M2C_UNK push_render_state_record();
 M2C_UNK queue_zbuf_register_update();
 M2C_UNK set_resource_translation_context();
-extern s32 g_mode_render_context_reset_word_00427EB8;
+extern s32 D_00427EB8;
 extern f32 D_0042803C;
 extern s32 D_004282F8;
 extern s32 D_004282FC;
@@ -23,7 +23,7 @@ void func_0026D290(void)
   D_00428300 = 0x11401000;
   D_004282FC = 0;
   set_resource_translation_context(temp_a0, 0x11401000);
-  g_mode_render_context_reset_word_00427EB8 = 0;
+  D_00427EB8 = 0;
   queue_zbuf_register_update(0, 1);
   temp_s0 = *((void **) (((s8 *) D_0042838C) + 0x24));
   push_render_state_record(0);

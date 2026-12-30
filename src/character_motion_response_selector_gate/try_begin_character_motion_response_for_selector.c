@@ -1,14 +1,14 @@
 #include "m2c_prelude.h"
 
 s32 apply_character_animation_distance_delta(u8 *arg0, f32 arg1, s32 arg2);
-extern u8 *g_render_data_base;
+extern u8 *D_00428160;
 
 s32 try_begin_character_motion_response_for_selector(u8 *arg0, void *arg1, s32 arg2, u16 arg3)
 {
   s32 var_v0;
-  if (g_render_data_base != ((void *) 0))
+  if (D_00428160 != ((void *) 0))
   {
-    var_v0 = (*((s32 *) (((s8 *) g_render_data_base) + 0x8AE8))) & 4;
+    var_v0 = (*((s32 *) (((s8 *) D_00428160) + 0x8AE8))) & 4;
   }
   else
   {

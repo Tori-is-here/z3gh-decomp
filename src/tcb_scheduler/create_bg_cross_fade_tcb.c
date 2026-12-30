@@ -99,9 +99,9 @@ tcb_record *create_bg_cross_fade_tcb(uint32_t context_word, uint32_t match_value
   tcb_record *record;
   extern char D_00420EB8[];
   extern char func_001F94C0[];
-  extern uint32_t g_render_data_base;
+  extern uint32_t D_00428160;
   record = register_tcb((uint32_t) ((uintptr_t) func_001F94C0), (uint32_t) ((uintptr_t) clear_bg_cross_fade_state_byte), 0x31ffu, match_mask, match_value, D_00420EB8);
-  record->word_30 = *((uint32_t *) ((uintptr_t) (g_render_data_base + 0x238u)));
+  record->word_30 = *((uint32_t *) ((uintptr_t) (D_00428160 + 0x238u)));
   record->word_34 = context_word;
   record->word_38 = 0;
   record->word_3c = 0;

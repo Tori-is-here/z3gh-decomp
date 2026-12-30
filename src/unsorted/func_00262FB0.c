@@ -13,7 +13,7 @@ typedef struct {
 } Buf;
 
 void func_002118E0(Buf *b);
-extern s32 g_render_data_base;
+extern s32 D_00428160;
 
 s32 func_00262FB0(void *arg0, void *arg1)
 {
@@ -27,7 +27,7 @@ s32 func_00262FB0(void *arg0, void *arg1)
   u8 *new_var2;
   s32 z = v[0];
   new_var = i * 4;
-  new_var2 = (u8 *)(new_var + g_render_data_base);
+  new_var2 = (u8 *)(new_var + D_00428160);
   new_var3 = *((s32 *) (new_var2 + 0x8974));
   b.f90 = c;
   b.f6C = new_var3;
