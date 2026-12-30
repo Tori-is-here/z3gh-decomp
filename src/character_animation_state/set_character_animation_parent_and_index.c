@@ -36,7 +36,7 @@ void set_character_animation_parent_and_index(
 extern void FUN_old_001D9EB0(void *object, uint16_t event_id);
 extern void FUN_old_001F9840(int16_t count, void *event_ids,
                          uint32_t object_index);
-extern void FUN_old_002470B0(uint16_t event_id, void *object);
+extern void func_0024B710(uint16_t event_id, void *object);
 extern int32_t FUN_old_002376B0(uint32_t animation_definition);
 extern void FUN_old_001E57C0(int32_t operation, int32_t animation_slot,
                          const uint32_t operation_data[5]);
@@ -91,7 +91,7 @@ extern void restore_mapped_motion_parameter(
     uint32_t resource_index_offset, uint32_t value);
 
 
-/* Target 0x001E4FA0 (2004 release). Refresh selected embedded constraint positions and,
+/* Target 0x001E5900. Refresh selected embedded constraint positions and,
  * when bit 0 is set, publish the resulting vectors into the character object. */
 void apply_character_animation_constraint_transform(
     void *character_object, uint32_t selection_mask);
@@ -166,7 +166,7 @@ void select_character_animation_track(void *character_animation_state,
                                       uint32_t opaque_state_value);
 
 
-/* Target 0x001E7180 (2004 release). Advance the selected track request to its terminal frame. */
+/* Target 0x001E7BA0. Advance the selected track request to its terminal frame. */
 void advance_character_animation_track_request(void *character_animation_state);
 
 

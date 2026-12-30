@@ -4,7 +4,7 @@
 
 #include <stdint.h>
 
-extern int32_t func_001E0420(void *character_state, int32_t event_index);
+extern int32_t evaluate_character_resource_selector(void *character_state, int32_t event_index);
 
 /* Target 0x001DFE00. Check the event record, its distance threshold, and the
  * state-index mask before allowing the event to proceed. */
@@ -13,7 +13,7 @@ int32_t test_character_animation_event_condition(void *character_state, int32_t 
   uint8_t *character = (uint8_t *) character_state;
   uint32_t row_offset = ((uint32_t) event_index) * 0x28u;
   uint8_t *event_record = g_character_action_metadata_records + row_offset;
-  if (func_001E0420(character_state, event_index) < 1)
+  if (evaluate_character_resource_selector(character_state, event_index) < 1)
   {
     return 0;
   }

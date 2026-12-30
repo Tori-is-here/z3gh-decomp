@@ -17,6 +17,6 @@ void enqueue_character_animation_state_value(
 void reset_character_animation_word_queue(void *character_state);
 
 
-/* Target 0x001D9B30 (2004 release). Append the current word and report whether it was queued. */
+/* Target 0x001DA820. Append the current word and report whether it was queued. */
 int32_t enqueue_character_animation_word_and_report_duplicate(
     void *character_state);

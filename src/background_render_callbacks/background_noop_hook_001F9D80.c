@@ -11,7 +11,7 @@ extern void FUN_old_001F63C0(void);
 extern void FUN_old_001F6450(void);
 extern void FUN_old_001F65F0(void);
 extern void FUN_old_001F6330(void);
-extern void FUN_old_002CF820(void);
+extern void func_002D7CD0(void);
 extern void FUN_old_001F6570(void);
 extern void func_00134600(uint32_t, uint32_t);
 extern void queue_zbuf_register_update(uint32_t, uint32_t);
@@ -29,12 +29,12 @@ extern uint8_t background_mode_byte(void);
 extern uint32_t background_render_state(void);
 
 
-/* Target 0x001F63B0 (2004 release). */
-void background_noop_hook_old_001F63B0(void);
+/* Target 0x001F91F0. */
+void background_noop_hook_001F91F0(void);
 
 
-/* Target 0x001F63C0 (2004 release). */
-void background_noop_hook_old_001F63C0(void);
+/* Target 0x001F9200. */
+void background_noop_hook_001F9200(void);
 
 
 /* Target 0x001F9D80. */

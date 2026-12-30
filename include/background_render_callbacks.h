@@ -8,8 +8,8 @@ void background_draw_callback(void);
 void background_main_callback(void);
 void background_pre_draw_callback(void);
 void background_post_draw_callback(void);
-void background_noop_hook_old_001F63B0(void);
-void background_noop_hook_old_001F63C0(void);
+void background_noop_hook_001F91F0(void);
+void background_noop_hook_001F9200(void);
 void background_noop_hook_001F9D80(void);
 
 #endif

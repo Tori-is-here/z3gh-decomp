@@ -1,10 +1,10 @@
 #include "m2c_prelude.h"
 
-extern void *g_scene_transition_overlay_state;
+extern void *D_00428508;
 
 s32 func_002E9FE0(void) {
-    if (g_scene_transition_overlay_state == NULL) {
+    if (D_00428508 == NULL) {
         return 0;
     }
-    return M2C_FIELD(g_scene_transition_overlay_state, s32 *, 8);
+    return M2C_FIELD(D_00428508, s32 *, 8);
 }

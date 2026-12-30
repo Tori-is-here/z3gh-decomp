@@ -82,7 +82,7 @@ void unlink_tcb_record(tcb_record *record);
 
 
 /*
- * The callback at 0x001F6670 (2004 release) ignores its TCB argument and clears one byte at
+ * The callback at 0x001F94A0 ignores its TCB argument and clears one byte at
  * (*(uint32_t *)0x00428160) + 0x8975. The containing state's purpose is not
  * established; keep the observed address calculation explicit.
  */

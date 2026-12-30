@@ -56,10 +56,10 @@ typedef struct SofdecPlaybackCreateInput {
     uint16_t image_format_20;
 } SofdecPlaybackCreateInput;
 
-/* First slot is at 0x0047E0A0 (2004 release); linker/build configuration binds the symbol. */
+/* First slot is at 0x004360A0; linker/build configuration binds the symbol. */
 extern volatile SofdecPlaybackSlot sofdec_playback_slots[];
-extern volatile int8_t sofdec_free_slot_indices[];       /* 0x00470318 (2004 release) */
-extern volatile int32_t sofdec_free_slot_count;          /* 0x0047031C (2004 release) */
+extern volatile int8_t sofdec_free_slot_indices[];       /* 0x00427F98 */
+extern volatile int32_t sofdec_free_slot_count;          /* 0x00427F9C */
 extern volatile int8_t sofdec_option_byte_old_00470208;      /* copied into create options */
 extern volatile int8_t sofdec_video_mode_selector_old_004703F4;
 extern volatile uint32_t * volatile sofdec_packet_cursor; /* 0x00427EA8 */

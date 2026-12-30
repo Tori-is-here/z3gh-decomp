@@ -89,7 +89,7 @@ void dispatch_collision_action_sequence(CollisionSurfaceEvent *event,
                                         uint32_t mode);
 
 
-/* Target 0x001F98F0 (2004 release). The value is a mask, not a normalized boolean. */
+/* Target 0x001FC8B0. The value is a mask, not a normalized boolean. */
 uint32_t collision_dispatch_flag_8(void);
 
 
@@ -97,7 +97,7 @@ uint32_t collision_dispatch_flag_8(void);
 void clear_collision_state_bit_2(void);
 
 
-/* Target 0x001F9940 (2004 release). Returns the raw mask, not a normalized boolean. */
+/* Target 0x001FC900. Returns the raw mask, not a normalized boolean. */
 uint32_t collision_state_bit_1(void);
 
 
@@ -121,15 +121,15 @@ void clear_collision_state_bit_0(void);
 void set_collision_state_bit_0(void);
 
 
-/* Target 0x001F99F0 (2004 release). */
+/* Target 0x001FC990. */
 void set_collision_state_word_001FC990(uint16_t value);
 
 
-/* Target 0x001F9A00 (2004 release). */
-uint32_t get_collision_state_word_old_0051CD10(void);
+/* Target 0x001FC9A0. */
+uint32_t get_collision_state_word_001FC9A0(void);
 
 
-/* Target 0x001F9A10 (2004 release) is a tail-call wrapper; forward the lookup result. */
+/* Target 0x001FC9B0 is a tail-call wrapper; forward the lookup result. */
 uint32_t touch_collision_resource_key_7f(void);
 
 

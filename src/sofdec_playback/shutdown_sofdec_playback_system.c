@@ -55,7 +55,7 @@ int32_t set_sofdec_playback_frame_parameters(int32_t slot_index,
                                              int32_t frame_count);
 
 
-/* 0x00142590 (2004 release): destroy the primary player and restore its one-entry free list. */
+/* 0x00143040: destroy the primary player and restore its one-entry free list. */
 void reset_sofdec_playback_slots(void);
 
 
@@ -68,11 +68,11 @@ int32_t query_sofdec_playback_state(int32_t slot_index);
 
 
 
-/* 0x00142C30 (2004 release): stop one player; the -1 sentinel addresses the primary slot. */
+/* 0x00143AE0: stop one player; the -1 sentinel addresses the primary slot. */
 void stop_sofdec_playback_slot(int32_t slot_index);
 
 
-/* 0x00142D60 (2004 release): report whether the selected playback state is idle or ended. */
+/* 0x00143C10: report whether the selected playback state is idle or ended. */
 int32_t is_sofdec_playback_inactive_or_complete(int32_t slot_index);
 
 

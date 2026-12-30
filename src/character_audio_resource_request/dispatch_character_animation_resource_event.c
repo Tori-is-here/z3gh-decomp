@@ -249,7 +249,7 @@ extern s32 func_00145710(void *);
 extern void reset_character_audio_resource_request_state(void *);
 void reset_character_animation_track_selection(Fighter *c);
 extern char D_00400220[];
-extern void func_0021B6B0(void *, s32, s32, s32);
+extern void configure_character_audio_resource_request(void *, s32, s32, s32);
 extern void advance_character_audio_resource_transition(void *);
 extern void begin_character_audio_resource_transition(void *, s32, s32, s32);
 void dispatch_character_animation_resource_event(Fighter *c, s32 a1) {
@@ -273,7 +273,7 @@ void dispatch_character_animation_resource_event(Fighter *c, s32 a1) {
         s1 = *(s16 *)((char *)D_00400220 + *(s16 *)(e + 2) * 96 + *(s16 *)(e + 4) * 8);
     }
     if (a1 >= 0x7D0) {
-        func_0021B6B0(s0, s1, a1 - 0x7D0, -1);
+        configure_character_audio_resource_request(s0, s1, a1 - 0x7D0, -1);
     } else if (a1 >= 0x3E8) {
         p = (s32 *)((char *)c + 0x1A70);
         if (*p >= 0) {

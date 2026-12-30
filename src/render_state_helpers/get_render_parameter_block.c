@@ -57,7 +57,7 @@ void mask_and_set_render_feature_flags(uint32_t keep_mask,
                                       uint32_t set_mask);
 
 
-/* Target 0x0029D540 (2004 release) returns this adjacent float-quad source address. Its
+/* Target 0x002A3D00 returns this adjacent float-quad source address. Its
  * higher-level role is still unknown. */
 const uint32_t *get_render_float_quad_source(void);
 
@@ -93,7 +93,7 @@ const float (*get_active_render_direction_pair(void))[4]
 void update_derived_render_direction(const float source_vector[4]);
 
 
-/* Targets 0x0029D660 (2004 release) and 0x0029D690 (2004 release) write/read this VU vec4 state. */
+/* Targets 0x0029D660 (2004 release) and 0x002A3E50 write/read this VU vec4 state. */
 void set_shared_render_aux_vector(const float source_vector[4]);
 
 

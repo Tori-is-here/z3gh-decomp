@@ -28,7 +28,7 @@ void set_mode_runtime_word_0047010c_minus_one_and_clear_002C1280(void)
 
 void clear_mode_runtime_word_00312D60(void);
 
-void empty_mode_runtime_hook_old_003107C0(void);
+void empty_mode_runtime_hook_0031C830(void);
 
 
 void initialize_mode_runtime_and_clear_word_002F6AA0(void);

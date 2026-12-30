@@ -33,7 +33,7 @@ typedef struct PlanetElementRecord {
 void initialize_planet_element_record(void *source_record,
                                       PlanetElementRecord *destination);
 
-/* Target entry 0x001F89D0 (2004 release); initializes one 0x24-byte collection record. */
+/* Target entry 0x001FB920; initializes one 0x24-byte collection record. */
 void initialize_planet_collection_record(uint32_t group_index,
                                          void *source_record,
                                          PlanetCollectionRecord *destination);
@@ -46,7 +46,7 @@ void bind_planet_context_resource_references(PlanetContextRecord *context);
 /* Target entry 0x001F8AA0 (2004 release); returns null when the signed input count is <= 0. */
 void *build_planet_collection_records(void *group_input);
 
-/* Target entry 0x001F8DE0 (2004 release); fills the three observed context fields. */
+/* Target entry 0x001FBD50; fills the three observed context fields. */
 void initialize_planet_context_record(PlanetContextRecord *context);
 
 /* Target entry 0x001F7120 (2004 release); registers the in-image Planet callback record. */

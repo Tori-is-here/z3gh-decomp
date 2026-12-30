@@ -43,7 +43,7 @@ void clear_mode_runtime_word_004707d8_and_byte_old_004B4B62(void);
 void clear_mode_runtime_word_0026CF90(void);
 void set_mode_runtime_word_0047010c_minus_one_and_clear_002C1280(void);
 void clear_mode_runtime_word_00312D60(void);
-void empty_mode_runtime_hook_old_003107C0(void);
+void empty_mode_runtime_hook_0031C830(void);
 void initialize_mode_runtime_and_clear_word_002F6AA0(void);
 void clear_mode_runtime_word_002A3480(void);
 void clear_mode_runtime_word_002A0CD0(void);

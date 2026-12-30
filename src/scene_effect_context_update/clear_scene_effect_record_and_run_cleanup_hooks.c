@@ -53,24 +53,24 @@ extern void *allocate_pool_block(uint32_t size, int allocation_class,
                                  const char *source_name, uint32_t source_tag);
 extern void *queue_file_read_by_id(uint32_t file_id, void *destination,
                                    int work_option);
-extern uint32_t FUN_old_002C0630(uint32_t template_id, uint32_t option,
+extern uint32_t func_002C8670(uint32_t template_id, uint32_t option,
                              uint32_t fallback);
 extern void set_global_flag_001F35C0(void);
-extern void FUN_old_002E8720(void);
-extern void FUN_old_002B6140(void);
+extern void func_002F2EC0(void);
+extern void func_002BD930(void);
 extern void func_003141A0(void);
 extern void func_003155D0(void);
 extern void func_00316AC0(void);
-extern void FUN_old_00308860(void);
-extern void FUN_old_00309B20(void);
-extern void FUN_old_0030AE90(void);
-extern void FUN_old_003105B0(void);
-extern void FUN_old_00308980(void);
+extern void func_003141D0(void);
+extern void func_00315600(void);
+extern void func_00316AF0(void);
+extern void func_0031C640(void);
+extern void func_003142D0(void);
 extern void FUN_old_00309CD0(void);
 extern void func_00316C60(void);
-extern void FUN_old_00308A10(void);
-extern void FUN_old_00309D60(void);
-extern void FUN_old_0030B0B0(void);
+extern void func_00314360(void);
+extern void func_00315820(void);
+extern void func_00316CF0(void);
 extern void FUN_old_002D20E0(void);
 extern void FUN_old_002D1F20(SceneRuntimeModeTask *task);
 extern uint32_t query_render_animation_mask(void *animation, float frame);
@@ -106,7 +106,7 @@ void tick_scene_effect_resource_wait_context(void *update_wrapper);
 void cleanup_scene_effect_resource_task(void);
 
 
-/* Target 0x002D1AE0 (2004 release); registers the resource waiter and initializes its state. */
+/* Target 0x002DA090; registers the resource waiter and initializes its state. */
 void begin_scene_effect_resource_sequence(uint8_t selected_slot);
 
 
@@ -125,7 +125,7 @@ void clear_scene_effect_record_and_run_cleanup_hooks(void)
     run_scene_effect_runtime_cleanup_hooks();
 }
 
-/* Target 0x002D1C50 (2004 release); meanings of the three dispatch modes are unresolved. */
+/* Target 0x002DA220; meanings of the three dispatch modes are unresolved. */
 void dispatch_scene_runtime_mode(void);
 
 
@@ -133,7 +133,7 @@ void dispatch_scene_runtime_mode(void);
 void prepare_then_dispatch_scene_runtime_mode(void);
 
 
-/* Target 0x002D1D40 (2004 release); the shared mode's meaning is unresolved. */
+/* Target 0x002DA300; the shared mode's meaning is unresolved. */
 void dispatch_secondary_scene_runtime_mode(void);
 
 

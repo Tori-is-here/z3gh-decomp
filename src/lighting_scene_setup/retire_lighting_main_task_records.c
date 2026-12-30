@@ -15,7 +15,7 @@
 void initialize_lighting_main_task(void);
 
 
-/* Target 0x001E59F0 (2004 release). Allocate an owner and transform record for every
+/* Target 0x001E6340. Allocate an owner and transform record for every
  * character-light entry, then initialize the complete owner span from the
  * current scene's light vector. */
 void initialize_character_light_scene_owners(void);

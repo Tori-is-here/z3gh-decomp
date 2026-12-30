@@ -398,7 +398,7 @@ uint32_t convert_script_float_to_word(uint32_t *slot_address_field,
                                       ScriptVmContext *context, uint8_t **pc);
 
 
-extern uint32_t g_render_data_base;
+extern uint32_t g_character_script_runtime_context_pointer_00428160;
 
 /* Opcode byte 0x83 stores the audio-route state test in bank-0 word zero. */
 uint32_t store_script_route_state_test_result(uint32_t *slot_address_field,
@@ -411,7 +411,7 @@ uint32_t store_script_route_state_test_result(uint32_t *slot_address_field,
     (void)slot_address_field;
     (void)pc;
     record_index = *(const uint32_t *)(uintptr_t)context->registers[0][11];
-    base = g_render_data_base;
+    base = g_character_script_runtime_context_pointer_00428160;
     context->registers[0][0] = script_audio_route_state_probe(
         (const uint32_t *)(uintptr_t)(base + (record_index << 5) + 0x5c4u));
     return 1;

@@ -2,7 +2,7 @@
 
 s32 register_tcb();
 M2C_UNK release_file_request();
-extern void *g_scene_transition_overlay_state;
+extern void *D_00428508;
 extern void advance_scene_transition_overlay_to_input_phase();
 extern u8 D_00426CA0[];
 
@@ -10,7 +10,7 @@ void func_002EA000(void)
 {
   short new_var;
   void *temp_s0;
-  temp_s0 = g_scene_transition_overlay_state;
+  temp_s0 = D_00428508;
   *((s32 *) (((s8 *) temp_s0) + 4)) = (s32) (*((s32 *) (((s8 *) (*((void **) (((s8 *) temp_s0) + 0)))) + 0x54)));
   *((s32 *) (((s8 *) (*((void **) (((s8 *) temp_s0) + 0)))) + 0x54)) = 0;
   release_file_request(*((void **) (((s8 *) temp_s0) + 0)), 0);

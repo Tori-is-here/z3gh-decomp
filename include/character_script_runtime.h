@@ -88,7 +88,7 @@ typedef char CharacterScriptRuntimeContext_auxiliary_flag_offset_check[
 /* The pointer word at ELF address 0x00428160. Keep it as a linker-resolved
  * symbol for functions whose target accesses it through $gp. */
 extern CharacterScriptRuntimeContext *
-    g_render_data_base;
+    g_character_script_runtime_context_pointer_00428160;
 
 #ifndef DBZ3_ADDR_CHARACTER_SCRIPT_RUNTIME_CONTEXT
 #define DBZ3_ADDR_CHARACTER_SCRIPT_RUNTIME_CONTEXT 0x00470570u

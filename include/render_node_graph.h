@@ -15,7 +15,7 @@
 #define DBZ3_ADDR_RENDER_GRAPH_NODE_QUEUE_INDEX 0x004706E8u
 #define DBZ3_ADDR_RENDER_GRAPH_NODE_QUEUE_CAPACITY 0x004706ECu
 
-/* Partial source-node layout consumed by target 0x0022D860 (2004 release). */
+/* Partial source-node layout consumed by target 0x00231B40. */
 typedef struct RenderGraphSourceNode {
     uint32_t unknown_00;
     uint32_t child_04_address;

@@ -185,8 +185,28 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
     for index, (header, s) in enumerate(zip(obj.headers, obj.sections)):
         if index != own and s[2] & 2:
             struct.pack_into("<I", obj.data, header, comment)  # discarded by the linker script
-    unit["linked"].write_bytes(obj.data)
+    # Merging would rebase a gp-relative reference to a local symbol, so such a unit is linked by itself.
+    infos = [struct.unpack_from("<I", obj.data, r + 4)[0] for s in obj.sections
+             if s[1] == 9 and s[7] == own for r in range(s[4], s[4] + s[5], 8)]
+    alone = any(i & 255 == 7 and not obj.data[obj.table[4] + 16 * (i >> 8) + 12] >> 4 for i in infos)
+    unit["file"] = unit["linked"] if alone else BUILD / "obj/units.o"
+
+    # A section name of its own, in a copy of the name table at the end of the file.
+    table = struct.unpack_from("<H", obj.data, 50)[0]
+    start, length = obj.sections[table][4:6]
+    names = obj.data[start:start + length] + f".text.{unit['address']}".encode() + b"\0"
+    struct.pack_into("<I", obj.data, obj.headers[own], length)
+    struct.pack_into("<II", obj.data, obj.headers[table] + 16, len(obj.data), len(names))
+    unit["linked"].write_bytes(obj.data + names)
     return size, needs
+
+
+def merge_units(units: list[dict]) -> None:
+    """One object with every unit: the linker searches its whole list of files for each line of the script."""
+    listing = BUILD / "units.txt"
+    listing.write_text("\n".join(str(u["linked"].relative_to(ROOT)) for u in units
+                                 if u["file"] != u["linked"]) + "\n")
+    run(f"{BINUTILS}ld", "-EL", "-r", "--no-warn-mismatch", "-o", BUILD / "obj/units.o", f"@{listing}")
 
 
 def replace_functions(units: list[dict], script: str) -> str:
@@ -204,7 +224,7 @@ def replace_functions(units: list[dict], script: str) -> str:
                 if following and following != start + unit["size"] + 15 & ~15:
                     sys.exit(f"{unit['source']}: {unit['name']} is {unit['size']} bytes, but the next function "
                              f"is at 0x{following:08X}")
-                order.append(f"{unit['linked'].relative_to(ROOT)}(.text);")
+                order.append(f"{unit['file'].relative_to(ROOT)}(.text.{start:08X});")
                 cut = True
                 continue
             if cut:
@@ -277,6 +297,7 @@ def main() -> int:
         for u in units:
             u["size"], names = prepare_unit(u, image)
             needs |= names
+        merge_units(units)
         (BUILD / "units.ld").write_text(replace_functions(units, script))
         assembly = {s: BUILD / "asm" / s.name for s in sources if s.suffix == ".s"}
         rest = [s for s in sources if s not in assembly]

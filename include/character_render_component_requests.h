@@ -43,7 +43,7 @@ typedef char CharacterRenderSlotMetadata_view_must_be_at_0x10[
     (offsetof(CharacterRenderSlotMetadata, selected_resource_view) == 0x10)
         ? 1 : -1];
 
-/* A 0x50-byte per-character variant record used by 0x001C8B50 (2004 release). Only the
+/* A 0x50-byte per-character variant record used by 0x001C9DC0. Only the
  * signed slot selectors at +0x14 and +0x16 are established by target reads. */
 typedef struct CharacterRenderVariantSelectionRecord {
     uint8_t unknown_00[0x14];

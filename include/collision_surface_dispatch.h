@@ -32,7 +32,7 @@ void set_collision_state_bit_1(void);
 void clear_collision_state_bit_0(void);
 void set_collision_state_bit_0(void);
 void set_collision_state_word_001FC990(uint16_t value);
-uint32_t get_collision_state_word_old_0051CD10(void);
+uint32_t get_collision_state_word_001FC9A0(void);
 uint32_t touch_collision_resource_key_7f(void);
 uint32_t get_collision_mode_dependent_scene_value(void);
 void dispatch_collision_event_slot(int32_t scene_index,
