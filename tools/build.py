@@ -194,6 +194,11 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
             struct.pack_into("<H", obj.data, at + 14, 0xFFF1)  # an absolute address
         elif index in used and section == 0:
             needs.add(n)
+        elif index in used and section != own and kind == 2 and obj.data[at + 12] >> 4 and known_address(n):
+            # an inline function that also stands alone in the original: call that one
+            struct.pack_into("<II", obj.data, at + 4, 0, 0)
+            struct.pack_into("<BBH", obj.data, at + 12, 1 << 4 | kind, 0, 0)
+            needs.add(n)
         elif index in used and section != own:
             sys.exit(f"{source}: {name} uses {n}, which has no address in config/units.csv")
         elif section not in (0, own) and section < 0xFF00 and kind != 3:
