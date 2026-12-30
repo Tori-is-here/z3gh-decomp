@@ -60,17 +60,13 @@ void func_002A5830(Selection *arg0, NodeData *arg1)
 
     case 2:
 
-    default: {
-        const Input *menu;
-        SelectionState *current = D_0042847C;
-        menu = D_0046A5B3;
-        index = current->index;
-        stride = current->stride;
-        count = current->count;
-        input = menu->flags;
-        vu_copy((u8 *)(&position), arg1);
-    }
-        position.lane[1] += (f32)(stride * index);
+    default:
+        index = D_0042847C->index;
+        stride = D_0042847C->stride;
+        count = D_0042847C->count;
+        input = D_0046A5B3->flags;
+        vu_copy(&position, arg1);
+        position.lane[1] += stride * index;
         if (arg0->selector4 >= 0) {
             push_render_state_record(0);
             apply_render_position_vector(position.lane);

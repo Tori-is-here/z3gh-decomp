@@ -40,12 +40,12 @@ extern RenderRecordNode *FUN_old_0022D860(int32_t pool, uint32_t template_id);
 extern void begin_fade_decrement_with_callbacks(int32_t fade_mode,
                                                  void *completion,
                                                  void *per_frame);
-extern void FUN_old_0012D900(int32_t route_index);
+extern void func_0012E250(int32_t route_index);
 extern void release_file_request(void *request_owner, int32_t release_option);
 extern void FUN_old_0022E0B0(uint32_t payload);
 extern void dispatch_amb_resource_entries(void *resource_header);
 extern void FUN_old_0022DB30(int32_t mode);
-extern void FUN_old_0022D0E0(RenderRecordNode *node, int32_t state);
+extern void func_002313B0(RenderRecordNode *node, int32_t state);
 extern void func_002C84C0(uint32_t scene_object);
 extern void release_pool_block(void *block);
 extern void func_002BD700(void);
@@ -96,7 +96,7 @@ void tick_scene_effect_variant_transition_context(void *update_wrapper);
 /* Target 0x002D1770 (2004 release); waits for scene resources, then builds the first state. */
 void tick_scene_effect_resource_wait_context(void *update_wrapper);
 
-/* Target 0x002D1980 (2004 release); retires the scene resource task and its node graph. */
+/* Target 0x002D9F10; retires the scene resource task and its node graph. */
 void cleanup_scene_effect_resource_task(void);
 
 /* Target 0x002DA090; registers the resource waiter and initializes its state. */

@@ -12,7 +12,7 @@ M2C_UNK func_002ED7D0();
 M2C_UNK func_002ED840();
 M2C_UNK func_002F3170();
 M2C_UNK retire_tcb_record();
-extern s16 D_old_0046FC50[];
+extern s16 D_00427750[];
 extern s8 D_0046A5B1[];
 extern s8 D_0046A5CC[];
 extern u8 D_00495599[];

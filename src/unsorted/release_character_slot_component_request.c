@@ -94,7 +94,7 @@ void release_active_character_render_component_requests(void);
 void teardown_character_render_records_and_reinitialize(void);
 
 
-/* Target 0x001C8FE0 (2004 release). Tear down each active record's render requests, reset
+/* Target 0x001CA190. Tear down each active record's render requests, reset
  * its animation resources, and retire the transition tasks. */
 void teardown_character_render_records(void);
 

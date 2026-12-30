@@ -9,7 +9,7 @@ u8 *register_tcb(void *, s32, s32, s32, s32, void *);
 void set_global_flag_001F35C0(void);
 extern char D_00426A70[];
 extern char D_00426A60[];
-extern u8 *g_scene_effect_shared_record_004284F8;
+extern u8 *D_004284F8;
 extern void tick_scene_effect_resource_wait_context();
 
 void begin_scene_effect_resource_sequence(s32 arg0)
@@ -17,7 +17,7 @@ void begin_scene_effect_resource_sequence(s32 arg0)
   u8 *t;
   u8 **slot;
   u8 *p;
-  u8 *g = g_scene_effect_shared_record_004284F8;
+  u8 *g = D_004284F8;
   *(u8 **)(g + 12) = t = register_tcb(tick_scene_effect_resource_wait_context, 0, 0x1001, 8, 2, D_00426A60);
   slot = (u8 **)(t + 0x30);
   *(s32 *)((u8 *)slot + 4) = 0xA;

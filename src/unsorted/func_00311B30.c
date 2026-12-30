@@ -33,7 +33,7 @@ void func_00311B30(void)
     p[2] = 0.0f;
     t = g_mode_reset_word_0042855C->t;
     if (90.0f < t && t < 220.0f) {
-        func_00310A70(p, c, (u8 *)((u32)g_mode_reset_word_0042855C->f0F0), 3, 0x800000);
+        func_00310A70(p, c, (u8 *)g_mode_reset_word_0042855C->f0F0, 3, 0x800000);
     }
     o = g_mode_reset_word_0042855C;
     if (*((u16 *)(D_0058664E + *D_0046A5D6 * 0xB8)) & 8 || !(o->t < 960.0f)) {

@@ -25,7 +25,7 @@ static inline f32 nonnegative_step(f32 step)
   return 0.0f;
 }
 
-void advance_character_animation_transition_timer(u8 *arg0)
+void func_001D6910(u8 *arg0)
 {
     f32 temp_f0;
     f32 temp_f0_2;

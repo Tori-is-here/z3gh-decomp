@@ -26,7 +26,7 @@ extern uint32_t g_script_vm_action_word_00428328;
 /* Target entry 0x0024C9C0 stores A0 to this word in its return delay slot. */
 void store_global_word_0024C9C0(uint32_t value);
 
-/* Target entry 0x002cf010 (2004 release): release optional resources through the context
+/* Target entry 0x002D7450: release optional resources through the context
  * pointer stored at callback argument +0x10. */
 void cleanup_script_global_action_context(void *callback_context);
 

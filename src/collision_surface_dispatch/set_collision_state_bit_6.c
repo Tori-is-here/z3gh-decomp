@@ -70,7 +70,7 @@ void dispatch_collision_event_ordinal(int32_t scene_index,
 /* Target 0x001FCB50. action_code is an explicit second register argument. */
 void apply_collision_scene_action(int32_t scene_index, int32_t action_code);
 
-/* Target 0x001FD300 (2004 release). The event record and dispatch table are only partly named. */
+/* Target 0x002000A0. The event record and dispatch table are only partly named. */
 void dispatch_collision_action_sequence(CollisionSurfaceEvent *event,
                                         int32_t count_minus_one,
                                         uint32_t mode);

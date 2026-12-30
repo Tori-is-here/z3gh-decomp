@@ -217,7 +217,7 @@ OrderedResourceRecord *create_ordered_resource_record_with_children(
     uint32_t record_flags,
     int32_t sort_key);
 
-/* Target 0x002096D0 (2004 release). This variant receives one descriptor directly; its
+/* Target 0x0020BDE0. This variant receives one descriptor directly; its
  * callback-tag and nested-child semantics are shared with the handler above. */
 OrderedResourceRecord *create_ordered_resource_record_for_descriptor(
     OrderedResourceDescriptor *descriptor,

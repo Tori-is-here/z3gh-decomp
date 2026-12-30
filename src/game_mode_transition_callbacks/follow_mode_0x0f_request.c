@@ -32,7 +32,7 @@ extern void FUN_old_002D1980(void);
 extern void func_00272570(void);
 extern void func_002EA1C0(void);
 extern void func_002C1290(void);
-extern void FUN_old_002C3E40(void);
+extern void func_002CC2A0(void);
 extern void func_0026CFA0(void);
 extern void func_002A3490(void);
 extern void func_00267FD0(void);
@@ -76,7 +76,7 @@ extern void FUN_old_001ED600(void *task_context);
 extern void FUN_old_001ED430(void *task_context);
 extern void func_0031B070(void);
 extern void func_003129E0(void);
-extern void FUN_old_0012D900(int32_t route_index);
+extern void func_0012E250(int32_t route_index);
 extern int call_sif_rpc_operation_0x21(uint32_t input_word);
 extern int call_sif_rpc_operation_0x14(uint32_t input_word);
 extern void begin_fade_decrement_with_callbacks(

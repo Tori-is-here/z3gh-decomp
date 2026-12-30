@@ -1,9 +1,9 @@
 #include "m2c_prelude.h"
 
 void func_001D6E50(u8 *);
-M2C_UNK func_001E3830();
-M2C_UNK func_001E2BE0();
 M2C_UNK advance_character_animation_transition_timer();
+M2C_UNK func_001E2BE0();
+M2C_UNK func_001D6910();
 extern void *D_00428160;
 
 void func_001DFB50(u8 *arg0)
@@ -16,7 +16,7 @@ void func_001DFB50(u8 *arg0)
         }
         return;
     }
-    func_001D6E50((u8 *)arg0);
+    func_001D6E50((u8 *)((u32)arg0));
+    func_001D6910(arg0);
     advance_character_animation_transition_timer(arg0);
-    func_001E3830(arg0);
 }
