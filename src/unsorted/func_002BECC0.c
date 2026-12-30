@@ -50,7 +50,7 @@ void func_002BECC0(u8 *payload)
         record->old_phase = phase;
         index = 0;
         slots = (u8 *)record;
-        if (index < ((s32)record->count)) {
+        if (index < record->count) {
             do {
                 node = *((Node **)(slots + 0x10));
                 if (node)
@@ -109,16 +109,15 @@ void func_002BECC0(u8 *payload)
     }
 
     draw_index = 0;
-    if (draw_index < ((s32)record->count)) {
+    if (draw_index < record->count) {
         u8 *cursor = (u8 *)record;
-        s64 which = (s16)track;
-        s32 off = ((s32)which) * 4;
+        s32 off = ((s16)track) * 4;
         do {
             node = *((Node **)(cursor + 0x10));
             if (node) {
                 load_default_render_state_record(&buffer.defaults);
                 push_render_state_record(0);
-                if (which != -1) {
+                if (((s16)track) != -1) {
                     sample_render_track_c_from_segment_chain(
                         node->frame, *((void **)(off + ((u32)owner->graph->tracks))), &pos.v, -1);
                     buffer.state.xyz.x = pos.v.x;

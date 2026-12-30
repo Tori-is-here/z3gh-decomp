@@ -91,7 +91,7 @@ uint32_t *get_scene_resource_file_id_for_row(int32_t row_index);
 void *queue_scene_resource_request_for_owner(
     const SceneResourceRequestOwner *owner);
 
-/* Target 0x001FA6A0 (2004 release); rebases an MDD node and recursively follows +0x38/+0x3C. */
+/* Target 0x001FD5B0; rebases an MDD node and recursively follows +0x38/+0x3C. */
 void relocate_mdd_resource_node(volatile MddResourceNode *node,
                                 const void *image_base);
 
@@ -101,7 +101,7 @@ void relocate_mdd_resource_block(MddResourceBlock *block);
 /* Target 0x001FC1C0; consumes the completed request at context +0x14. */
 void prepare_scene_resource_context_from_request(SceneResourceContext *context);
 
-/* Target 0x001FA250 (2004 release); rebuilds the context and active row-resource pointer. */
+/* Target 0x001FD190; rebuilds the context and active row-resource pointer. */
 void initialize_scene_resource_context_for_current_row(void);
 
 /* Target 0x001FD260; releases nested content and clears the 0x40-byte state. */

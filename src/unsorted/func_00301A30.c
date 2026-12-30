@@ -1,0 +1,59 @@
+#include "m2c_prelude.h"
+
+void func_00301A30(u8 *arg0, u8 *arg1)
+{
+    M2C_FIELD(arg0, u8 *, 0) = M2C_FIELD(arg1, s16 *, 0x22) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0) = M2C_FIELD(arg0, u8 *, 0) | M2C_FIELD(arg1, s16 *, 0x24) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 1) = M2C_FIELD(arg1, s16 *, 0x24) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 1) = M2C_FIELD(arg0, u8 *, 1) | M2C_FIELD(arg1, s16 *, 0x26) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 2) = M2C_FIELD(arg1, s16 *, 0x26) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 2) = M2C_FIELD(arg0, u8 *, 2) | M2C_FIELD(arg1, s16 *, 0x28) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 3) = M2C_FIELD(arg1, s16 *, 0x2a) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 3) = M2C_FIELD(arg0, u8 *, 3) | M2C_FIELD(arg1, s16 *, 0x2c) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 4) = M2C_FIELD(arg1, s16 *, 0x2c) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 4) = M2C_FIELD(arg0, u8 *, 4) | M2C_FIELD(arg1, s16 *, 0x2e) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 5) = M2C_FIELD(arg1, s16 *, 0x2e) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 5) = M2C_FIELD(arg0, u8 *, 5) | M2C_FIELD(arg1, s16 *, 0x30) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 6) = M2C_FIELD(arg1, s16 *, 0x32) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 6) = M2C_FIELD(arg0, u8 *, 6) | M2C_FIELD(arg1, s16 *, 0x34) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg1, s16 *, 0x34) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 7) = M2C_FIELD(arg0, u8 *, 7) | M2C_FIELD(arg1, s16 *, 0x36) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 8) = M2C_FIELD(arg1, s16 *, 0x36) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 8) = M2C_FIELD(arg0, u8 *, 8) | M2C_FIELD(arg1, s16 *, 0x38) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 9) = M2C_FIELD(arg1, s16 *, 0x3a) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 9) = M2C_FIELD(arg0, u8 *, 9) | M2C_FIELD(arg1, s16 *, 0x3c) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0xA) = M2C_FIELD(arg1, s16 *, 0x3c) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0xA) = M2C_FIELD(arg0, u8 *, 0xA) | M2C_FIELD(arg1, s16 *, 0x3e) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0xB) = M2C_FIELD(arg1, s16 *, 0x3e) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0xB) = M2C_FIELD(arg0, u8 *, 0xB) | M2C_FIELD(arg1, s16 *, 0x40) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 0xC) = M2C_FIELD(arg1, s16 *, 0x42) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0xC) = M2C_FIELD(arg0, u8 *, 0xC) | M2C_FIELD(arg1, s16 *, 0x44) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0xD) = M2C_FIELD(arg1, s16 *, 0x44) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0xD) = M2C_FIELD(arg0, u8 *, 0xD) | M2C_FIELD(arg1, s16 *, 0x46) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0xE) = M2C_FIELD(arg1, s16 *, 0x46) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0xE) = M2C_FIELD(arg0, u8 *, 0xE) | M2C_FIELD(arg1, s16 *, 0x48) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 0xF) = M2C_FIELD(arg1, s16 *, 0x4a) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0xF) = M2C_FIELD(arg0, u8 *, 0xF) | M2C_FIELD(arg1, s16 *, 0x4c) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0x10) = M2C_FIELD(arg1, s16 *, 0x4c) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0x10) = M2C_FIELD(arg0, u8 *, 0x10) | M2C_FIELD(arg1, s16 *, 0x4e) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0x11) = M2C_FIELD(arg1, s16 *, 0x4e) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0x11) = M2C_FIELD(arg0, u8 *, 0x11) | M2C_FIELD(arg1, s16 *, 0x50) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 0x12) = M2C_FIELD(arg1, s16 *, 0x52) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0x12) = M2C_FIELD(arg0, u8 *, 0x12) | M2C_FIELD(arg1, s16 *, 0x54) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0x13) = M2C_FIELD(arg1, s16 *, 0x54) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0x13) = M2C_FIELD(arg0, u8 *, 0x13) | M2C_FIELD(arg1, s16 *, 0x56) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0x14) = M2C_FIELD(arg1, s16 *, 0x56) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0x14) = M2C_FIELD(arg0, u8 *, 0x14) | M2C_FIELD(arg1, s16 *, 0x58) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 0x15) = M2C_FIELD(arg1, s16 *, 0x5a) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0x15) = M2C_FIELD(arg0, u8 *, 0x15) | M2C_FIELD(arg1, s16 *, 0x5c) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0x16) = M2C_FIELD(arg1, s16 *, 0x5c) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0x16) = M2C_FIELD(arg0, u8 *, 0x16) | M2C_FIELD(arg1, s16 *, 0x5e) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0x17) = M2C_FIELD(arg1, s16 *, 0x5e) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0x17) = M2C_FIELD(arg0, u8 *, 0x17) | M2C_FIELD(arg1, s16 *, 0x60) & 0x3F;
+    M2C_FIELD(arg0, u8 *, 0x18) = M2C_FIELD(arg1, s16 *, 0x62) * 4 & 0xFC;
+    M2C_FIELD(arg0, u8 *, 0x18) = M2C_FIELD(arg0, u8 *, 0x18) | M2C_FIELD(arg1, s16 *, 0x64) >> 4 & 3;
+    M2C_FIELD(arg0, u8 *, 0x19) = M2C_FIELD(arg1, s16 *, 0x64) * 0x10 & 0xF0;
+    M2C_FIELD(arg0, u8 *, 0x19) = M2C_FIELD(arg0, u8 *, 0x19) | M2C_FIELD(arg1, s16 *, 0x66) >> 2 & 0xF;
+    M2C_FIELD(arg0, u8 *, 0x1A) = M2C_FIELD(arg1, s16 *, 0x66) << 6 & 0xC0;
+    M2C_FIELD(arg0, u8 *, 0x1A) = M2C_FIELD(arg0, u8 *, 0x1A) | M2C_FIELD(arg1, s16 *, 0x68) & 0x3F;
+}

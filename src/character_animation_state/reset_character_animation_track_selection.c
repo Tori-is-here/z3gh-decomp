@@ -86,7 +86,7 @@ void update_character_animation_event_records(
 void select_initial_animation_event_id(void *event_record_state,
                                        const void *animation_context);
 
-/* Target 0x001E8290 (2004 release). Resolve the selected resource and rebind motion state. */
+/* Target 0x001E8CD0. Resolve the selected resource and rebind motion state. */
 int32_t refresh_character_animation_resource_binding(
     void *character_animation_state);
 

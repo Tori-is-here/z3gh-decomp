@@ -27,13 +27,13 @@ extern const uint8_t g_character_animation_variant_group_ids[3][4];
 /* Shared variant-definition table at ELF address 0x00400220. */
 extern const uint8_t g_animation_variant_definition_data[];
 
-/* Target strings used as motion-factory keys by 0x001E8290 (2004 release). */
-extern const char g_motion_factory_key_sowdcase[]; /* ELF 0x00469650 (2004 release) */
-extern const char g_motion_factory_key_sowd[];     /* ELF 0x00469660 (2004 release) */
-extern const char g_motion_factory_key_rmarm[];    /* ELF 0x00469668 (2004 release) */
-extern const char g_motion_factory_key_jet[];      /* ELF 0x00469670 (2004 release) */
-extern const char g_motion_factory_key_game[];     /* ELF 0x00469678 (2004 release) */
-extern const char g_motion_factory_key_camera[];   /* ELF 0x00469680 (2004 release) */
+/* Target strings used as motion-factory keys by 0x001E8CD0. */
+extern const char g_motion_factory_key_sowdcase[]; /* ELF 0x00420C60 */
+extern const char g_motion_factory_key_sowd[];     /* ELF 0x00420C70 */
+extern const char g_motion_factory_key_rmarm[];    /* ELF 0x00420C78 */
+extern const char g_motion_factory_key_jet[];      /* ELF 0x00420C80 */
+extern const char g_motion_factory_key_game[];     /* ELF 0x00420C88 */
+extern const char g_motion_factory_key_camera[];   /* ELF 0x00420C90 */
 extern const char g_character_animation_se_play_task_name[]; /* 0x004695B8 (2004 release) */
 extern const char g_character_hyper_control_task_name[]; /* 0x004695A0 (2004 release) */
 void update_character_se_play_task(void *task_record);

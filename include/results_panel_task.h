@@ -91,14 +91,14 @@ typedef struct {
 } PanelResources;
 
 typedef struct {
-    u8 pad00[0xE60];
+    u8 pad00[0x10EC];
     u8 *translation_base;
-    u8 padE64[4];
+    u8 pad10F0[4];
     PanelResources *resources;
 } PanelAssets;
 
 typedef struct {
-    u8 pad00[0x88EC];
+    u8 pad00[0x892C];
     s32 paused;
 } PanelModalContext;
 
@@ -111,16 +111,16 @@ typedef char PanelResultOffset[(offsetof(PanelNodes, result) == 0x30) ? 1 : -1];
 typedef char PanelCharOffset[(offsetof(PanelState, characters) == 0x20) ? 1 : -1];
 typedef char PanelHistoryOffset[(offsetof(PanelState, round_flags) == 0x24 && sizeof(((PanelState *)0)->round_flags[0]) == 6) ? 1 : -1];
 typedef char PanelSlotOffset[(offsetof(PanelState, round_slot) == 0x32 && offsetof(PanelState, alternate_result) == 0x34) ? 1 : -1];
-typedef char PanelBankOffset[(offsetof(PanelAssets, resources) == 0xE68 && offsetof(PanelResources, sources) == 0x14) ? 1 : -1];
+typedef char PanelBankOffset[(offsetof(PanelAssets, resources) == 0x10F4 && offsetof(PanelResources, sources) == 0x14) ? 1 : -1];
 
 void func_001EA470(s32, s32, u32, void *, f32, f32);
 void func_00258E20(PanelState *);
-void FUN_old_00254650(PanelRenderTask *);
+void func_002590A0(PanelRenderTask *);
 void FUN_old_002547A0(PanelRenderTask *);
 void func_002593A0(PanelRenderTask *);
-void FUN_old_00254DB0(PanelTask *);
+void func_002597D0(PanelTask *);
 void FUN_old_00255610(PanelTask *);
-void FUN_old_002559B0(PanelTask *);
+void func_0025A3D0(PanelTask *);
 void advance_render_animation_node(RenderRecordNode *, f32);
 RenderNode *build_render_node_from_source(RenderSource *, f32);
 void collect_render_node_graph(CollectRenderNode *, s32);

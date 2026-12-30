@@ -23,7 +23,7 @@ void *queue_scene_resource_request_for_owner(
     const SceneResourceRequestOwner *owner);
 
 
-/* Target 0x001FA6A0 (2004 release). Inner table entries are rebased unconditionally, so a
+/* Target 0x001FD5B0. Inner table entries are rebased unconditionally, so a
  * zero entry becomes the image base; only the node's pointer fields are null
  * checked. */
 void relocate_mdd_resource_node(volatile MddResourceNode *node,
