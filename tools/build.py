@@ -14,6 +14,7 @@ splat disassembles orig/SLUS_209.98 into asm/ and build/ (both ignored by git). 
 check has passed.
 """
 import csv
+import functools
 import hashlib
 import re
 import struct
@@ -134,6 +135,18 @@ class Object:
             yield at, self.text(self.strings + n), value, size, info & 15, section
 
 
+@functools.lru_cache(maxsize=None)
+def named_addresses() -> dict[str, int]:
+    """The names in config/symbols.txt and config/aliases.txt."""
+    lines = "\n".join((ROOT / f"config/{n}.txt").read_text() for n in ("symbols", "aliases"))
+    return {n: int(a, 16) for n, a in re.findall(r"^(\w+) = 0x([0-9A-Fa-f]+);", lines, re.M)}
+
+
+def known_address(name: str) -> int | None:
+    match = re.fullmatch(r"(?:func|D)_([0-9A-F]{8})", name)
+    return named_addresses().get(name, int(match[1], 16) if match else None)
+
+
 def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
     """Make the object link as one function at its address. Returns its size and the names it needs."""
     source, name = unit["source"], unit["name"]
@@ -156,9 +169,13 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
                 for r in range(s[4], s[4] + s[5], 8):
                     at, info = struct.unpack_from("<II", obj.data, r)
                     target = struct.unpack_from("<IIIBBH", obj.data, obj.table[4] + 16 * (info >> 8))
-                    if info & 255 != 2 or target[5] != own:
+                    if target[5] == own:
+                        base = int(unit["address"], 16) + target[1]
+                    else:  # a pointer to something that this file only declares
+                        base = None if target[5] else known_address(obj.text(obj.strings + target[0]))
+                    if info & 255 != 2 or base is None:
                         sys.exit(f"{source}: unsupported relocation in placed data")
-                    skip[at] = int(unit["address"], 16) + target[1]
+                    skip[at] = base
         data = bytearray(obj.data[offset:offset + length])
         for at, base in skip.items():
             struct.pack_into("<I", data, at, base + struct.unpack_from("<I", data, at)[0])

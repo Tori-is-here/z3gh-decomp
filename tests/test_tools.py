@@ -7,6 +7,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import build
 import guard
 import progress
 import setup
@@ -67,6 +68,11 @@ class Tools(unittest.TestCase):
         self.assertIsNone(guard.problem("src/a.c", b"int a;\n"))
         for name, data in (("orig/a", b"x"), ("a.c", ELF), ("a", b"\xff\xfe"), ("a", b"x" * 2_000_001)):
             self.assertIsNotNone(guard.problem(name, data))
+
+    def test_known_address(self):
+        self.assertEqual(build.known_address("D_00426A90"), 0x426A90)
+        self.assertEqual(build.known_address("g_character_action_metadata_records"), 0x496120)
+        self.assertIsNone(build.known_address("no_such_name"))
 
     def test_progress_never_rounds_up_to_done(self):
         rows = [{"code": "game", "size": "99999", "status": "matched"}, {"code": "game", "size": "1", "status": "no"}]
