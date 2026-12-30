@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,387 / 4,760 (71.15%) | 715,764 / 1,667,488 (42.92%) |
+| game | 3,439 / 4,760 (72.24%) | 738,996 / 1,667,488 (44.31%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,387 / 8,434 (40.15%) | 715,764 / 2,199,616 (32.54%) |
+| all | 3,439 / 8,434 (40.77%) | 738,996 / 2,199,616 (33.59%) |
 <!-- /progress -->
 
 ## Building
@@ -70,7 +70,10 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 - Extra parentheses can change which registers the compiler picks, as in `src/unsorted/func_002BF3A0.c`. Don't
   tidy a matched file without building it again.
 - The order of a function's local declarations also decides which registers it uses. When only registers
-  differ, try that first. It cannot change what the code does.
+  differ, try that first. It cannot change what the code does. The order in which locals get their first
+  value matters in the same way, so declare them first and assign them afterwards.
+- When an early test branches to a point just before the end of the function, the first tests are plain
+  `return`s and the rest was an inlined function whose returns meet in one place.
 - Four floats copied from a constant to a local vector must be copied one element at a time, but four `s16`
   must be copied as a structure. `scene->nodes[i]` and `*(base + i * size)` add in a different order.
 - The game mode callbacks all start with the inlined test in `include/mode_exit.h`. Greatest Hits added a

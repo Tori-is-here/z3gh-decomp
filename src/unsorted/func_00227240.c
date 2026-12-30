@@ -23,38 +23,30 @@ typedef struct {
 
 void func_00227240(u8 *arg0)
 {
-    u8 *base_fdfc;
-    u8 **new_var4;
     M2C_UNK *var_v1;
     f32 temp_f1;
     u8 *temp_a0;
     u8 *temp_s0;
-    S_temp_s0_2 *temp_s0_2;
-    u8 *temp_v1;
-    u8 *new_var;
-    base_fdfc = D_00427A04;
-    var_v1 = base_fdfc;
+    var_v1 = D_00427A04;
     temp_s0 = arg0 + 0x30;
-    temp_a0 = ((s8 *)arg0) + 0x30;
+    temp_a0 = arg0 + 0x30;
     func_00228E60(temp_s0);
-    arg0 = (s8 *)arg0;
     if (*((s32 *)(((s8 *)var_v1) + 0x10B0)) & 2) {
-        set_task_callback((void *)arg0, func_00227E90);
-        return;
+        set_task_callback(arg0, func_00227E90);
         return;
     }
-    func_00229640(&(*D_00541870));
+    func_00229640(D_00541870);
     func_00229210();
     if (*D_00541880 == 0) {
         if (*D_00541876 != 0) {
-            *((f32 *)(((s8 *)temp_s0) + 0x20)) = (f32)(*((f32 *)(((s8 *)temp_s0) + 0x20)) + D_00428304);
+            *((f32 *)(temp_s0 + 0x20)) = *((f32 *)(temp_s0 + 0x20)) + D_00428304;
         } else {
-            *((f32 *)(((s8 *)temp_s0) + 0x20)) = 0.0f;
+            *((f32 *)(temp_s0 + 0x20)) = 0.0f;
         }
         return;
     }
-    temp_f1 = *((f32 *)(((s8 *)temp_s0) + 0x1C)) + D_00428304;
-    *((f32 *)(((s8 *)temp_s0) + 0x1C)) = temp_f1;
+    temp_f1 = *((f32 *)(temp_s0 + 0x1C)) + D_00428304;
+    *((f32 *)(temp_s0 + 0x1C)) = temp_f1;
     if (!(temp_f1 < 8.0f)) {
         retire_tcb_record(*((u8 **)temp_a0));
         retire_tcb_record(arg0);

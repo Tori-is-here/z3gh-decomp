@@ -60,5 +60,5 @@ int32_t query_character_animation_mode_rate_gate(void *character_state)
 /* Target 0x00239600. Returns the side code after a mode-dependent random gate. */
 int32_t classify_character_relative_side(void *character_state);
 
-/* Target 0x001E8FC0 (2004 release). Applies runtime flags/mode gates to the side query. */
+/* Target 0x001E9960. Applies runtime flags/mode gates to the side query. */
 int32_t query_character_relative_side(void *character_state);

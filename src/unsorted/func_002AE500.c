@@ -23,41 +23,35 @@ extern void func_0012E450(f32);
 void func_002AE500(void)
 {
     f32 temp_f0;
-    f32 one;
-    s8 *timeline_base;
     s32 temp_a0;
     u8 *temp_s1;
     u8 *temp_s0;
     u8 *temp_s1_2;
     u8 *temp_v0;
     u8 *temp_v1;
-    u8 *query_state;
     u8 *query_track;
     temp_s0 = D_00428480;
     func_00134600(0, 0);
-    timeline_base = (s8 *)D_00496098;
-    set_render_runtime_word_00231E00(*((s16 *)(timeline_base + 0x1C)));
+    set_render_runtime_word_00231E00(*((s16 *)(D_00496098 + 0x1C)));
     temp_a0 = *((s32 *)(temp_s0 + 0x78));
     D_004282F8 = temp_a0;
     D_00428300 = 0x890100;
     D_004282FC = 0;
-    set_resource_translation_context((void *)((u32)temp_a0), 0x890100);
+    set_resource_translation_context((void *)temp_a0, 0x890100);
     D_00427EB8 = 0;
     temp_s1 = *((u8 **)(temp_s0 + 0x84));
     push_render_state_record(0);
     push_render_state_record(0);
-    one = 1.0f;
-    advance_render_animation_node(temp_s1, one);
+    advance_render_animation_node(temp_s1, 1.0f);
     pop_render_state_record();
     collect_render_queue_records(temp_s1);
     pop_render_state_record();
-    query_state = temp_s0;
     flush_render_queue_records();
     temp_f0 = func_002B7BA0();
     *((f32 *)(temp_s0 + 0x98)) += temp_f0;
     temp_f0 = *((f32 *)(temp_s0 + 0x98));
     {
-        s32 track_offset = *((s32 *)(query_state + 0x94)) * 4;
+        s32 track_offset = *((s32 *)(temp_s0 + 0x94)) * 4;
         u32 table;
         query_track = *((u8 **)(temp_s0 + 0x74));
         table = *((u32 *)(query_track + 0x1C));
@@ -73,8 +67,8 @@ void func_002AE500(void)
             func_002A0DF0();
         }
         if (*((s32 *)(temp_s0 + 0x7C)) != 0) {
-            temp_v0 = (u8 *)D_0049C020;
-            temp_v0 += *((s8 *)(((u8 *)D_0049C020) + 0x2AEF0)) * 0x1210;
+            temp_v0 = D_0049C020;
+            temp_v0 += *((s8 *)(D_0049C020 + 0x2AEF0)) * 0x1210;
             temp_v1 = temp_v0 + 0x80;
             temp_v0 = temp_v1 + 0x11C0;
             vu_copy(temp_v0, D_0055FA40);
@@ -83,6 +77,6 @@ void func_002AE500(void)
             func_0029EB90(3, 0);
             rebuild_input_state_from_snapshot(D_0046A5B0, D_00495599);
         }
-        func_0012E450(one);
+        func_0012E450(1.0f);
     }
 }

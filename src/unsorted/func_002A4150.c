@@ -19,7 +19,7 @@ typedef struct DbVec { f32 x, y, z, w; } DbVec;
 extern s32 D_00427EB8;
 extern s8 D_00428074;
 extern void set_render_scalar_value(f32);
-extern void func_001CB900(s32, s32);
+extern void prepare_and_draw_character_components(s32, s32);
 extern void set_resource_translation_context(s32, s32);
 extern s32 get_render_feature_flags(void);
 extern DbVec *get_render_parameter_block(void);
@@ -41,7 +41,7 @@ void func_002A4150(u8 *s1, f32 rate) {
                 k = 1.2f;
             }
             set_render_scalar_value(rate * k);
-            func_001CB900(*(s32 *)s1, 1);
+            prepare_and_draw_character_components(*(s32 *)s1, 1);
         } else if (*(s32 *)(s1 + 0x260) != 0) {
             set_resource_translation_context(*(s32 *)(s1 + 0x2A8), 0x16B1100);
             if (get_render_feature_flags() & 2) {
