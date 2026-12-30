@@ -119,7 +119,7 @@ void func_002590A0(PanelRenderTask *);
 void FUN_old_002547A0(PanelRenderTask *);
 void func_002593A0(PanelRenderTask *);
 void func_002597D0(PanelTask *);
-void FUN_old_00255610(PanelTask *);
+void func_0025A020(PanelTask *);
 void func_0025A3D0(PanelTask *);
 void advance_render_animation_node(RenderRecordNode *, f32);
 RenderNode *build_render_node_from_source(RenderSource *, f32);

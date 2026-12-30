@@ -110,7 +110,7 @@ void cleanup_scene_effect_resource_task(void);
 void begin_scene_effect_resource_sequence(uint8_t selected_slot);
 
 
-/* Target 0x002D1BB0 (2004 release); queues the two files consumed by the scene waiter. */
+/* Target 0x002DA160; queues the two files consumed by the scene waiter. */
 void queue_scene_effect_resource_pair(void);
 
 

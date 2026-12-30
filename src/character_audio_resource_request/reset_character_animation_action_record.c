@@ -58,7 +58,7 @@ void initialize_character_audio_resource_requests(void);
 void teardown_character_audio_resource_requests(void);
 
 
-/* Target 0x00218F00 (2004 release). Apply or cancel a resource request on the current audio
+/* Target 0x0021B0B0. Apply or cancel a resource request on the current audio
  * route. When switching the active route, fade the two request records in
  * opposite directions and remember which route is pending. The shared route
  * records overlap the 0x5c4 and 0x5e4 render-data regions. */
@@ -89,13 +89,13 @@ int32_t select_character_audio_variant_and_request(
     int32_t variant_index, int32_t requested_selection);
 
 
-/* Target 0x00218E50 (2004 release). Reuse or create the pending route's ADX fade task,
+/* Target 0x0021B000. Reuse or create the pending route's ADX fade task,
  * configure it to fade from the route's current factor to zero over 120
  * frames, store it on the route record, and clear the pending-route slot. */
 void configure_pending_character_audio_route_fade(void);
 
 
-/* Target 0x00219270 (2004 release). Negative modes fade the pending route down and clear
+/* Target 0x0021B460. Negative modes fade the pending route down and clear
  * its selector. Nonnegative modes index the mode-to-resource table and pass
  * the selected resource key to the shared fade dispatcher. */
 void dispatch_character_audio_fade_mode(int32_t mode);

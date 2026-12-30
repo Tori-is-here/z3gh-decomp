@@ -159,7 +159,7 @@ extern Vec4 D_old_00457EA0;
 extern void set_resource_translation_context(s32, s32);
 extern s32 build_render_node_from_source(s32, f32);
 extern void func_old_0022C060(s32, f32);
-extern void func_old_0022C7D0(s32, s32, f32);
+extern void set_render_record_value(s32, s32, f32);
 extern void func_old_0022CD00(s32);
 extern void flush_render_queue_records(void);
 extern void collect_render_node_graph(s32, s32);

@@ -26,7 +26,7 @@ void allocate_animation_event_subscription(
     uint32_t filter_mask, uint32_t filter_value);
 
 
-/* Target 0x0021A120 (2004 release). Clear the sentinel records, record pool and reuse ring,
+/* Target 0x0021C3E0. Clear the sentinel records, record pool and reuse ring,
  * initialize the two-ended active-list sentinels, and seed the free ring
  * with the sixteen fixed record addresses. */
 void *initialize_animation_event_subscription_registry(void);

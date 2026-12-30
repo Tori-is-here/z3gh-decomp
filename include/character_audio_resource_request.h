@@ -48,7 +48,7 @@ typedef char CharacterAudioResourceRequestRecord_transition_value_offset[
 /* Tables referenced by the request configuration and action dispatchers.
  * Their broader ownership and original source-level names remain unresolved. */
 extern const int32_t
-    g_character_audio_resource_selection_counts_old_0044F4E0[];
+    g_character_audio_resource_selection_counts_00408330[];
 extern const int32_t * const
     g_character_audio_resource_keys_by_category_old_0044F2D0[];
 extern volatile float g_audio_gain_parameter_old_004E0610;

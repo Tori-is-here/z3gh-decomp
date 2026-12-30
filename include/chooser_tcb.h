@@ -27,6 +27,6 @@ void func_00314540(tcb_record *);
 void func_003145B0(tcb_record *);
 s16 func_00318E10(void *);
 s16 func_00318E30(void *);
-void FUN_old_0030D300(u8 *);
+void func_00318FC0(u8 *);
 
 #endif

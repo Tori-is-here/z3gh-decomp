@@ -67,7 +67,7 @@ extern asm void write_animation_offset_into_matrix(
     void *matrix, const void *offset);
 
 
-/* Target 0x001E5040 (2004 release). Resolve the selected transform matrix, rotate its active
+/* Target 0x001E5990. Resolve the selected transform matrix, rotate its active
  * VU basis by the animation phase, and apply the selected offset/flag edits. */
 void set_character_animation_transform(void *character_animation_state);
 
