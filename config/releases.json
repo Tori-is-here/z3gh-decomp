@@ -1,9 +1,16 @@
 {
+  "usa-greatest-hits": {
+    "executable": "SLUS_209.98",
+    "size": 3309744,
+    "sha256": "6056c2ebc55b6452acc2cc95164a11a4bf7238f095e212f1c47ba4459f7d4379",
+    "sha1": "bfe2e92f904ef6ad2c9f781cefbb874cbed9aa93",
+    "supported": true
+  },
   "usa-original": {
     "executable": "SLUS_209.98",
     "size": 3605552,
     "sha256": "c9e0dc83c434edd6021d88ab38f1b5d2c3cdc2f34e4f438c658e34259699d1b1",
-    "sha1": null,
-    "source": "SHA-256 from Tayyab-H/DBZ-Budokai-3-Decomp, size from manumastro/Budokai3Decomp. Not yet checked here."
+    "supported": false,
+    "note": "The 2004 release, which other projects target. Its code differs. SHA-256 from Tayyab-H/DBZ-Budokai-3-Decomp, not checked here."
   }
 }

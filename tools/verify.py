@@ -26,7 +26,7 @@ def check(listing: str, root: Path) -> list[tuple[str, str]]:
 
 
 def main() -> int:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "config/checksums.sha1"
+    path = Path(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 else ROOT / "config/checksums.sha1"
     results = check(path.read_text(), ROOT)
     for name, state in results:
         print(f"{name}: {state}")

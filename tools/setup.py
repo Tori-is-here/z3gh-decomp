@@ -75,10 +75,14 @@ def main() -> int:
     except (OSError, ValueError, zipfile.BadZipFile) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
-    release = identify(data, json.loads((ROOT / "config/releases.json").read_text()))
+    releases = json.loads((ROOT / "config/releases.json").read_text())
+    release = identify(data, releases)
     print(f"size    {len(data)}\nsha1    {hashlib.sha1(data).hexdigest()}\nsha256  {hashlib.sha256(data).hexdigest()}")
     print(f"release {release or 'unknown: not in config/releases.json, so nothing was copied'}")
     if not release:
+        return 1
+    if not releases[release]["supported"]:
+        print("This project targets the Greatest Hits release, so nothing was copied.", file=sys.stderr)
         return 1
     (ROOT / "orig").mkdir(exist_ok=True)
     (ROOT / "orig" / NAME).write_bytes(data)

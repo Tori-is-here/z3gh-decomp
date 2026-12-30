@@ -1,0 +1,3 @@
+main = 0x0014F930; // type:func size:0x7C
+memcpy = 0x001256A0; // type:func
+memset = 0x00125858; // type:func

@@ -1,0 +1,35 @@
+name: Dragon Ball Z - Budokai 3 (USA, Greatest Hits)
+# SHA-1 of the program image: the ELF's one loaded segment, which tools/build.py cuts out.
+sha1: 3e764d555f0facc39f7cbe0859bff1f77b7913cf
+options:
+  basename: SLUS_209.98
+  base_path: ..
+  target_path: build/original.bin
+  asm_path: asm
+  asset_path: build/data
+  src_path: src
+  build_path: build/obj
+  ld_script_path: build/link.ld
+  symbol_addrs_path: config/symbols.txt
+  undefined_funcs_auto_path: build/undefined_funcs.txt
+  undefined_syms_auto_path: build/undefined_syms.txt
+  generated_asm_macros_directory: build/include
+  platform: ps2
+  compiler: MWCCPS2
+  gp_value: 0x0042F8F0
+  section_order: [".text", ".data", ".rodata", ".bss"]
+segments:
+  - name: main
+    type: code
+    start: 0x0
+    vram: 0x00100000
+    bss_size: 0x15F200
+    align: 128
+    subsegments:
+      - [0x000000, asm, code_100000]
+      - [0x04F930, c, main]
+      - [0x04F9B0, asm, code_14F9B0]
+      - [0x0A6690, c, game/unk_1A6690]
+      - [0x0A6A40, asm, code_1A6A40]
+      - [0x221900, bin, data]
+  - [0x327E80]

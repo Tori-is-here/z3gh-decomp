@@ -1,10 +1,22 @@
 {
   "wibo": {
     "url": "https://github.com/decompals/wibo/releases/download/1.2.0/wibo-x86_64",
-    "files": {"wibo": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"}
+    "files": {
+      "wibo": "13f86a2d618f0dbe67179d349625345eabf9b46450295cb4c904e49f6aff85af"
+    }
   },
-  "mwcps2-3.0b52-030722": {
-    "url": "https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b52-030722.tar.gz",
-    "files": {"mwccps2.exe": "4a9d1289d2b444e240d79dd7f579eb2c0179f15d191fe51c0ac7d387e6de646c"}
+  "mwcps2-3.0.1b95-040309": {
+    "url": "https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1b95-040309.tar.gz",
+    "files": {
+      "mwccps2.exe": "5ea89be3ef2e7cc6f2a599d909fbdd82e77c356bbd3f212702b4422cfb672e37"
+    }
+  },
+  "binutils": {
+    "url": "https://github.com/decompals/binutils-mips-ps2-decompals/releases/download/v0.10/binutils-mips-ps2-decompals-linux-x86-64.tar.gz",
+    "files": {
+      "mips-ps2-decompals-as": "4c69f3ff50f8d0fbd5c6d23aa04ebee32350c0f6ae290aa4afbd053edcceb29e",
+      "mips-ps2-decompals-ld": "c2c8310f716897dc97f135ab38c6f0cba7227b819935c9b33fc07595c87b20e4",
+      "mips-ps2-decompals-objcopy": "2e4fdc218ede48b3fa499325cfeac288562761d5dadcdfa1f1fc53fef8b86f88"
+    }
   }
 }
