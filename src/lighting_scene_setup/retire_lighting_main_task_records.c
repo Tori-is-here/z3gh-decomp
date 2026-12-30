@@ -48,7 +48,7 @@ void retire_lighting_main_task_records(void)
     retire_tcb_records_by_masks(0x20u, 0x10000000u, 1);
 }
 
-/* Target 0x001E5500 (2004 release). A selector of -1 visits the full light-entry span;
+/* Target 0x001E5E80. A selector of -1 visits the full light-entry span;
  * other selectors initialize exactly that indexed entry. */
 void dispatch_character_light_scene_setup(int32_t selector,
                                           const void *setup_context);

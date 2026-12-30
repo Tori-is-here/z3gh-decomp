@@ -33,15 +33,15 @@ void func_002F02E0(u8 *arg0)
     *((f32 *)(*((u8 **)(temp_s0 + 0x28)) + 0x5C)) = *((f32 *)(temp_s0 + 0x2C));
     append_render_queue_record(*((u8 **)(temp_s0 + 0x28)));
     if (*((s16 *)(*((u8 **)(temp_s1 + 4)) + 4)) == 3) {
-        *((s32 *)(temp_s0 + 0)) = *((s32 *)(*((u8 **)(temp_s1 + 0)) + 0x54));
-        *((s32 *)(*((u8 **)(temp_s1 + 0)) + 0x54)) = 0;
-        release_file_request(*((u8 **)(temp_s1 + 0)), 0);
-        *((u8 **)(temp_s1 + 0)) = 0;
+        *((s32 *)temp_s0) = *((s32 *)(*((u8 **)temp_s1) + 0x54));
+        *((s32 *)(*((u8 **)temp_s1) + 0x54)) = 0;
+        release_file_request(*((u8 **)temp_s1), 0);
+        *((u8 **)temp_s1) = 0;
         *((s32 *)(temp_s0 + 4)) = *((s32 *)(*((u8 **)(temp_s1 + 4)) + 0x54));
         *((s32 *)(*((u8 **)(temp_s1 + 4)) + 0x54)) = 0;
         release_file_request(*((u8 **)(temp_s1 + 4)), 0);
         *((u8 **)(temp_s1 + 4)) = 0;
-        relocate_resource_graph(*((s32 *)(temp_s0 + 0)));
+        relocate_resource_graph(*((s32 *)temp_s0));
         dispatch_registered_resource_format(*((s32 *)(temp_s0 + 4)));
         *((s32 *)(temp_s0 + 0xCC)) = *((s32 *)(*((u8 **)(temp_s1 + 8)) + 0x54));
         *((s32 *)(*((u8 **)(temp_s1 + 8)) + 0x54)) = 0;
@@ -50,19 +50,19 @@ void func_002F02E0(u8 *arg0)
         func_001A7790(*((s32 *)(temp_s0 + 0xCC)));
         if (*((u16 *)(temp_s0 + 0xE4)) & 0x80) {
             func_00294360();
-            func_002943F0(6, 0, 0, 0, 0, 0, 0, 0, (s64)0x1F);
+            func_002943F0(6, 0, 0, 0, 0, 0, 0, 0, 0x1F);
         }
         *((s32 *)(temp_s1 + 0x10)) = register_tcb(func_002EF0B0, 0, 0x1001, 8, 2, D_00426DF0);
         *((s32 *)(temp_s1 + 0x14)) = register_tcb(func_002EF0A0, 0, 0x3000, 8, 2, D_00426E10);
         func_002EED70(temp_s0);
         *((s32 *)(temp_s0 + 0x120)) = 0x42480000;
-        *((s16 *)(temp_s0 + 0x104)) = ((Ent12 *)(temp_s0 + 0x38))[*((u8 *)(temp_s0 + 0x106))].v;
+        *((s16 *)(temp_s0 + 0x104)) = ((Ent12 *)(temp_s0 + 0x38))[*(temp_s0 + 0x106)].v;
         push_vu_register_state(g_mode_vu_render_state_context_003A7000);
         fill_default_view_projection_parameters(sp50);
         func_001327B0(sp50, 0, 0.0f, 0.0f);
         configure_view_projection_state(sp50, 0.0f, 0.0f);
         transform_four_vectors_with_two_global_matrices(0);
         pop_vu_register_states(1);
-        set_task_callback((void *)arg0, func_002F0170);
+        set_task_callback(arg0, func_002F0170);
     }
 }

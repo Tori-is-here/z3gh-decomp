@@ -48,7 +48,7 @@ void restart_lighting_main_task(void);
 void retire_lighting_main_task_records(void);
 
 
-/* Target 0x001E5500 (2004 release). A selector of -1 visits the full light-entry span;
+/* Target 0x001E5E80. A selector of -1 visits the full light-entry span;
  * other selectors initialize exactly that indexed entry. */
 void dispatch_character_light_scene_setup(int32_t selector,
                                           const void *setup_context);

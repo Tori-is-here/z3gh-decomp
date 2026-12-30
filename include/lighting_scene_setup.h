@@ -6,7 +6,7 @@
 typedef void (*LightingSceneSetupCallback)(int32_t selector,
                                            const void *setup_context);
 
-/* ELF callback table at 0x00420C10; entry 0 points to 0x001E5500 (2004 release). */
+/* ELF callback table at 0x00420C10; entry 0 points to 0x001E5E80. */
 extern LightingSceneSetupCallback g_lighting_scene_setup_callbacks[];
 /* ELF task label at 0x00469608 (2004 release): "[LIT] MAIN". */
 extern const char g_lighting_main_task_name[];

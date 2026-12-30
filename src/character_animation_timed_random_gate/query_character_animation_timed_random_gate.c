@@ -7,7 +7,7 @@
 
 extern uint32_t advance_pseudorandom_state(int32_t step_count);
 
-/* Target 0x00234EA0 (2004 release). Returns one when an active timer expires. */
+/* Target 0x00238D40. Returns one when an active timer expires. */
 int32_t update_character_animation_timed_random_gate(void *character_state);
 
 /* Target 0x001E96E0. */

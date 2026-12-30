@@ -2,7 +2,7 @@
 #include "task_callback.h"
 
 f32 func_002B7BA0(void);
-void FUN_old_00305590(void);
+void func_00310E40(void);
 s32 audio_routes_all_report_state_0_or_5(s32);
 void call_sif_rpc_operation_0x14(s32);
 void cleanup_audio_routes(s32);

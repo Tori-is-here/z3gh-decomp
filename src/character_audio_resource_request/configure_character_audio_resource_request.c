@@ -56,7 +56,7 @@ void advance_character_audio_resource_transition(
 void dispatch_character_animation_resource_event(
     void *character_state, int32_t event_value);
 
-/* Target 0x001D9EB0 (2004 release). Resolve the random-action encodings used by animation
+/* Target 0x001DABA0. Resolve the random-action encodings used by animation
  * events, reset the old action/track state, then start the selected action. */
 void dispatch_character_animation_action(void *character_state,
                                          int32_t action_id);

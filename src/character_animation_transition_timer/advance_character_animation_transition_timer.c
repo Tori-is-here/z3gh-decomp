@@ -1,7 +1,7 @@
 #include "m2c_prelude.h"
 void set_character_animation_state_mode(u8 *, s32);
 s32 count_character_animation_selector_matches(s32, s32);
-extern s32 D_004209D0[];
+extern s32 g_character_animation_action_map_004209D0[];
 extern u8 *D_00428160;
 extern u8 D_00496120[];
 void advance_character_animation_transition_timer(u8 *arg0)
@@ -26,7 +26,7 @@ void advance_character_animation_transition_timer(u8 *arg0)
     anim = *((u8 **)(arg0 + 0xBB0));
     selector = *((s32 *)(arg0 + 0x1CFC));
     frame = *((s16 *)(p + 0x16));
-    table = D_004209D0;
+    table = g_character_animation_action_map_004209D0;
     if (frame < 0) {
         frame = *((s32 *)(arg0 + 0xBA4));
     }

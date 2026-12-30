@@ -16,7 +16,7 @@ void func_001DFB50(u8 *arg0)
         }
         return;
     }
-    func_001D6E50((u8 *)((u32)arg0));
+    func_001D6E50((u8 *)arg0);
     func_001D6910(arg0);
     advance_character_animation_transition_timer(arg0);
 }

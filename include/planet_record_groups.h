@@ -49,7 +49,7 @@ void *build_planet_collection_records(void *group_input);
 /* Target entry 0x001FBD50; fills the three observed context fields. */
 void initialize_planet_context_record(PlanetContextRecord *context);
 
-/* Target entry 0x001F7120 (2004 release); registers the in-image Planet callback record. */
+/* Target entry 0x001FA030; registers the in-image Planet callback record. */
 void register_planet_callback_record(uint32_t resource_selector);
 
 #endif

@@ -65,7 +65,7 @@ typedef struct CharacterAnimationActionMapEntry {
 } CharacterAnimationActionMapEntry;
 
 extern const CharacterAnimationActionMapEntry
-    g_character_animation_action_map_old_004693C0[];
+    g_character_animation_action_map_004209D0[];
 
 void reset_character_audio_resource_request_state(
     CharacterAudioResourceRequestRecord *record);

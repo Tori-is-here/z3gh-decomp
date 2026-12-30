@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,317 / 4,760 (69.68%) | 686,860 / 1,667,488 (41.19%) |
+| game | 3,387 / 4,760 (71.15%) | 715,764 / 1,667,488 (42.92%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,317 / 8,434 (39.32%) | 686,860 / 2,199,616 (31.22%) |
+| all | 3,387 / 8,434 (40.15%) | 715,764 / 2,199,616 (32.54%) |
 <!-- /progress -->
 
 ## Building
@@ -69,6 +69,10 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   `s16 list[8] = {...}`. Calls through a constant table of callbacks often pass no arguments.
 - Extra parentheses can change which registers the compiler picks, as in `src/unsorted/func_002BF3A0.c`. Don't
   tidy a matched file without building it again.
+- The order of a function's local declarations also decides which registers it uses. When only registers
+  differ, try that first. It cannot change what the code does.
+- Four floats copied from a constant to a local vector must be copied one element at a time, but four `s16`
+  must be copied as a structure. `scene->nodes[i]` and `*(base + i * size)` add in a different order.
 - The game mode callbacks all start with the inlined test in `include/mode_exit.h`. Greatest Hits added a
   button that leaves the mode there.
 - Structures that grew, by offset in the 2004 release: the battle context at `D_00428160` is 0x40 larger from

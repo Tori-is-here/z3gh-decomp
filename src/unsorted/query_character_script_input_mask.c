@@ -1,4 +1,4 @@
-extern void func_001AC3B0(void *actor);
+extern void prepare_character_input_mapping_cache(void *actor);
 extern void update_character_script_input_state(void *actor);
 extern int match_character_script_input_button_mask(void *actor, short mask, short option);
 extern int match_character_script_input_direction_mask(void *actor, short mask);
@@ -9,7 +9,7 @@ short query_character_script_input_mask(void *actor, short mask)
     short first = 0;
     short second = 0;
     short third = 0;
-    func_001AC3B0(actor);
+    prepare_character_input_mapping_cache(actor);
     update_character_script_input_state(actor);
     if ((mask & 0x0f) != 0) {
         first = 1;

@@ -24,10 +24,10 @@ void func_0026CDF0(u8 *arg0)
     u8 *state = *((u8 **)(arg0 + 0x30));
     u8 *work = g_mode_reset_word_00428388;
     if (*((s16 *)(*((u8 **)(work + 4)) + 4)) == 3) {
-        *((s32 *)(work + 0xC)) = *((s32 *)(*((u8 **)(work + 0)) + 0x54));
-        *((s32 *)(*((u8 **)(work + 0)) + 0x54)) = 0;
-        release_file_request(*((u8 **)(work + 0)), 0);
-        *((u8 **)(work + 0)) = 0;
+        *((s32 *)(work + 0xC)) = *((s32 *)(*((u8 **)work) + 0x54));
+        *((s32 *)(*((u8 **)work) + 0x54)) = 0;
+        release_file_request(*((u8 **)work), 0);
+        *((u8 **)work) = 0;
         *((s32 *)(work + 0x10)) = *((s32 *)(*((u8 **)(work + 4)) + 0x54));
         *((s32 *)(*((u8 **)(work + 4)) + 0x54)) = 0;
         release_file_request(*((u8 **)(work + 4)), 0);
@@ -49,13 +49,13 @@ void func_0026CDF0(u8 *arg0)
         sample_render_track_c_from_segment_chain(*((s32 *)(*((u8 **)(*((u8 **)(work + 0xC)) + 0x1C)) + 0x74)),
                                                  sp40, -1, 0.0f);
         func_002C8490(*((s32 *)(state + 0x58)), sp40);
-        *((s32 *)(state + 0)) = 0;
+        *((s32 *)state) = 0;
         func_0026BF70(state);
-        *((s8 *)(state + 0x65)) = 1;
+        *(state + 0x65) = 1;
         *((f32 *)(state + 0x5C)) = 40.0f;
         set_audio_route_gain(0, *D_004960CC);
         request_audio_resource_on_route(0, 0x210AD, 0);
         set_audio_route_state(0, 0);
-        set_task_callback((void *)arg0, func_0026CC10);
+        set_task_callback(arg0, func_0026CC10);
     }
 }

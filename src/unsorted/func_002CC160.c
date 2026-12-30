@@ -18,13 +18,13 @@ void func_002CC160(u8 *task)
     u8 *state = *((u8 **)(task + 0x30));
     if (*((s16 *)(requests[1] + 4)) == 3) {
         s32 context;
-        *((s32 *)(state + 0)) = *((s32 *)(requests[0] + 0x54));
+        *((s32 *)state) = *((s32 *)(requests[0] + 0x54));
         *((s32 *)(requests[0] + 0x54)) = 0;
         release_file_request(requests[0], 0);
         *((s32 *)(state + 4)) = *((s32 *)(requests[1] + 0x54));
         *((s32 *)(requests[1] + 0x54)) = 0;
         release_file_request(requests[1], 0);
-        relocate_resource_graph(*((s32 *)(state + 0)));
+        relocate_resource_graph(*((s32 *)state));
         dispatch_registered_resource_format(*((s32 *)(state + 4)));
         *((s32 *)(state + 0xA8)) = *((s32 *)(requests[2] + 0x54));
         *((s32 *)(requests[2] + 0x54)) = 0;
@@ -38,10 +38,9 @@ void func_002CC160(u8 *task)
         D_004282FC = 0;
         set_resource_translation_context(context, 0x2000);
         D_00427EB8 = 0;
-        *((s32 *)(state + 8)) = acquire_render_record_node(
-            *(*((s32 **)(((u8 *)((uintptr_t)(*((s32 *)(state + 0))))) + 0x1C))), 0.0f);
+        *((s32 *)(state + 8)) = acquire_render_record_node(*(*((s32 **)(*((s32 *)state) + 0x1C))), 0.0f);
         func_002C9BA0(state);
         *((f32 *)(state + 0xD8)) = 30.0f;
-        *((TaskCallback *)(task + 0x1C)) = (func_002CBF60 == 0) ? ((TaskCallback)0) : (func_002CBF60);
+        *((TaskCallback *)(task + 0x1C)) = (func_002CBF60 == 0) ? (0) : (func_002CBF60);
     }
 }
