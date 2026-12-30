@@ -1,0 +1,9 @@
+# Everything taken from the disc, and everything built from it, stays local.
+/orig/
+/iso/
+/disc/
+/assets/
+/asm/
+/build/
+/toolchain/
+__pycache__/
