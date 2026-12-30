@@ -32,7 +32,7 @@ extern void queue_zbuf_register_update(uint32_t context_selector,
                                        uint32_t update_mask);
 extern void func_001F3620(int32_t fade_type, int32_t arg1);
 extern void func_001F3600(int32_t duration, int32_t arg1);
-extern void FUN_old_002B5FD0(uint64_t mask, uint32_t arg1);
+extern void func_002BD7D0(uint64_t mask, uint32_t arg1);
 extern void FUN_old_00229800(uint32_t track_record, void *output, int32_t index);
 extern void func_002C8490(uint32_t scene_object, void *transform);
 extern RenderRecordNode *FUN_old_0022D670(int32_t pool, uint32_t template_id);
@@ -178,7 +178,7 @@ void clear_scene_runtime_mode_task(void);
 void set_scene_runtime_mode_selection(int32_t selection);
 
 
-/* Target 0x002D23D0 (2004 release); releases the task's three request owners and retires it. */
+/* Target 0x002DA9A0; releases the task's three request owners and retires it. */
 void cleanup_scene_runtime_mode_task(void);
 
 
@@ -192,5 +192,5 @@ void start_scene_runtime_mode_task(uint32_t priority,
                                    uint32_t translation_base);
 
 
-/* Target 0x002D20E0 (2004 release); mode, resource-record, and atlas semantics are partial. */
+/* Target 0x002DA6A0; mode, resource-record, and atlas semantics are partial. */
 void update_scene_runtime_mode_rendering(void);

@@ -12,4 +12,10 @@ static inline TaskCallback checked_callback(TaskCallback callback)
     return callback;
 }
 
+/* The store included, for a task whose callback is at 0x1C. */
+static inline void set_task_callback(void *task, TaskCallback callback)
+{
+    *(TaskCallback *)((char *)task + 0x1C) = (callback == 0) ? 0 : callback;
+}
+
 #endif

@@ -10,7 +10,7 @@ typedef struct CharacterLightCallbackConfig {
 } CharacterLightCallbackConfig;
 
 void character_light_init_mode_0(CharacterLightTransformOwner *owner,
-                                 const CharacterLightCallbackConfig *config);
+                                 CharacterLightCallbackConfig *config);
 void character_light_init_mode_1(CharacterLightTransformOwner *owner,
                                  const CharacterLightCallbackConfig *config);
 void character_light_init_mode_2(CharacterLightTransformOwner *owner,

@@ -74,7 +74,7 @@ int32_t update_atr_effect_kind_1(AtrEffectCommand *command);
 int32_t update_atr_effect_kind_0(AtrEffectCommand *command);
 int32_t update_atr_effect_kind_2(AtrEffectCommand *command);
 void transform_atr_effect_reference_vector(AtrEffectVector *output,
-                                           const AtrEffectVector *reference,
+                                           AtrEffectVector *reference,
                                            void *owner_context,
                                            int32_t selector);
 int32_t update_atr_effect_kind_3(AtrEffectCommand *command);

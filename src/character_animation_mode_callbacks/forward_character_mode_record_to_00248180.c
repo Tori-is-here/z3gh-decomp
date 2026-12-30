@@ -10,7 +10,7 @@ extern void func_00217620(int32_t signed_value, int32_t selector);
 extern void func_002461D0(uint32_t character_id, int32_t value);
 extern void func_002462C0(uint32_t character_id, int32_t value);
 
-void update_character_runtime_record_from_mode_record(const void *record);
+void update_character_runtime_record_from_mode_record(void *record);
 
 
 void forward_character_mode_record_to_00248180(const void *record)

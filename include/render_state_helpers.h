@@ -92,13 +92,13 @@ int32_t is_render_feature_bit_0_set(void);
 void mask_and_set_render_feature_flags(uint32_t keep_mask,
                                       uint32_t set_mask);
 const uint32_t *get_render_float_quad_source(void);
-void set_render_float_quad_source(const uint32_t source[4]);
+void set_render_float_quad_source(uint32_t source[4]);
 const float *get_render_source_vector(void);
-void set_render_source_vector(const float source_vector[4]);
+void set_render_source_vector(float source_vector[4]);
 const float *get_derived_render_direction(void);
 const float (*get_active_render_direction_pair(void))[4];
 void update_derived_render_direction(const float source_vector[4]);
-void set_shared_render_aux_vector(const float source_vector[4]);
+void set_shared_render_aux_vector(float source_vector[4]);
 const float *get_shared_render_aux_vector(void);
 void set_shared_render_aux_scalar(float value);
 float get_shared_render_aux_scalar(void);

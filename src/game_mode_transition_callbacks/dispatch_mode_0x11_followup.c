@@ -4,7 +4,7 @@
 M2C_UNK func_001B3090();
 M2C_UNK func_0026B150();
 extern s32 g_fade_ready_004281EC;
-extern s32 g_mode_runtime_reset_word_004281F0;
+extern s32 D_004281F0;
 extern s8 D_0046A5D5[];
 extern s8 D_0046A659[];
 extern void advance_mode_0x12_handoff();
@@ -19,10 +19,10 @@ void dispatch_mode_0x11_followup(u8 *arg0)
             var_v1_2 = &advance_mode_0x12_handoff;
         }
         *((M2C_UNK **)(arg0 + 0x1C)) = var_v1_2;
-        switch (g_mode_runtime_reset_word_004281F0) {
+        switch (D_004281F0) {
         case 18:
             *D_0046A624 = 1;
-            func_001B3090(g_mode_runtime_reset_word_004281F0);
+            func_001B3090(D_004281F0);
             break;
 
         case 5:

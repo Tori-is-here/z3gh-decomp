@@ -117,7 +117,7 @@ void func_001EA470(s32, s32, u32, void *, f32, f32);
 void func_00258E20(PanelState *);
 void FUN_old_00254650(PanelRenderTask *);
 void FUN_old_002547A0(PanelRenderTask *);
-void FUN_old_00254970(PanelRenderTask *);
+void func_002593A0(PanelRenderTask *);
 void FUN_old_00254DB0(PanelTask *);
 void FUN_old_00255610(PanelTask *);
 void FUN_old_002559B0(PanelTask *);

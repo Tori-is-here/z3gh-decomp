@@ -148,8 +148,8 @@ extern f32 D_004960CC[];
 extern s16 D_004960B4[];
 extern s8 D_0046A5D6[];
 extern PadState D_0058664E[];
-extern s32 *D_old_00455760[];
-extern s16 D_old_005C9F00[];
+extern s32 *D_0040E980[];
+extern s16 D_0057E7F0[];
 extern s8 D_004C6F10[];
 extern char D_0049C020[];
 extern Vec4 D_old_00457E80;
@@ -162,7 +162,7 @@ extern void func_old_0022C060(s32, f32);
 extern void func_old_0022C7D0(s32, s32, f32);
 extern void func_old_0022CD00(s32);
 extern void flush_render_queue_records(void);
-extern void func_old_0022D0E0(s32, s32);
+extern void collect_render_node_graph(s32, s32);
 extern void func_old_00136870(s32, s32, Vec4 *, s32, s32, s32);
 extern void func_old_001363D0(s32, s32, Vec4 *, s32);
 extern void func_old_00137B60(Vec4 *);
@@ -174,10 +174,10 @@ extern s32 func_old_0027DAE0(s32);
 extern s8 func_old_0027DAB0(s32);
 extern s8 func_old_0027DAA0(s32);
 extern void func_old_0027DB20(s32);
-extern void FUN_old_002B5FD0(s64, s64);
+extern void func_002BD7D0(s64, s64);
 extern void func_001F3620(s32, s32);
 extern void func_001F3600(s32, s32);
-extern void FUN_old_00299240(s32);
+extern void func_0029F5B0(s32);
 extern s32 func_001F32D0(s32);
 extern void func_old_002A8CE0(s32, void *);
 extern void cleanup_audio_routes(s32);
@@ -209,32 +209,32 @@ inline s32 StrSelect_NextExp(s32 c, u8 lvl, s32 exp);
 inline void StrSelect_GetStats(StrSelectWork *w);
 #endif
 
-void FUN_old_002EB890(StrSelectWork *w);
+void func_002F5D30(StrSelectWork *w);
 
 void func_002F5FD0(StrSelectWork *w);
 
 #if 0
 /* Not finished: the code is 0x24 bytes short; the 10000-split of f60/f64 is not right yet. */
-void FUN_old_002EBBD0(StrSelectWork *w);
+void func_002F60E0(StrSelectWork *w);
 #endif
-INCLUDE_ASM("asm/nonmatchings/story/str_select", FUN_old_002EBBD0);
-void FUN_old_002EBBD0(StrSelectWork *w);
+INCLUDE_ASM("asm/nonmatchings/story/str_select", func_002F60E0);
+void func_002F60E0(StrSelectWork *w);
 
 void func_002F6380(StrSelectWork *w);
 
 void func_002F6460(Task *t);
 
-void D_old_002EBFA0(Task *t);
+void func_002F6470(Task *t);
 
 #if 0
 /* Matches but for the registers of the stats copy (StrSelect_GetStats: the original keeps the character id in $v1 and the copied bytes in $a0, this gives the opposite) and daddiu a1,zero,1/2 for the player mask (li here). */
-void FUN_old_002EBFB0(Task *t);
+void func_002F6480(Task *t);
 #endif
-INCLUDE_ASM("asm/nonmatchings/story/str_select", FUN_old_002EBFB0);
-void FUN_old_002EBFB0(Task *t);
+INCLUDE_ASM("asm/nonmatchings/story/str_select", func_002F6480);
+void func_002F6480(Task *t);
 
 #if 0
-/* Matches but for the registers of the stats copy (StrSelect_GetStats, same as FUN_old_002EBFB0). */
+/* Matches but for the registers of the stats copy (StrSelect_GetStats, same as func_002F6480). */
 void func_002F6700(Task *t);
 #endif
 INCLUDE_ASM("asm/nonmatchings/story/str_select", func_002F6700);

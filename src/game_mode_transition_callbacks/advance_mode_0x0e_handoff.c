@@ -25,7 +25,7 @@ extern s8 D_0046A5B0[];
 extern s8 D_0046A5B1[];
 extern s32 global_flag_004281E8;
 extern s32 g_fade_ready_004281EC;
-extern s32 g_mode_runtime_reset_word_004281F0;
+extern s32 D_004281F0;
 extern s32 D_004281F4;
 extern void func_old_001EA740(s32);
 extern void dispatch_game_mode_5_transition_callback(Task *);
@@ -37,8 +37,8 @@ void advance_mode_0x0e_handoff(Task *t)
         if (global_flag_004281E8 != 0) {
             global_flag_004281E8 = 0;
             g_fade_ready_004281EC = 0;
-            D_0046A5B0[0] = g_mode_runtime_reset_word_004281F0;
-            g_mode_runtime_reset_word_004281F0 = D_004281F4;
+            D_0046A5B0[0] = D_004281F0;
+            D_004281F0 = D_004281F4;
             D_004281F4 = -1;
             switch (D_0046A5B0[0]) {
             case 5:

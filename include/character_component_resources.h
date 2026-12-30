@@ -53,14 +53,14 @@ typedef char MWCC_layout_check_16[(offsetof(CharacterFileResourceRecord, request
 typedef char MWCC_layout_check_17[(offsetof(CharacterFileResourceRecord, queued_request_alias) == 0x2c) ? 1 : -1];
 
 CharacterResourceBufferRecord *create_character_resource_buffer(
-    const void *source_record);
+    void *source_record);
 void initialize_character_resource_buffer(
     CharacterResourceBufferRecord *record,
     void *motion_object);
 void refresh_character_resource_buffer_transforms(
     CharacterResourceBufferRecord *record);
 CharacterFileResourceRecord *create_character_file_resource_record(
-    const void *source_record);
+    void *source_record);
 void initialize_character_file_resource_record(
     CharacterFileResourceRecord *record,
     void *motion_object,

@@ -42,7 +42,7 @@ void dispatch_character_light_update(CharacterLightTransformOwner *owner)
 
 
 void character_light_init_mode_0(CharacterLightTransformOwner *owner,
-                                 const CharacterLightCallbackConfig *config);
+                                 CharacterLightCallbackConfig *config);
 
 
 void character_light_init_mode_1(CharacterLightTransformOwner *owner,

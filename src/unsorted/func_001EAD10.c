@@ -7,15 +7,15 @@ extern void func_001F3610(void);
 extern void func_001EACD0(void);
 extern const char D_00420CB8[];
 extern u16 D_0058664E[], D_00586706[];
-extern s32 g_mode_runtime_reset_word_004281F0, D_004281F4, D_004281F8;
+extern s32 D_004281F0, D_004281F4, D_004281F8;
 
 void func_001EAD10(u8 *task)
 {
     func_0012F650((s32)((64u - strlen_001284F0(D_00420CB8)) >> 1), 0xA, D_00420CB8);
     if ((D_0058664E[0] | D_00586706[0]) & 0x4000u) {
         void *callback;
-        if (g_mode_runtime_reset_word_004281F0 == -1) {
-            g_mode_runtime_reset_word_004281F0 = 6;
+        if (D_004281F0 == -1) {
+            D_004281F0 = 6;
         } else {
             D_004281F4 = 6;
         }

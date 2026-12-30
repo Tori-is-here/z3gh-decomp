@@ -116,7 +116,7 @@ void advance_character_animation_frame_state(
     void *animation_state, int32_t preserve_terminal_state);
 void update_character_animation_event_records(
     float animation_time, void *event_records,
-    const void *animation_context);
+    void *animation_context);
 void select_initial_animation_event_id(
     void *event_record_state, const void *animation_context);
 void start_character_hyper_control(void *character, int32_t task_option);

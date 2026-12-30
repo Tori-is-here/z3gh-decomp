@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 2,683 / 4,760 (56.36%) | 452,408 / 1,667,488 (27.13%) |
+| game | 2,981 / 4,760 (62.62%) | 563,724 / 1,667,488 (33.80%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 2,683 / 8,434 (31.81%) | 452,408 / 2,199,616 (20.56%) |
+| all | 2,981 / 8,434 (35.34%) | 563,724 / 2,199,616 (25.62%) |
 <!-- /progress -->
 
 ## Building
@@ -62,6 +62,13 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   `*(s32 *)((s8 *)p + 0x10)`, also changes which offsets the compiler keeps in the load. When a value is
   tested against zero, a pointer and an integer give a different branch layout. Functions that take `s16` or
   `s8` arguments need that in their prototype.
+- The length of a frame is one global here, `D_0042803C`. The 2004 release works it out each time, as 1.2 or
+  1.0 depending on the video mode. Battle code reads the frame length and a "held" flag through small inlined
+  functions, `frame_step` and `battle_held`.
+- Many menu functions copy a list of commands from a local array with initial values, such as
+  `s16 list[8] = {...}`. Calls through a constant table of callbacks often pass no arguments.
+- Extra parentheses can change which registers the compiler picks, as in `src/unsorted/func_002BF3A0.c`. Don't
+  tidy a matched file without building it again.
 - The game mode callbacks all start with the inlined test in `include/mode_exit.h`. Greatest Hits added a
   button that leaves the mode there.
 - Structures that grew, by offset in the 2004 release: the battle context at `D_00428160` is 0x40 larger from

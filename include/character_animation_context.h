@@ -7,7 +7,7 @@
  * records at a 0x80-byte stride; exact owner and record type remain open. */
 extern volatile uint8_t * volatile g_character_runtime_record_base;
 
-void update_character_runtime_record_from_mode_record(const void *record);
+void update_character_runtime_record_from_mode_record(void *record);
 void forward_character_mode_record_to_00248180(const void *record);
 void set_character_runtime_record_value_and_complete(const void *record);
 void forward_character_mode_record_to_00247F70(const void *record);

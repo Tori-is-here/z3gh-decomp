@@ -22,7 +22,7 @@ uint32_t set_character_animation_state_mode_script_action(
 uint32_t reset_character_animation_track_action(
     uint64_t unused_action_state, ScriptVmContext *context);
 uint32_t register_character_play_thread_script_action(
-    const uint32_t *action_state, ScriptVmContext *context);
+    uint32_t *action_state, ScriptVmContext *context);
 void update_character_animation_play_thread(void *task_record);
 uint32_t set_character_animation_rotation_angles_script_action(
     uint64_t unused_action_state, ScriptVmContext *context);

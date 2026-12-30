@@ -27,15 +27,15 @@ extern void FUN_old_001EDD00(void *task_context);
 extern void FUN_old_001EDF90(void *task_context);
 extern void FUN_old_001EEAF0(void *task_context);
 extern void FUN_old_001EECD0(void *task_context);
-extern void FUN_old_001B0EC0(void);
+extern void func_001B2EC0(void);
 extern void FUN_old_002D1980(void);
-extern void FUN_old_0026E3B0(void);
-extern void FUN_old_002E0E50(void);
-extern void FUN_old_002B96F0(void);
+extern void func_00272570(void);
+extern void func_002EA1C0(void);
+extern void func_002C1290(void);
 extern void FUN_old_002C3E40(void);
 extern void func_0026CFA0(void);
-extern void FUN_old_0029CCC0(void);
-extern void FUN_old_00264E30(void);
+extern void func_002A3490(void);
+extern void func_00267FD0(void);
 extern void FUN_old_001EAF90(void *task_context);
 extern void FUN_old_001EBD90(void *task_context);
 extern void FUN_old_001EBFE0(void *task_context);
@@ -57,7 +57,7 @@ extern void FUN_old_001ED150(void *task_context);
 extern void FUN_old_001ED300(void *task_context);
 extern void FUN_old_001ED9E0(void *task_context);
 extern void func_00312D70(void);
-extern void FUN_old_00304E70(void);
+extern void func_003106D0(void);
 extern void func_0029F210(void);
 extern void func_002F6AB0(void);
 extern void FUN_old_001EC520(void *task_context);
@@ -65,7 +65,7 @@ extern void dispatch_mode_0x0c_followup(void *task_context);
 extern void FUN_old_001ED270(void *task_context);
 extern void FUN_old_001ED880(void *task_context);
 extern void func_002F6FF0(void);
-extern void FUN_old_002ECB10(void);
+extern void func_002F6F90(void);
 extern void FUN_old_001EC430(void *task_context);
 extern void func_001EEC40(void *task_context);
 extern void FUN_old_001ED1D0(void *task_context);
@@ -87,7 +87,7 @@ extern void func_0031B190(void);
 extern void func_00312AC0(void);
 extern void func_002B03A0(void);
 extern void func_001F3610(void);
-extern void FUN_old_00310900(void);
+extern void func_0031C980(void);
 extern void func_0031B1D0(void);
 extern void func_00312B10(void);
 extern void func_0029F360(void);
@@ -116,13 +116,13 @@ extern void func_002CC480(void);
 extern void func_002A3580(void);
 extern void queue_scene_effect_resource_pair(void);
 extern void func_0026D1F0(void);
-extern void FUN_old_00264FB0(void);
-extern void FUN_old_0026E4A0(void);
-extern void FUN_old_002E18D0(void);
+extern void func_00268140(void);
+extern void func_00272670(void);
+extern void func_002EAD70(void);
 extern void func_002C1460(void);
-extern void FUN_old_002C4140(void);
+extern void func_002CC5B0(void);
 extern void func_002A35C0(void);
-extern void FUN_old_003074C0(void);
+extern void func_00312E00(void);
 extern void func_001B33D0(int32_t value);
 extern void func_00310810(uint32_t value);
 extern void func_001EADD0(void);
@@ -144,7 +144,7 @@ extern void func_002F2410(void);
 extern void func_002F2480(void);
 extern void func_002F6B90(uint32_t value);
 
-/* 0x001EAC20 (2004 release): advance the reset/mode handoff and install the next task callback. */
+/* 0x001EB560: advance the reset/mode handoff and install the next task callback. */
 void advance_game_mode_transition_callback(void *task_context);
 
 /* 0x001EB6B0: install the handoff callback, then initialize or dispatch a mode. */
@@ -159,7 +159,7 @@ void empty_game_mode_transition_hook(void);
 /* 0x001EC370: transition out of active mode 0x18. */
 void dispatch_scene_mode_0x18_transition_callback(void *task_context);
 
-/* 0x001EE6D0 (2004 release): transition out of active mode 5 to another game mode. */
+/* 0x001F0DF0: transition out of active mode 5 to another game mode. */
 void dispatch_game_mode_5_transition_callback(void *task_context);
 
 /* 0x001EC240: continue the scene-mode handoff and start selected subsystems. */
@@ -168,13 +168,13 @@ void dispatch_scene_mode_0x18_followup_callback(void *task_context);
 /* 0x001F0BD0: continue the mode-5 handoff through its mode-specific helpers. */
 void dispatch_game_mode_5_followup_callback(void *task_context);
 
-/* 0x001EB3F0 (2004 release): consume the mode request and continue the scene-mode handoff. */
+/* 0x001EC0F0: consume the mode request and continue the scene-mode handoff. */
 void advance_scene_mode_runtime_handoff(void *task_context);
 
-/* 0x001EE320 (2004 release): consume a mode request, update submode state, and continue. */
+/* 0x001F0960: consume a mode request, update submode state, and continue. */
 void advance_game_mode_runtime_handoff(void *task_context);
 
-/* 0x001EB330 (2004 release): process the next mode after entering mode 0x19. */
+/* 0x001EBFC0: process the next mode after entering mode 0x19. */
 void handle_mode_0x19_transition(void *task_context);
 
 /* 0x001EC730: process the next mode after entering mode 0x17. */
@@ -219,28 +219,28 @@ void dispatch_mode_0x16_followup(void *task_context);
 /* 0x001ECCC0: continue the mode-0x1c route after the reset handshake. */
 void dispatch_mode_0x1c_followup(void *task_context);
 
-/* 0x001EC250 (2004 release): continue the mode-0x13 route after the reset handshake. */
+/* 0x001ED750: continue the mode-0x13 route after the reset handshake. */
 void dispatch_mode_0x13_followup(void *task_context);
 
 /* 0x001EE2A0: continue the mode-0x10 route after the reset handshake. */
 void dispatch_mode_0x10_followup(void *task_context);
 
-/* 0x001EE150 (2004 release): continue the mode-6 route after the reset handshake. */
+/* 0x001F06C0: continue the mode-6 route after the reset handshake. */
 void dispatch_mode_0x06_followup(void *task_context);
 
-/* 0x001EB130 (2004 release): consume a request and hand off mode 0x1A/5/0x18. */
+/* 0x001EBCF0: consume a request and hand off mode 0x1A/5/0x18. */
 void advance_mode_0x1a_handoff(void *task_context);
 
-/* 0x001EB670 (2004 release): consume a request and hand off mode 5 or 0x18. */
+/* 0x001EC4A0: consume a request and hand off mode 5 or 0x18. */
 void advance_mode_0x17_handoff(void *task_context);
 
-/* 0x001EB8E0 (2004 release): consume a request and hand off mode 5. */
+/* 0x001EC850: consume a request and hand off mode 5. */
 void advance_mode_0x16_handoff(void *task_context);
 
-/* 0x001EBAF0 (2004 release): mode-0x1C callback; this target stores the exchanged words in a different order. */
+/* 0x001ECBB0: mode-0x1C callback; this target stores the exchanged words in a different order. */
 void advance_mode_0x1c_handoff(void *task_context);
 
-/* 0x001EC140 (2004 release): consume a request and select mode 0x15/0x14/5 callbacks. */
+/* 0x001ED5D0: consume a request and select mode 0x15/0x14/5 callbacks. */
 void advance_mode_0x13_handoff(void *task_context);
 
 /* 0x001EE150: consume a request and select mode 0x11/5 callbacks. */
@@ -249,13 +249,13 @@ void advance_mode_0x10_handoff(void *task_context);
 /* 0x001EE890: consume a request and select mode 0x0F/5 callbacks. */
 void advance_mode_0x0e_handoff(void *task_context);
 
-/* 0x001EE040 (2004 release): consume a request and select mode 8/7/5 callbacks. */
+/* 0x001F0540: consume a request and select mode 8/7/5 callbacks. */
 void advance_mode_0x06_handoff(void *task_context);
 
-/* 0x001EE820 (2004 release): consume a request and set the mode-3/2 input word. */
+/* 0x001F0FC0: consume a request and set the mode-3/2 input word. */
 void advance_mode_0x04_handoff(void *task_context);
 
-/* 0x001EB070 (2004 release): follow the mode-0x1A request into mode 0x1B or 0x18. */
+/* 0x001EBBC0: follow the mode-0x1A request into mode 0x1B or 0x18. */
 void follow_mode_0x1a_request(void *task_context);
 
 /* 0x001ED130: follow mode 0x15 into mode 0x13. */
@@ -289,7 +289,7 @@ void follow_mode_0x08_request(void *task_context);
 /* 0x001F0420: follow mode 7 into mode 8 or mode 6. */
 void follow_mode_0x07_request(void *task_context);
 
-/* 0x001EEAF0 (2004 release): tick the mode-3 countdown and begin its fade transition. */
+/* 0x001F1460: tick the mode-3 countdown and begin its fade transition. */
 void tick_mode_0x03_fade(void *task_context);
 
 /* 0x001F1720: continue the mode-2 request while it remains pending. */
@@ -310,7 +310,7 @@ void dispatch_mode_0x11_followup(void *task_context);
 /* 0x001EE650: dispatch mode 0x0F's mode-0x0E or mode-5 request. */
 void dispatch_mode_0x0f_followup(void *task_context);
 
-/* 0x001EDC00 (2004 release): dispatch the mode-8 request through its four observed routes. */
+/* 0x001EFED0: dispatch the mode-8 request through its four observed routes. */
 void dispatch_mode_0x08_followup(void *task_context);
 
 /* 0x001F02F0: dispatch mode 7's mode-8 or mode-6 request. */
@@ -322,25 +322,25 @@ void finish_mode_0x03_fade(void *task_context);
 /* 0x001EEC70 (2004 release): complete the mode-2 fade when a reset request is pending. */
 void finish_mode_0x02_fade(void *task_context);
 
-/* 0x001EAE70 (2004 release): consume the mode-0x1A request and install its next callback. */
+/* 0x001EB8F0: consume the mode-0x1A request and install its next callback. */
 void advance_mode_0x1a_branch_handoff(void *task_context);
 
-/* 0x001EBCA0 (2004 release): consume the mode-0x15 branch and continue mode 0x13. */
+/* 0x001ECEB0: consume the mode-0x15 branch and continue mode 0x13. */
 void advance_mode_0x13_from_mode_0x15_handoff(void *task_context);
 
-/* 0x001EBEF0 (2004 release): consume the mode-0x14 branch and continue mode 0x13. */
+/* 0x001ED240: consume the mode-0x14 branch and continue mode 0x13. */
 void advance_mode_0x13_from_mode_0x14_handoff(void *task_context);
 
-/* 0x001EC680 (2004 release): consume the mode-0x11 branch and route mode 0x12. */
+/* 0x001EDDA0: consume the mode-0x11 branch and route mode 0x12. */
 void advance_mode_0x12_handoff(void *task_context);
 
-/* 0x001ECB60 (2004 release): consume the mode-0x0F branch and continue mode 0x0E. */
+/* 0x001EE500: consume the mode-0x0F branch and continue mode 0x0E. */
 void advance_mode_0x0e_from_mode_0x0f_handoff(void *task_context);
 
-/* 0x001EDAC0 (2004 release): consume the mode-8 branch and select its mode-specific callback. */
+/* 0x001EFD30: consume the mode-8 branch and select its mode-specific callback. */
 void advance_mode_0x0c_group_handoff(void *task_context);
 
-/* 0x001EDDE0 (2004 release): consume the mode-7 branch and continue mode 8 or mode 6. */
+/* 0x001F01A0: consume the mode-7 branch and continue mode 8 or mode 6. */
 void advance_mode_0x08_group_handoff(void *task_context);
 
 /* 0x001EDC90: follow a mode-0x12 request into mode 0x11. */
@@ -364,10 +364,10 @@ void dispatch_mode_0x0c_followup(void *task_context);
 /* 0x001EF040: dispatch the mode-0x0B request into mode-0x0C setup. */
 void dispatch_mode_0x0b_followup(void *task_context);
 
-/* 0x001ED880 (2004 release): dispatch story-mode requests, including the STORY OVER path. */
+/* 0x001EFA10: dispatch story-mode requests, including the STORY OVER path. */
 void dispatch_mode_0x09_followup(void *task_context);
 
-/* 0x001EC430 (2004 release): consume mode 0x11 state and continue its transition route. */
+/* 0x001EDA10: consume mode 0x11 state and continue its transition route. */
 void advance_mode_0x11_handoff(void *task_context);
 
 /* 0x001EEC40: exchange mode request words for the mode-6 cleanup route. */
@@ -376,7 +376,7 @@ void advance_mode_0x06_cleanup_handoff(void *task_context);
 /* 0x001EEF30: exchange request words and continue the mode-0x0B route. */
 void advance_mode_0x0b_handoff(void *task_context);
 
-/* 0x001ED740 (2004 release): consume story-mode request words and install the next phase. */
+/* 0x001EF870: consume story-mode request words and install the next phase. */
 void advance_story_mode_handoff(void *task_context);
 
 /* 0x001EF760: follow the mode-10 branch into its mode-8 request. */

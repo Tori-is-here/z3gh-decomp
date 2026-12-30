@@ -44,6 +44,6 @@ struct PreviewTask {
     } data;
 };
 void func_0025D7E0(PreviewState *, s32);
-void FUN_old_002591E0(PreviewTask *);
+void func_0025DC70(PreviewTask *);
 
 #endif

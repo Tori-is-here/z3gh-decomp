@@ -40,7 +40,7 @@ void reset_character_audio_resource_request_state(
 void reset_character_audio_resource_requests(int32_t reset_all);
 
 
-/* Target 0x00219790 (2004 release). Reset per-record gain factors for the selected
+/* Target 0x0021B990. Reset per-record gain factors for the selected
  * character slots, then restore the shared route gains from global values. */
 void reset_character_audio_route_gains(int32_t reset_all);
 

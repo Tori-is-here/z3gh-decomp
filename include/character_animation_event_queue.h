@@ -81,13 +81,13 @@ void enqueue_character_animation_event(
     CharacterAnimationEventRecord *event_record);
 void dispatch_character_animation_events_between_times(
     float previous_time, float next_time,
-    const CharacterAnimationEventGroup *event_group);
+    CharacterAnimationEventGroup *event_group);
 void dispatch_character_animation_callback_for_event_id(
     float next_time, void *event_record_state,
-    const void *animation_context, uint32_t callback_id);
+    void *animation_context, uint32_t callback_id);
 void apply_character_animation_event_state_changes(
     float previous_time, float next_time,
-    const CharacterAnimationEventGroup *event_group);
+    CharacterAnimationEventGroup *event_group);
 void update_character_animation_event_state_bit_20(
     float previous_time, float next_time,
     CharacterAnimationEventGroup *event_group);

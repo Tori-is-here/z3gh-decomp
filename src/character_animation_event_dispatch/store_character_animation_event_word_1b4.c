@@ -12,17 +12,17 @@ extern void set_event_state_mask_for_flags(
 /* Target 0x001D1370. Process event records in the (previous, next] time window. */
 void dispatch_character_animation_events_between_times(
     float previous_time, float next_time,
-    const CharacterAnimationEventGroup *event_group);
+    CharacterAnimationEventGroup *event_group);
 
 /* Target 0x001D1950. Route an event ID to its matching context group. */
 void dispatch_character_animation_callback_for_event_id(
     float next_time, void *event_record_state,
-    const void *animation_context, uint32_t callback_id);
+    void *animation_context, uint32_t callback_id);
 
-/* Target 0x001CFF90 (2004 release) (callback table entry 5). */
+/* Target 0x001D0F10 (callback table entry 5). */
 void apply_character_animation_event_state_changes(
     float previous_time, float next_time,
-    const CharacterAnimationEventGroup *event_group);
+    CharacterAnimationEventGroup *event_group);
 
 void update_character_animation_event_state_bit_20(
     float previous_time, float next_time,

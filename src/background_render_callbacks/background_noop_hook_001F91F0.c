@@ -15,7 +15,7 @@ extern void func_002D7CD0(void);
 extern void FUN_old_001F6570(void);
 extern void func_00134600(uint32_t, uint32_t);
 extern void queue_zbuf_register_update(uint32_t, uint32_t);
-extern void flush_render_packet_batch(void);
+extern void func_00138990(void);
 extern void func_001347C0(uint32_t);
 extern void func_00134800(uint32_t, uint32_t);
 extern void func_001347D0(uint32_t, uint32_t);
@@ -42,7 +42,7 @@ void background_noop_hook_001F9200(void);
 void background_noop_hook_001F9D80(void);
 
 
-/* Target 0x001F9310 (2004 release). */
+/* Target 0x001FC260. */
 void background_after_draw_callback(void);
 
 

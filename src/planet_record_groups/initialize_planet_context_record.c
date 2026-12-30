@@ -10,7 +10,7 @@
 extern void *allocate_pool_block(uint32_t size, int allocation_class,
                                 const char *source_name, uint32_t source_tag);
 extern uint32_t func_001A7190(uint32_t resource_context, uint32_t resource_key);
-extern uint32_t FUN_old_00209540(uint32_t resource, uint32_t flags,
+extern uint32_t create_ordered_resource_record_with_children(uint32_t resource, uint32_t flags,
                              uint32_t argument);
 extern void func_0020C160(uint32_t resource, const void *initial_values);
 

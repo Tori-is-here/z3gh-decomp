@@ -15,8 +15,8 @@ extern void func_0021A570(int32_t dispatch_index, const void *request_record);
 extern void func_0022AA80(int32_t event_code, const void *event_record);
 extern void func_002481B0(int32_t mode, const void *record);
 extern void reset_character_shot_control_runtime(void);
-extern void FUN_old_001B0B10(void);
-extern void FUN_old_001B0810(void);
+extern void func_001B2B00(void);
+extern void func_001B27F0(void);
 
 /* Target 0x0023A4B0, callback-table selector 7. The two five-word payloads
  * only have their final words initialized here; their other fields are
@@ -41,6 +41,6 @@ void run_character_action_callback_7(void)
 void emit_character_pair_index_event_0x12(
     CharacterActionPairCallbackArgument *argument);
 
-/* Target 0x002367B0 (2004 release), callback-table selector 5. The record's six words are
+/* Target 0x0023A580, callback-table selector 5. The record's six words are
  * retained as offsets until the source-level record contract is known. */
 void initialize_character_action_callback_record(uint32_t *record);

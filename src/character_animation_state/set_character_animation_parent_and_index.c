@@ -97,10 +97,10 @@ void apply_character_animation_constraint_transform(
     void *character_object, uint32_t selection_mask);
 
 
-/* Target 0x001D0A20 (2004 release). Reset changed event context and advance time callbacks. */
+/* Target 0x001D19D0. Reset changed event context and advance time callbacks. */
 void update_character_animation_event_records(
     float animation_time, void *event_record_state,
-    const void *animation_context);
+    void *animation_context);
 
 
 /* Target 0x001D0A40. Pick the first enabled type-1 event from a new context. */

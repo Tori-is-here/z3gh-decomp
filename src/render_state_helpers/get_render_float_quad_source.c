@@ -63,7 +63,7 @@ const uint32_t *get_render_float_quad_source(void)
 }
 
 /* Target 0x002A3C90 copies a source vec4 or installs the vf0 default. */
-void set_render_float_quad_source(const uint32_t source[4]);
+void set_render_float_quad_source(uint32_t source[4]);
 
 
 /* Targets 0x002A3EE0 and 0x002A3F80 expose adjacent 16-byte render vectors.
@@ -72,9 +72,9 @@ void set_render_float_quad_source(const uint32_t source[4]);
 const float *get_render_source_vector(void);
 
 
-/* Target 0x0029D6C0 (2004 release) installs the canonical downward vector on a null input;
+/* Target 0x002A3E80 installs the canonical downward vector on a null input;
  * otherwise it copies the supplied vector and normalizes XYZ in place. */
-void set_render_source_vector(const float source_vector[4]);
+void set_render_source_vector(float source_vector[4]);
 
 
 const float *get_derived_render_direction(void);
@@ -94,7 +94,7 @@ void update_derived_render_direction(const float source_vector[4]);
 
 
 /* Targets 0x002A3E20 and 0x002A3E50 write/read this VU vec4 state. */
-void set_shared_render_aux_vector(const float source_vector[4]);
+void set_shared_render_aux_vector(float source_vector[4]);
 
 
 const float *get_shared_render_aux_vector(void);

@@ -49,10 +49,10 @@ void func_002BF3A0(u8 *arg0)
         collect_render_node_graph(*((s32 *)(arg0 + 0x48)), 1);
     }
     *((s32 *)(arg0 + 0x48)) =
-        build_render_node_from_source(*((s32 *)(*((u8 **)(*((u8 **)(context + 12)) + 0x14)) + 0xC)), 0.0f);
+        build_render_node_from_source(*((s32 *)((*((u8 **)((*((u8 **)(context + 12))) + 0x14))) + 0xC)), 0.0f);
     if (*((s32 *)(arg0 + 0x4C)) != 0) {
         collect_render_node_graph(*((s32 *)(arg0 + 0x4C)), 1);
     }
     *((s32 *)(arg0 + 0x4C)) =
-        build_render_node_from_source(*((s32 *)(*((u8 **)(*((u8 **)(context + 12)) + 0x14)) + 0x1C)), 0.0f);
+        build_render_node_from_source(*((s32 *)((*((u8 **)((*((u8 **)(context + 12))) + 0x14))) + 0x1C)), 0.0f);
 }

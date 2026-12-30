@@ -58,7 +58,7 @@ void mark_render_active_entries_by_state_mask(uint32_t entry_mask,
                                               int32_t selection_mode,
                                               uint32_t request_prepare);
 RenderActiveListEntry *enqueue_render_graph_source_by_key(
-    const RenderGraphSourceNode *source, uint32_t argument_04,
+    RenderGraphSourceNode *source, uint32_t argument_04,
     uint32_t argument_08, uint32_t sort_key);
 
 #endif

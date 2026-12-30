@@ -40,12 +40,12 @@ void clear_mode_runtime_word_002CC290(void);
 
 void clear_mode_runtime_word_002EB990(void);
 
-extern int D_004284D0;
+extern int D_0046AF00_n;
 void clear_mode_runtime_pair_and_scene_task(void)
 {
     g_mode_reset_word_004284C8 = 0;
     g_mode_reset_word_004284CC = 0;
-    D_004284D0 = 0;
+    D_0046AF00_n = 0;
     clear_mode_runtime_word_00289190();
     clear_scene_runtime_mode_task();
 }

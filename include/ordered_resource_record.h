@@ -210,7 +210,7 @@ void attach_nested_descriptor_runtime_instance(
     DescriptorProcessingRecord *parent_record,
     DescriptorRuntimeInstance *parent_instance);
 
-/* Target 0x00209540 (2004 release). Sort key ordering and the +0x38 callback record word
+/* Target 0x0020BC30. Sort key ordering and the +0x38 callback record word
  * semantics are still under investigation. */
 OrderedResourceRecord *create_ordered_resource_record_with_children(
     OrderedResourceDescriptorRoot *descriptor_root,

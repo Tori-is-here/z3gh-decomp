@@ -26,8 +26,8 @@ void draw_character_model_component_with_global_color_override(
     const CharacterModelDrawRecord *record);
 
 /* Walk the packed component-set lists and dispatch their draw helpers. */
-void draw_character_component_set(const void *component_set);
+void draw_character_component_set(void *component_set);
 void draw_character_component_set_with_cloth_components(
-    const void *component_set);
+    void *component_set);
 
 #endif

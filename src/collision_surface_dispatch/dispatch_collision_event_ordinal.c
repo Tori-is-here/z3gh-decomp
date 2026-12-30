@@ -17,8 +17,8 @@ extern void func_001EA470(int32_t int_arg0, int32_t int_arg1,
                           int32_t int_arg2, int32_t int_arg3,
                           float float_arg0, float float_arg1);
 extern uint32_t func_001A7190(uint32_t resource_context, uint32_t resource_key);
-extern uint32_t FUN_old_001FFBA0(float x, float z);
-extern uint32_t FUN_old_00209540(uint32_t resource, uint32_t mask, uint32_t arg2);
+extern uint32_t func_00202730(float x, float z);
+extern uint32_t create_ordered_resource_record_with_children(uint32_t resource, uint32_t mask, uint32_t arg2);
 extern void func_0020C220(uint32_t resource, CollisionSurfaceEvent *event,
                          uint32_t arg2);
 
@@ -35,7 +35,7 @@ extern uint32_t collision_group_flags_address(uint32_t model_index,
 
 extern int collision_group_has_dispatch_flag(int32_t group_id, uint32_t flag);
 
-/* Target 0x001F9CD0 (2004 release). Flags arrive in $t0 and inherited context in $s4. */
+/* Target 0x001FCC70. Flags arrive in $t0 and inherited context in $s4. */
 void dispatch_collision_event_slot(int32_t scene_index,
                                    int32_t event_slot,
                                    CollisionSurfaceEvent *event,
