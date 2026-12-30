@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 15 / 4,758 (0.31%) | 1,012 / 1,667,500 (0.06%) |
+| game | 1,559 / 4,758 (32.76%) | 252,884 / 1,667,500 (15.16%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 15 / 8,432 (0.17%) | 1,012 / 2,199,628 (0.04%) |
+| all | 1,559 / 8,432 (18.48%) | 252,884 / 2,199,628 (11.49%) |
 <!-- /progress -->
 
 ## Building
@@ -29,6 +29,10 @@ python3 tools/build.py                     # ends with: build/SLUS_209.98: OK
 The build replaces parts of the disassembly with C from `src/`, links everything, and compares the
 whole executable with `config/checksums.sha1`. Code and data that are not C yet come from your own copy.
 
+C comes in two forms: whole source files, listed in `config/splat.yaml`, and single functions, listed
+in `config/units.csv` with the compiler and flags each one needs. Data that a compiled function brings
+along, such as strings and tables, is also compared with the original.
+
 | Command | What it does |
 |---|---|
 | `python3 tools/build.py --update-functions` | Also rewrites `config/functions.csv` from a build that matched |
@@ -43,19 +47,34 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 |---|---|---|
 | Executable | `SLUS_209.98`, 3,309,744 bytes | `SLUS_209.98`, 3,605,552 bytes |
 | SHA-1 | `bfe2e92f904ef6ad2c9f781cefbb874cbed9aa93` | not checked here |
-| Game compiler | Metrowerks 3.0.1b95 (040309), `-O3,p` | Metrowerks 3.0b52 (030722), per the projects below |
+| Compiler for 0x001A6690 onwards | Metrowerks 3.0.1b95 (040309) | Metrowerks 3.0b52 (030722) |
+| Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722) | Metrowerks 3.0b52 (030722) |
 
-- The compiler was found by compiling the same C with 16 Metrowerks builds: only 3.0.1b95 gave the
-  original bytes for `func_001A6710` and its neighbours. The code at 0x0012CCB0-0x0014F930 has not
-  been tested and may use other settings.
+- The Greatest Hits compilers were found by compiling C with 16 Metrowerks builds and comparing the
+  code. The 2004 column comes from the projects below.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
+### Names
+
+- `func_XXXXXXXX` and `D_XXXXXXXX` are functions and data without a name yet, by address.
+- Other names are listed in `config/symbols.txt`. They describe what the code does and are not the
+  developers' own names. A few very small functions share identical code, so a name may belong to a
+  neighbour with the same code.
+- `..._old_XXXXXXXX`, and comments marked "(2004 release)", give an address in the 2004 release that has
+  not been found in this one. Struct names such as `Obj_0026E000_a0` also carry 2004 addresses.
+
+## Credits
+
+Most of the C in `src/`, and the headers in `include/`, come from
+[Tayyab-H/DBZ-Budokai-3-Decomp](https://github.com/Tayyab-H/DBZ-Budokai-3-Decomp) (commit `5001393`), a
+decompilation of the 2004 release. This project imported the functions that also match Greatest Hits,
+and changed their names and addresses to fit it. `src/main.c` and `src/game/unk_1A6690.c` were written here.
+That project's notice and the licences it lists are in [LICENSES](LICENSES).
+
 ## References
 
-- [Tayyab-H/DBZ-Budokai-3-Decomp](https://github.com/Tayyab-H/DBZ-Budokai-3-Decomp) and
-  [manumastro/Budokai3Decomp](https://github.com/manumastro/Budokai3Decomp): existing matching
-  decompilations of the original USA release. They showed which
-  compiler family to test. No code from them is used here.
+- [manumastro/Budokai3Decomp](https://github.com/manumastro/Budokai3Decomp): another matching
+  decompilation of the 2004 release. Some files above were adapted from it by Tayyab-H and say so at the top.
 - [decompals/wibo](https://github.com/decompals/wibo) and
   [decompme/compilers](https://github.com/decompme/compilers).

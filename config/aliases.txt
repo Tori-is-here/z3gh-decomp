@@ -1,0 +1,11 @@
+/* Second names for an address, where one file declares it in two ways. */
+memcpy_001256A0 = 0x001256A0;
+memset_00125858 = 0x00125858;
+func_0012CCB0 = 0x0012CCB0;
+func_001A7190 = 0x001A7190;
+func_001CBA70 = 0x001CBA70;
+func_0020B030 = 0x0020B030;
+func_00230A80 = 0x00230A80;
+func_002313B0 = 0x002313B0;
+D_004284F4 = 0x004284F4;
+D_00496120 = 0x00496120;

@@ -1,0 +1,29 @@
+#include "m2c_prelude.h"
+
+s32 sceSifCallRpc();
+s32 sceSifCheckStatRpc();
+extern u8 *D_00427FA0;
+extern M2C_UNK D_004363C0[];
+
+s32 func_00145200(s32 arg0, s32 arg1, f32 fparg0)
+{
+    u16 value;
+    s8 *dst;
+    do {
+    } while (sceSifCheckStatRpc(D_004363C0) != 0);
+    switch (arg1) {
+    case 0:
+        value = (u32)(127.0f * fparg0);
+        break;
+    default:
+        break;
+    }
+    dst = (s8 *)D_00427FA0;
+    *(s32 *)(dst + 0) = arg0;
+    *(s32 *)(dst + 4) = arg1;
+    *(s32 *)(dst + 8) = value;
+    if (sceSifCallRpc(D_004363C0, 9, 3, D_00427FA0, 0x10, 0, 0, 0, 0) < 0) {
+        return -1;
+    }
+    return 0;
+}

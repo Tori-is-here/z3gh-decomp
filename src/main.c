@@ -1,33 +1,33 @@
-#include "types.h"
+#include "common.h"
 
 extern u8 D_00432240[0x700];
 
-void func_0014EEF0(void);
-void func_001483B0(void);
-void func_0031DE80(void);
+void initialize_runtime(void);
+void service_gs_display_frame_work(void);
+void update_file_service(void);
 void func_0031F340(void);
 void func_003208A0(void);
-void func_0012FCD0(void);
-void func_00131C40(void);
-void func_001461A0(void);
-void func_001446D0(void);
-void func_0012F520(s32);
+void begin_render_packet_frame(void);
+void queue_gs_frame_state_packet(void);
+void run_tcb_list_frame(void);
+void service_sound_rpc_transfer(void);
+void advance_pseudorandom_state(s32);
 void func_0012F6F0(void);
 
 /* Called by the startup code at 0x00100008. Never returns. */
 void main(void) {
-    func_0014EEF0();
+    initialize_runtime();
     for (;;) {
-        func_001483B0();
+        service_gs_display_frame_work();
         memset(D_00432240, 0, sizeof(D_00432240));
-        func_0031DE80();
+        update_file_service();
         func_0031F340();
         func_003208A0();
-        func_0012FCD0();
-        func_00131C40();
-        func_001461A0();
-        func_001446D0();
-        func_0012F520(0x20);
+        begin_render_packet_frame();
+        queue_gs_frame_state_packet();
+        run_tcb_list_frame();
+        service_sound_rpc_transfer();
+        advance_pseudorandom_state(0x20);
         func_0012F6F0();
     }
 }

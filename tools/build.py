@@ -3,11 +3,18 @@
 
     python3 tools/build.py [--no-split] [--update-functions]
 
-splat disassembles orig/SLUS_209.98 into asm/ and build/ (both ignored by git). Files listed as `c`
-in config/splat.yaml are compiled from src/ in place of their disassembly. --no-split reuses the last
-split. --update-functions rewrites config/functions.csv, only after the SHA-1 check has passed.
+splat disassembles orig/SLUS_209.98 into asm/ and build/ (both ignored by git). C replaces it in two ways:
+
+- a whole source file, listed as `c` in config/splat.yaml;
+- a single function, listed in config/units.csv with its address, compiler and flags. The `data` column
+  says where each data section of the compiled object (section number:address) sits in the program. That
+  data is linked from the original, and the build checks that the compiled copy is identical.
+
+--no-split reuses the last split. --update-functions rewrites config/functions.csv, only after the SHA-1
+check has passed.
 """
 import csv
+import hashlib
 import re
 import struct
 import subprocess
@@ -21,8 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 TOOLS = ROOT / "toolchain"
 BINUTILS = TOOLS / "binutils/mips-ps2-decompals-"
-MWCC = TOOLS / "mwcps2-3.0.1b95-040309/mwccps2.exe"
-CFLAGS = ["-O3,p", "-nostdinc", "-Iinclude"]
+COMPILER = "3.0.1b95"  # for whole files; units name their own
+COMPILERS = {"3.0.1b95": "mwcps2-3.0.1b95-040309", "3.0b52": "mwcps2-3.0b52-030722"}
+CFLAGS = ["-O3,p"]
+INCLUDES = ["-nostdinc", "-I-", "-i", "include", "-cwd", "include"]
 ASFLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G0", "-no-pad-sections", "-Ibuild/include"]
 
 VRAM, ENTRY, BSS_END, GP = 0x00100000, 0x00100008, 0x00587080, 0x0042F8F0
@@ -67,46 +76,168 @@ def make_elf(image: bytes) -> bytes:
             + b"".join(struct.pack("<10I", *s) for s in sections))
 
 
-def build_object(source: Path) -> None:
+def object_path(source: Path) -> Path:
     out = BUILD / "obj" / source.relative_to(ROOT)
-    out = out.with_name(out.name + ".o")
+    return out.with_name(out.name + ".o")
+
+
+def cached(out: Path, inputs: list[str], *command) -> None:
+    """Run the command that writes `out`, unless the last run had the same inputs."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    if source.suffix == ".s":
-        run(f"{BINUTILS}as", *ASFLAGS, "-o", out, source)
-    elif source.suffix == ".c":
-        run(TOOLS / "wibo", MWCC, "-c", *CFLAGS, "-o", out.relative_to(ROOT), source.relative_to(ROOT))
-    else:
-        run(f"{BINUTILS}objcopy", "-I", "binary", "-O", "elf32-littlemips", "-B", "mips:5900", source, out)
+    key = hashlib.sha256("\0".join([*inputs, *map(str, command)]).encode()).hexdigest()
+    stamp = out.with_name(out.name + ".key")
+    if out.exists() and stamp.exists() and stamp.read_text() == key:
+        return
+    stamp.unlink(missing_ok=True)
+    run(*command)
+    stamp.write_text(key)
 
 
-def c_functions(linked: bytes, c_files: list[Path]) -> dict[int, tuple[int, str]]:
-    """Address -> (size, name) of every function that came from C, read from the objects and the linked file."""
-    def functions(data: bytes):
+def compile_c(source: Path, out: Path, compiler: str, flags: list[str], headers: str) -> None:
+    cached(out, [source.read_text(), headers], TOOLS / "wibo", TOOLS / COMPILERS[compiler] / "mwccps2.exe",
+           "-c", *flags, *INCLUDES, "-o", out.relative_to(ROOT), source.relative_to(ROOT))
+
+
+def assemble(source: Path, out: Path) -> None:
+    macros = "".join(p.read_text() for p in sorted((BUILD / "include").glob("*.inc")))
+    cached(out, [source.read_text(), macros], f"{BINUTILS}as", *ASFLAGS, "-o", out, source)
+
+
+def build_object(source: Path, headers: str) -> None:
+    out = object_path(source)
+    if source.suffix == ".c":
+        compile_c(source, out, COMPILER, CFLAGS, headers)
+        return
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run(f"{BINUTILS}objcopy", "-I", "binary", "-O", "elf32-littlemips", "-B", "mips:5900", source, out)
+
+
+class Object:
+    """The parts of an ELF file that the build reads or changes."""
+
+    def __init__(self, data: bytes):
+        self.data = bytearray(data)
         shoff, count = struct.unpack_from("<I", data, 32)[0], struct.unpack_from("<H", data, 48)[0]
-        secs = [struct.unpack_from("<10I", data, shoff + 40 * i) for i in range(count)]
-        table = next(s for s in secs if s[1] == 2)
-        strings = secs[table[6]][4]
-        for at in range(table[4], table[4] + table[5], 16):
-            n, value, size, info, _, section = struct.unpack_from("<IIIBBH", data, at)
-            text = data[strings + n:data.index(b"\0", strings + n)].decode("latin-1")
-            yield text, value, size, info & 15, section
+        self.headers = [shoff + 40 * i for i in range(count)]
+        self.sections = [struct.unpack_from("<10I", data, at) for at in self.headers]
+        self.names = self.sections[struct.unpack_from("<H", data, 50)[0]][4]
+        self.table = next(s for s in self.sections if s[1] == 2)
+        self.strings = self.sections[self.table[6]][4]
 
-    addresses = {n: v for n, v, _, _, section in functions(linked) if section}
-    found = {}
-    for path in c_files:
-        obj = BUILD / "obj" / path.relative_to(ROOT)
-        for n, _, size, kind, section in functions(obj.with_name(obj.name + ".o").read_bytes()):
-            if kind == 2 and section:
-                found[addresses[n]] = (size, n)
-    return found
+    def text(self, at: int) -> str:
+        return self.data[at:self.data.index(b"\0", at)].decode("latin-1")
+
+    def symbols(self):
+        """(position of the entry, name, value, size, type, section)"""
+        for at in range(self.table[4], self.table[4] + self.table[5], 16):
+            n, value, size, info, _, section = struct.unpack_from("<IIIBBH", self.data, at)
+            yield at, self.text(self.strings + n), value, size, info & 15, section
+
+
+def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
+    """Make the object link as one function at its address. Returns its size and the names it needs."""
+    source, name = unit["source"], unit["name"]
+    obj = Object(unit["object"].read_bytes())
+    found = [(value, size, section) for _, n, value, size, kind, section in obj.symbols()
+             if n == name and kind == 2 and section]
+    if len(found) != 1 or found[0][0]:
+        sys.exit(f"{source}: {name} is not at the start of a section of its own")
+    _, size, own = found[0]
+    size = size or obj.sections[own][5]
+
+    placed = {int(k): int(v, 16) for k, v in (p.split(":") for p in unit["data"].split())}
+    for index, address in placed.items():
+        _, kind, _, _, offset, length, *_ = obj.sections[index]
+        if kind != 1:
+            continue
+        skip = {}
+        for s in obj.sections:
+            if s[1] == 9 and s[7] == index:
+                for r in range(s[4], s[4] + s[5], 8):
+                    at, info = struct.unpack_from("<II", obj.data, r)
+                    target = struct.unpack_from("<IIIBBH", obj.data, obj.table[4] + 16 * (info >> 8))
+                    if info & 255 != 2 or target[5] != own:
+                        sys.exit(f"{source}: unsupported relocation in placed data")
+                    skip[at] = int(unit["address"], 16) + target[1]
+        data = bytearray(obj.data[offset:offset + length])
+        for at, base in skip.items():
+            struct.pack_into("<I", data, at, base + struct.unpack_from("<I", data, at)[0])
+        if data != image[address - VRAM:address - VRAM + length]:
+            sys.exit(f"{source}: the data of {name} differs from the original at 0x{address:08X}")
+
+    used = set()
+    for s in obj.sections:
+        if s[1] == 9 and s[7] == own:
+            used |= {struct.unpack_from("<I", obj.data, r + 4)[0] >> 8 for r in range(s[4], s[4] + s[5], 8)}
+    needs = set()
+    for at, n, value, _, kind, section in list(obj.symbols()):
+        index = (at - obj.table[4]) // 16
+        if section in placed:
+            struct.pack_into("<I", obj.data, at + 4, placed[section] + value)
+            struct.pack_into("<H", obj.data, at + 14, 0xFFF1)  # an absolute address
+        elif index in used and section == 0:
+            needs.add(n)
+        elif index in used and section != own:
+            sys.exit(f"{source}: {name} uses {n}, which has no address in config/units.csv")
+        elif section not in (0, own) and section < 0xFF00 and kind != 3:
+            obj.data[at + 12] &= 15  # another function or its data: keep the name out of the link
+    comment = next(s[0] for s in obj.sections if obj.text(obj.names + s[0]) == ".comment")
+    for index, (header, s) in enumerate(zip(obj.headers, obj.sections)):
+        if index != own and s[2] & 2:
+            struct.pack_into("<I", obj.data, header, comment)  # discarded by the linker script
+    unit["linked"].write_bytes(obj.data)
+    return size, needs
+
+
+def replace_functions(units: list[dict], script: str) -> str:
+    """Cut the units' functions out of the disassembly and put their objects there in the linker script."""
+    left = {int(u["address"], 16): u for u in units}
+    for path in sorted((ROOT / "asm").glob("*.s")):
+        head, *blocks = re.split(r"(?=^nonmatching )", path.read_text(), flags=re.M)
+        starts = [int(re.search(r"/\* \w+ (\w{8}) ", b)[1], 16) for b in blocks]
+        line = f"build/obj/asm/{path.name}.o(.text);"
+        order, out, cut = [line], [head], False
+        for i, (start, block) in enumerate(zip(starts, blocks)):
+            unit = left.pop(start, None)
+            if unit:
+                following = starts[i + 1] if i + 1 < len(starts) else None
+                if following and following != start + unit["size"] + 15 & ~15:
+                    sys.exit(f"{unit['source']}: {unit['name']} is {unit['size']} bytes, but the next function "
+                             f"is at 0x{following:08X}")
+                order.append(f"{unit['linked'].relative_to(ROOT)}(.text);")
+                cut = True
+                continue
+            if cut:
+                out.append(f'.section .text.{start:08X}, "ax"\n\n')
+                order.append(f"build/obj/asm/{path.name}.o(.text.{start:08X});")
+                cut = False
+            out.append(block)
+        (BUILD / "asm").mkdir(exist_ok=True)
+        (BUILD / "asm" / path.name).write_text("".join(out))
+        if line not in script:
+            sys.exit(f"{line} is not in the linker script")
+        script = script.replace(line, "\n        ".join(order))
+    if left:
+        sys.exit("no function starts at " + ", ".join(f"0x{a:08X}" for a in left))
+    return script
+
+
+def c_functions(linked: bytes, c_files: list[Path], units: list[dict]) -> dict[int, tuple[int, str]]:
+    """Address -> (size, name) of every function that came from C, read from the objects and the linked file."""
+    addresses = {n: value for _, n, value, _, _, section in Object(linked).symbols() if section}
+    found = {addresses[n]: (size, n) for path in c_files
+             for _, n, _, size, kind, section in Object(object_path(path).read_bytes()).symbols()
+             if kind == 2 and section}
+    return found | {int(u["address"], 16): (u["size"], u["name"]) for u in units}
 
 
 def write_functions(matched: dict[int, tuple[int, str]], asm_files: list[Path]) -> None:
-    rows = {a: (size, name, "matched") for a, (size, name) in matched.items()}
+    rows = {}
     for path in asm_files:
         text = path.read_text()
         for m in re.finditer(r"^nonmatching (\w+), (0x\w+)\n\nglabel \1\n\s+/\* \w+ (\w{8}) ", text, re.M):
             rows[int(m[3], 16)] = (int(m[2], 16), m[1], "original")
+    rows |= {a: (size, name, "matched") for a, (size, name) in matched.items()}
     with (ROOT / "config/functions.csv").open("w", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(["address", "size", "name", "code", "status"])
@@ -117,23 +248,50 @@ def write_functions(matched: dict[int, tuple[int, str]], asm_files: list[Path]) 
 
 def main() -> int:
     original = (ROOT / "orig/SLUS_209.98").read_bytes()
+    image = original[IMAGE_OFFSET:IMAGE_OFFSET + IMAGE_SIZE]
     BUILD.mkdir(exist_ok=True)
     if "--no-split" not in sys.argv:
-        (BUILD / "original.bin").write_bytes(original[IMAGE_OFFSET:IMAGE_OFFSET + IMAGE_SIZE])
+        (BUILD / "original.bin").write_bytes(image)
         for old in (ROOT / "asm").rglob("*.s"):
             old.unlink()
         run(sys.executable, "-m", "splat", "split", "config/splat.yaml")
 
-    script = (BUILD / "link.ld").read_text()
-    objects = dict.fromkeys(re.findall(r"build/obj/(\S+)\.o\(", script))
-    sources = [ROOT / o for o in objects]
-    with ThreadPoolExecutor() as pool:
-        list(pool.map(build_object, sources))
+    headers = "\0".join(p.name + p.read_text() for p in sorted((ROOT / "include").rglob("*.h")))
+    with (ROOT / "config/units.csv").open(newline="") as f:
+        units = list(csv.DictReader(f))
+    if len({u["address"] for u in units}) != len(units):
+        sys.exit("config/units.csv lists an address twice")
+    jobs = {}
+    for u in units:
+        folder = BUILD / "obj/units" / u["compiler"] / u["flags"].replace(" ", "_").replace(",", "")
+        u["object"] = folder / (u["source"] + ".o")
+        u["linked"] = BUILD / "obj/linked" / f"{u['address']}.o"
+        jobs[u["object"]] = (ROOT / u["source"], u["object"], u["compiler"], u["flags"].split(), headers)
+    (BUILD / "obj/linked").mkdir(parents=True, exist_ok=True)
 
+    script = (BUILD / "link.ld").read_text()
+    sources = [ROOT / o for o in dict.fromkeys(re.findall(r"build/obj/(\S+)\.o\(", script))]
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(lambda job: compile_c(*job), jobs.values()))
+        needs = set()
+        for u in units:
+            u["size"], names = prepare_unit(u, image)
+            needs |= names
+        (BUILD / "units.ld").write_text(replace_functions(units, script))
+        assembly = {s: BUILD / "asm" / s.name for s in sources if s.suffix == ".s"}
+        rest = [s for s in sources if s not in assembly]
+        list(pool.map(lambda s: build_object(s, headers), rest))
+        list(pool.map(lambda s: assemble(assembly[s], object_path(s)), assembly))
+
+    # Unnamed functions and data carry their address in their name.
+    symbols = [f"{n} = 0x{m[1]};" for n in sorted(needs) if (m := re.fullmatch(r"(?:func|D)_([0-9A-F]{8})", n))]
+    symbols += [line.split("//")[0] for line in (ROOT / "config/symbols.txt").read_text().splitlines()]
+    (BUILD / "unit_symbols.ld").write_text("\n".join(symbols) + "\n")
     linked = BUILD / "linked.elf"
-    run(f"{BINUTILS}ld", "-EL", "--no-warn-mismatch", "-T", "build/link.ld", "-T", "build/undefined_funcs.txt",
-        "-T", "build/undefined_syms.txt", "-o", linked)
-    run(f"{BINUTILS}objcopy", "-O", "binary", linked, BUILD / "image.bin")
+    run(f"{BINUTILS}ld", "-EL", "--no-warn-mismatch", "-T", "build/units.ld", "-T", "build/undefined_funcs.txt",
+        "-T", "build/undefined_syms.txt", "-T", "build/unit_symbols.ld",
+        "-T", "config/aliases.txt", "-o", linked)
+    run(f"{BINUTILS}objcopy", "-O", "binary", "-j", ".main", linked, BUILD / "image.bin")
     built = make_elf((BUILD / "image.bin").read_bytes())
     (BUILD / "SLUS_209.98").write_bytes(built)
 
@@ -142,9 +300,9 @@ def main() -> int:
         at = next((i for i, (a, b) in enumerate(zip(built, original)) if a != b), min(len(built), len(original)))
         print(f"sizes {len(built)} and {len(original)}, first difference at 0x{at + VRAM - IMAGE_OFFSET:08X}")
         return status
-    c_files = [s for s in sources if s.suffix == ".c"]
     if "--update-functions" in sys.argv:
-        write_functions(c_functions(linked.read_bytes(), c_files), [s for s in sources if s.suffix == ".s"])
+        c_files = [s for s in rest if s.suffix == ".c"]
+        write_functions(c_functions(linked.read_bytes(), c_files, units), list(assembly))
     return 0
 
 

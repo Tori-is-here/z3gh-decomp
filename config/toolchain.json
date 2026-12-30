@@ -18,5 +18,11 @@
       "mips-ps2-decompals-ld": "c2c8310f716897dc97f135ab38c6f0cba7227b819935c9b33fc07595c87b20e4",
       "mips-ps2-decompals-objcopy": "2e4fdc218ede48b3fa499325cfeac288562761d5dadcdfa1f1fc53fef8b86f88"
     }
+  },
+  "mwcps2-3.0b52-030722": {
+    "url": "https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b52-030722.tar.gz",
+    "files": {
+      "mwccps2.exe": "4a9d1289d2b444e240d79dd7f579eb2c0179f15d191fe51c0ac7d387e6de646c"
+    }
   }
 }

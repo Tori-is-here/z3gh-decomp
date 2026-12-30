@@ -1,4 +1,4 @@
-#include "types.h"
+#include "common.h"
 
 /* The object's real type is not known yet. Only the fields used here are named, by offset. */
 typedef struct {
