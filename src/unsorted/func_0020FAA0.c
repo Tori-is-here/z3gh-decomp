@@ -1,0 +1,66 @@
+#include "m2c_prelude.h"
+typedef struct Viewport { s8 a, b, c, d; s16 width, height, right, bottom; u32 first, second; } Viewport;
+typedef struct Position { f32 x, y, z, w; } Position;
+typedef struct Battle { u8 unknown_00[0x60]; f32 matrix[16]; } Battle;
+typedef struct Effects { u8 unknown_00[0x70]; u32 texture_tag; } Effects;
+extern f32 D_0042808C, D_00428090;
+extern u32 D_0042795C;
+extern Effects *D_004279D0;
+extern Battle *g_render_data_base;
+extern u32 func_001312E0(u32, u32, u32, void *);
+extern void func_00130E20(Viewport *, s32);
+extern void fill_default_view_projection_parameters(f32 *);
+extern void configure_view_projection_state(void *, f32, f32);
+extern void queue_gs_scissor_rect(f32 *, u32);
+extern void queue_zbuf_register_update(u32, u32);
+extern s32 update_render_state_token_pair(s32, u32);
+extern void enqueue_dma_transfer(u32, u32, u32, u32, u32, u32, u32, u32);
+extern void func_00137930(s32, f32 *, s32, u64, u64);
+extern void append_vu_render_record(Position *, Position *);
+extern void flush_render_packet_batch(void);
+extern void transform_four_vectors_with_two_global_matrices(void *);
+void func_0020FAA0(void)
+{
+    f32 width = D_0042808C;
+    f32 height = D_00428090;
+    u64 tag;
+    f32 view[26];
+    Viewport viewport = {0, 0, 1, 1, 256, 256, 256, 256, D_0042795C >> 5, D_0042795C >> 5};
+    Position position;
+    Position coordinate;
+    u32 chain;
+    s32 state;
+
+    chain = func_001312E0(0, 1, 0, 0);
+    func_00130E20(&viewport, 0);
+    fill_default_view_projection_parameters(view);
+    configure_view_projection_state(view, 0.0f, 0.0f);
+    queue_gs_scissor_rect(0, 0);
+    queue_zbuf_register_update(0, 1);
+    state = update_render_state_token_pair(0, 0x30002);
+    enqueue_dma_transfer(0, 1, 1, 0, 0, chain & 0x0FFFFFFF, 6, 0);
+    func_00137930(0x40000424, 0, -1, 0x44, 5);
+    position.x = 0.0f;
+    position.y = 0.0f;
+    position.z = 0.0f;
+    position.w = 1.0f;
+    coordinate.x = 0.0f;
+    coordinate.y = 0.0f;
+    coordinate.z = 1.0f;
+    coordinate.w = 1.0f;
+    append_vu_render_record(&position, &coordinate);
+    position.x = 256.0f;
+    position.y = 256.0f;
+    coordinate.x = width;
+    coordinate.y = height;
+    append_vu_render_record(&position, &coordinate);
+    flush_render_packet_batch();
+    tag = 0x80 | (u64)0x80 << 32;
+    D_004279D0->texture_tag = func_001312E0(0, 1, 0, &tag);
+    update_render_state_token_pair(0, state);
+    queue_zbuf_register_update(0, 0);
+    func_00130E20(0, 0);
+    configure_view_projection_state(g_render_data_base, 0.0f, 0.0f);
+    transform_four_vectors_with_two_global_matrices(g_render_data_base->matrix);
+    queue_gs_scissor_rect(0, 0);
+}
