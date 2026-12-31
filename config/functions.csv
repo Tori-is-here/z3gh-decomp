@@ -4787,11 +4787,11 @@ address,size,name,code,status
 001DB0F0,132,allocate_character_shot_control_slot,game,matched
 001DB180,248,reset_character_shot_control_runtime,game,matched
 001DB280,800,func_001DB280,game,matched
-001DB5A0,2712,func_001DB5A0,game,original
+001DB5A0,2712,func_001DB5A0,game,matched
 001DC040,792,func_001DC040,game,original
 001DC360,300,func_001DC360,game,matched
 001DC490,48,copy_character_motion_adjustment_node_vectors,game,matched
-001DC4C0,848,func_001DC4C0,game,original
+001DC4C0,848,func_001DC4C0,game,matched
 001DC810,1172,func_001DC810,game,matched
 001DCCB0,176,is_character_pair_motion_action_ready,game,matched
 001DCD60,208,is_selected_character_pair_value_below_bounds,game,matched
@@ -5272,7 +5272,7 @@ address,size,name,code,status
 00205B80,632,func_00205B80,game,matched
 00205E00,976,func_00205E00,game,matched
 002061D0,1536,func_002061D0,game,original
-002067D0,984,func_002067D0,game,original
+002067D0,984,func_002067D0,game,matched
 00206BB0,1376,func_00206BB0,game,matched
 00207110,1408,func_00207110,game,original
 00207690,1024,func_00207690,game,matched
@@ -5951,7 +5951,7 @@ address,size,name,code,status
 002492D0,856,func_002492D0,game,matched
 00249630,400,func_00249630,game,matched
 002497C0,240,func_002497C0,game,matched
-002498B0,2124,func_002498B0,game,original
+002498B0,2124,func_002498B0,game,matched
 0024A100,348,func_0024A100,game,matched
 0024A260,12,func_0024A260,game,matched
 0024A270,12,func_0024A270,game,matched
@@ -5979,7 +5979,7 @@ address,size,name,code,status
 0024BA60,252,func_0024BA60,game,matched
 0024BB60,200,func_0024BB60,game,matched
 0024BC30,8,thunk_FUN_0024BC30,game,matched
-0024BC40,400,func_0024BC40,game,original
+0024BC40,400,func_0024BC40,game,matched
 0024BDD0,88,func_0024BDD0,game,matched
 0024BE30,88,func_0024BE30,game,matched
 0024BE90,212,func_0024BE90,game,matched
@@ -6515,7 +6515,7 @@ address,size,name,code,status
 002775F0,696,func_002775F0,game,matched
 002778B0,328,func_002778B0,game,matched
 00277A00,284,func_00277A00,game,matched
-00277B20,936,func_00277B20,game,original
+00277B20,936,func_00277B20,game,matched
 00277ED0,452,func_00277ED0,game,matched
 002780A0,896,func_002780A0,game,original
 00278420,924,func_00278420,game,matched
@@ -6574,7 +6574,7 @@ address,size,name,code,status
 00280A40,1416,func_00280A40,game,matched
 00280FD0,784,func_00280FD0,game,matched
 002812E0,400,func_002812E0,game,original
-00281470,924,func_00281470,game,original
+00281470,924,func_00281470,game,matched
 00281810,256,func_00281810,game,matched
 00281910,1448,func_00281910,game,matched
 00281EC0,584,func_00281EC0,game,matched
@@ -6639,7 +6639,7 @@ address,size,name,code,status
 00287180,84,func_00287180,game,matched
 002871E0,88,func_002871E0,game,matched
 00287240,284,func_00287240,game,matched
-00287360,2032,func_00287360,game,original
+00287360,2032,func_00287360,game,matched
 00287B50,236,func_00287B50,game,matched
 00287C40,304,func_00287C40,game,matched
 00287D70,144,func_00287D70,game,matched
@@ -6724,7 +6724,7 @@ address,size,name,code,status
 0028FC50,672,func_0028FC50,game,matched
 0028FEF0,728,func_0028FEF0,game,matched
 002901D0,188,func_002901D0,game,matched
-00290290,920,func_00290290,game,original
+00290290,920,func_00290290,game,matched
 00290630,952,func_00290630,game,matched
 002909F0,300,func_002909F0,game,matched
 00290B20,320,func_00290B20,game,matched
@@ -6750,7 +6750,7 @@ address,size,name,code,status
 002931B0,204,func_002931B0,game,matched
 00293280,748,func_00293280,game,matched
 00293570,748,func_00293570,game,matched
-00293860,924,func_00293860,game,original
+00293860,924,func_00293860,game,matched
 00293C00,1456,func_00293C00,game,matched
 002941B0,12,func_002941B0,game,matched
 002941C0,52,func_002941C0,game,matched
@@ -6915,7 +6915,7 @@ address,size,name,code,status
 002A4070,8,get_render_feature_flags,game,matched
 002A4080,208,initialize_shared_render_vector_state,game,matched
 002A4150,568,func_002A4150,game,matched
-002A4390,1040,func_002A4390,game,original
+002A4390,1040,func_002A4390,game,matched
 002A47A0,908,func_002A47A0,game,matched
 002A4B30,428,func_002A4B30,game,matched
 002A4CE0,460,func_002A4CE0,game,matched
@@ -6957,7 +6957,7 @@ address,size,name,code,status
 002A7400,44,func_002A7400,game,matched
 002A7430,40,func_002A7430,game,matched
 002A7460,12,func_002A7460,game,matched
-002A7470,1100,func_002A7470,game,original
+002A7470,1100,func_002A7470,game,matched
 002A78C0,392,func_002A78C0,game,matched
 002A7A50,40,func_002A7A50,game,matched
 002A7A80,152,func_002A7A80,game,matched
@@ -7303,11 +7303,11 @@ address,size,name,code,status
 002BA280,72,func_002BA280,game,matched
 002BA2D0,76,func_002BA2D0,game,matched
 002BA320,144,func_002BA320,game,matched
-002BA3B0,3508,func_002BA3B0,game,original
+002BA3B0,3508,func_002BA3B0,game,matched
 002BB170,144,func_002BB170,game,matched
 002BB200,244,func_002BB200,game,matched
 002BB300,64,func_002BB300,game,matched
-002BB340,2276,func_002BB340,game,original
+002BB340,2276,func_002BB340,game,matched
 002BBC30,324,func_002BBC30,game,matched
 002BBD80,376,func_002BBD80,game,matched
 002BBF00,228,func_002BBF00,game,matched
@@ -7369,7 +7369,7 @@ address,size,name,code,status
 002C06E0,316,func_002C06E0,game,matched
 002C0820,80,func_002C0820,game,matched
 002C0870,292,func_002C0870,game,matched
-002C09A0,936,func_002C09A0,game,original
+002C09A0,936,func_002C09A0,game,matched
 002C0D50,248,func_002C0D50,game,matched
 002C0E50,248,func_002C0E50,game,matched
 002C0F50,808,func_002C0F50,game,original
@@ -7506,7 +7506,7 @@ address,size,name,code,status
 002D0B00,508,update_atr_effect_kind_1,game,matched
 002D0D00,144,retire_atr_effect_kind_1,game,matched
 002D0D90,324,initialize_atr_effect_kind_1_slot,game,matched
-002D0EE0,608,func_002D0EE0,game,original
+002D0EE0,608,func_002D0EE0,game,matched
 002D1140,1016,func_002D1140,game,original
 002D1540,2032,func_002D1540,game,original
 002D1D30,144,retire_atr_effect_kind_0,game,matched
@@ -7725,7 +7725,7 @@ address,size,name,code,status
 002DF310,588,func_002DF310,game,matched
 002DF560,412,func_002DF560,game,matched
 002DF700,572,func_002DF700,game,original
-002DF940,904,func_002DF940,game,original
+002DF940,904,func_002DF940,game,matched
 002DFCD0,336,func_002DFCD0,game,matched
 002DFE20,260,func_002DFE20,game,matched
 002DFF30,384,func_002DFF30,game,original
@@ -7774,7 +7774,7 @@ address,size,name,code,status
 002E4570,68,func_002E4570,game,matched
 002E45C0,1552,func_002E45C0,game,matched
 002E4BD0,160,func_002E4BD0,game,matched
-002E4C70,2980,func_002E4C70,game,original
+002E4C70,2980,func_002E4C70,game,matched
 002E5820,8,func_002E5820,game,matched
 002E5830,1248,func_002E5830,game,original
 002E5D10,348,func_002E5D10,game,matched
@@ -7864,7 +7864,7 @@ address,size,name,code,status
 002ED840,28,func_002ED840,game,matched
 002ED860,168,func_002ED860,game,matched
 002ED910,152,func_002ED910,game,matched
-002ED9B0,1100,func_002ED9B0,game,original
+002ED9B0,1100,func_002ED9B0,game,matched
 002EDE00,384,func_002EDE00,game,matched
 002EDF80,1208,func_002EDF80,game,matched
 002EE440,412,func_002EE440,game,matched
@@ -8140,7 +8140,7 @@ address,size,name,code,status
 003048D0,192,func_003048D0,game,matched
 00304990,4608,func_00304990,game,original
 00305B90,308,func_00305B90,game,original
-00305CD0,920,func_00305CD0,game,original
+00305CD0,920,func_00305CD0,game,matched
 00306070,356,func_00306070,game,matched
 003061E0,840,func_003061E0,game,matched
 00306530,1424,func_00306530,game,matched
