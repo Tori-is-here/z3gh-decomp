@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,895 / 4,760 (81.82%) | 876,652 / 1,667,488 (52.57%) |
+| game | 3,924 / 4,760 (82.43%) | 887,936 / 1,667,488 (53.24%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,895 / 8,434 (46.18%) | 876,652 / 2,199,616 (39.85%) |
+| all | 3,924 / 8,434 (46.52%) | 887,936 / 2,199,616 (40.36%) |
 <!-- /progress -->
 
 ## Building
@@ -63,6 +63,9 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   `*(s32 *)((s8 *)p + 0x10)`, also changes which offsets the compiler keeps in the load. When a value is
   tested against zero, a pointer and an integer give a different branch layout. Functions that take `s16` or
   `s8` arguments need that in their prototype.
+- Most game functions come out the same at `-O3,p` and `-O4,p`. A small number match only at one of the two, and
+  they lie among each other over the whole range, so `config/units.csv` gives the level for each file. Try
+  `-O4,p` when the original keeps an address or a loop constant in a register and `-O3,p` works it out again.
 - The length of a frame is one global here, `D_0042803C`. The 2004 release works it out each time, as 1.2 or
   1.0 depending on the video mode. Battle code reads the frame length and a "held" flag through small inlined
   functions, `frame_step` and `battle_held`.
