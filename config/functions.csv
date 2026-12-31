@@ -4162,7 +4162,7 @@ address,size,name,code,status
 001AC500,152,count_matching_character_mask_entries,game,matched
 001AC5A0,1120,func_001AC5A0,game,matched
 001ACA00,356,query_character_script_input_mask,game,matched
-001ACB70,3368,func_001ACB70,game,original
+001ACB70,3368,func_001ACB70,game,matched
 001AD8A0,20,func_001AD8A0,game,matched
 001AD8C0,72,func_001AD8C0,game,matched
 001AD910,76,func_001AD910,game,matched
@@ -4808,7 +4808,7 @@ address,size,name,code,status
 001DE880,8,func_001DE880,game,matched
 001DE890,1640,func_001DE890,game,matched
 001DEF00,20,func_001DEF00,game,matched
-001DEF20,3116,func_001DEF20,game,original
+001DEF20,3116,func_001DEF20,game,matched
 001DFB50,128,func_001DFB50,game,matched
 001DFBD0,548,func_001DFBD0,game,matched
 001DFE00,204,test_character_animation_event_condition,game,matched
@@ -6340,7 +6340,7 @@ address,size,name,code,status
 00263D90,92,func_00263D90,game,matched
 00263DF0,112,func_00263DF0,game,matched
 00263E60,104,func_00263E60,game,matched
-00263ED0,2832,func_00263ED0,game,original
+00263ED0,2832,func_00263ED0,game,matched
 002649E0,2312,func_002649E0,game,matched
 002652F0,148,func_002652F0,game,matched
 00265390,152,func_00265390,game,matched
@@ -6568,7 +6568,7 @@ address,size,name,code,status
 0027F2A0,516,func_0027F2A0,game,matched
 0027F4B0,1540,func_0027F4B0,game,matched
 0027FAC0,480,func_0027FAC0,game,matched
-0027FCA0,3348,func_0027FCA0,game,original
+0027FCA0,3348,func_0027FCA0,game,matched
 002809C0,8,func_002809C0,game,matched
 002809D0,112,func_002809D0,game,matched
 00280A40,1416,func_00280A40,game,matched
@@ -8060,7 +8060,7 @@ address,size,name,code,status
 002FB8B0,528,func_002FB8B0,game,matched
 002FBAC0,336,func_002FBAC0,game,matched
 002FBC10,296,func_002FBC10,game,matched
-002FBD40,3496,func_002FBD40,game,original
+002FBD40,3496,func_002FBD40,game,matched
 002FCAF0,424,func_002FCAF0,game,matched
 002FCCA0,348,func_002FCCA0,game,matched
 002FCE00,44,func_002FCE00,game,matched
@@ -8077,7 +8077,7 @@ address,size,name,code,status
 002FD6A0,440,func_002FD6A0,game,matched
 002FD860,288,func_002FD860,game,matched
 002FD980,496,func_002FD980,game,matched
-002FDB70,3520,func_002FDB70,game,original
+002FDB70,3520,func_002FDB70,game,matched
 002FE930,424,func_002FE930,game,matched
 002FEAE0,348,func_002FEAE0,game,matched
 002FEC40,44,func_002FEC40,game,matched
@@ -8188,7 +8188,7 @@ address,size,name,code,status
 0030C950,448,func_0030C950,game,matched
 0030CB10,264,func_0030CB10,game,matched
 0030CC20,388,func_0030CC20,game,matched
-0030CDB0,2820,func_0030CDB0,game,original
+0030CDB0,2820,func_0030CDB0,game,matched
 0030D8C0,6256,func_0030D8C0,game,original
 0030F130,4212,func_0030F130,game,original
 003101B0,920,func_003101B0,game,matched
