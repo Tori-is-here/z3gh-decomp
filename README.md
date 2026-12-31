@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 4,255 / 4,760 (89.39%) | 1,070,828 / 1,667,488 (64.21%) |
+| game | 4,289 / 4,760 (90.10%) | 1,095,044 / 1,667,488 (65.67%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 4,255 / 8,434 (50.45%) | 1,070,828 / 2,199,616 (48.68%) |
+| all | 4,289 / 8,434 (50.85%) | 1,095,044 / 2,199,616 (49.78%) |
 <!-- /progress -->
 
 ## Building
@@ -96,7 +96,9 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
   writing a function, build it in a few folders with different names. `src/unsorted/func_002FF220.c` needed
   another form (`get_timeline`) for that reason.
 - A `static` function defined earlier in the same file tells the compiler which registers it leaves alone, and
-  the caller then keeps values in them. Some functions that still miss probably need this.
+  the caller then keeps values in them. Both functions then share a source file and have a line each in
+  `config/units.csv`, as in `src/unsorted/func_0021C140.c`. The key search in `include/render_track_keys.h` is
+  a header because four callers need it.
 - Colours and positions given a value where they are declared are the union in `include/vector4.h`. The compiler
   copies such a constant twice, once whole and once element by element.
 - A conversion counts as a copy, even between `s32` and `u32` or from a structure pointer to `void *`, and it

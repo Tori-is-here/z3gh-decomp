@@ -199,6 +199,11 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
             struct.pack_into("<II", obj.data, at + 4, 0, 0)
             struct.pack_into("<BBH", obj.data, at + 12, 1 << 4 | kind, 0, 0)
             needs.add(n)
+        elif index in used and section != own and kind == 2 and known_address(n):
+            # A static function: the caller relies on the registers it leaves alone, so both share a source file.
+            # A local symbol cannot be undefined, so this one gets the address of the original.
+            struct.pack_into("<I", obj.data, at + 4, known_address(n))
+            struct.pack_into("<H", obj.data, at + 14, 0xFFF1)
         elif index in used and section != own:
             sys.exit(f"{source}: {name} uses {n}, which has no address in config/units.csv")
         elif section not in (0, own) and section < 0xFF00 and kind != 3:
