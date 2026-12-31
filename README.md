@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 4,372 / 4,760 (91.84%) | 1,201,492 / 1,667,488 (72.05%) |
+| game | 4,396 / 4,760 (92.35%) | 1,239,376 / 1,667,488 (74.32%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 4,372 / 8,434 (51.83%) | 1,201,492 / 2,199,616 (54.62%) |
+| all | 4,396 / 8,434 (52.12%) | 1,239,376 / 2,199,616 (56.34%) |
 <!-- /progress -->
 
 ## Building
@@ -49,7 +49,7 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 | SHA-1 | `bfe2e92f904ef6ad2c9f781cefbb874cbed9aa93` | not checked here |
 | Compiler for 0x001A6690 onwards | Metrowerks 3.0.1b95 (040309) | Metrowerks 3.0b52 (030722) |
 | Compiler for 0x0031C980-0x0031E1F0 and 0x0031F270-0x003218D0 | Metrowerks 3.0b52 (030722), `-O1,p` | not checked here |
-| Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722) | Metrowerks 3.0b52 (030722) |
+| Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722), except `initialize_runtime` (0x0014EEF0): 3.0.1b95 at `-O2,p` | Metrowerks 3.0b52 (030722) |
 
 - The Greatest Hits compilers were found by compiling C with 16 Metrowerks builds and comparing the
   code. The 2004 column comes from the projects below.
