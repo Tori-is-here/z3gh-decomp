@@ -4389,7 +4389,7 @@ address,size,name,code,status
 001C0900,400,func_001C0900,game,matched
 001C0A90,1548,func_001C0A90,game,matched
 001C10A0,900,func_001C10A0,game,matched
-001C1430,2276,func_001C1430,game,original
+001C1430,2276,func_001C1430,game,matched
 001C1D20,5760,func_001C1D20,game,original
 001C33A0,328,has_adjacent_one_zero_one_descriptor_pattern,game,matched
 001C34F0,344,has_adjacent_minus_one_zero_minus_one_descriptor_pattern,game,matched
@@ -5724,7 +5724,7 @@ address,size,name,code,status
 0022E5C0,1744,sample_render_track_c,game,matched
 0022EC90,56,func_0022EC90,game,matched
 0022ECD0,1128,sample_render_track_a,game,matched
-0022F140,2828,update_render_animation_node,game,original
+0022F140,2828,update_render_animation_node,game,matched
 0022FC50,720,build_render_record_from_timeline,game,matched
 0022FF20,820,query_render_animation_mask,game,matched
 00230260,84,func_00230260,game,matched
@@ -6341,7 +6341,7 @@ address,size,name,code,status
 00263DF0,112,func_00263DF0,game,matched
 00263E60,104,func_00263E60,game,matched
 00263ED0,2832,func_00263ED0,game,original
-002649E0,2312,func_002649E0,game,original
+002649E0,2312,func_002649E0,game,matched
 002652F0,148,func_002652F0,game,matched
 00265390,152,func_00265390,game,matched
 00265430,6704,func_00265430,game,original
@@ -6780,7 +6780,7 @@ address,size,name,code,status
 002954B0,1668,func_002954B0,game,matched
 00295B40,264,func_00295B40,game,matched
 00295C50,248,func_00295C50,game,matched
-00295D50,2460,func_00295D50,game,original
+00295D50,2460,func_00295D50,game,matched
 002966F0,8,clear_mode_runtime_word_002966F0,game,matched
 00296700,92,update_hyper_control_condition_result_cache,game,matched
 00296760,100,func_00296760,game,matched
@@ -6816,7 +6816,7 @@ address,size,name,code,status
 00299A20,880,func_00299A20,game,matched
 00299D90,1012,func_00299D90,game,matched
 0029A190,240,advance_hyper_control_transition_after_fade,game,matched
-0029A280,2584,func_0029A280,game,original
+0029A280,2584,func_0029A280,game,matched
 0029ACA0,140,update_hyper_control_transition_timer_and_gate,game,matched
 0029AD30,176,advance_hyper_control_task_when_ready,game,matched
 0029ADE0,2180,run_scene_hyper_control_controller,game,matched
@@ -7825,7 +7825,7 @@ address,size,name,code,status
 002EA0B0,136,func_002EA0B0,game,matched
 002EA140,112,func_002EA140,game,matched
 002EA1B0,12,clear_mode_runtime_word_002EA1B0,game,matched
-002EA1C0,2884,func_002EA1C0,game,original
+002EA1C0,2884,func_002EA1C0,game,matched
 002EAD10,92,func_002EAD10,game,matched
 002EAD70,412,func_002EAD70,game,matched
 002EAF10,480,func_002EAF10,game,matched
@@ -8291,7 +8291,7 @@ address,size,name,code,status
 00316C60,136,func_00316C60,game,matched
 00316CF0,124,func_00316CF0,game,matched
 00316D70,440,func_00316D70,game,matched
-00316F30,2732,func_00316F30,game,original
+00316F30,2732,func_00316F30,game,matched
 003179E0,492,func_003179E0,game,matched
 00317BD0,168,func_00317BD0,game,matched
 00317C80,276,func_00317C80,game,matched
