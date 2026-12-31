@@ -5766,7 +5766,7 @@ address,size,name,code,status
 00233C10,1948,advance_character_resource_action_script,game,matched
 002343B0,5316,func_002343B0,game,original
 00235880,1832,evaluate_character_animation_rule_script,game,matched
-00235FB0,6196,select_character_render_fallback_action,game,original
+00235FB0,6196,select_character_render_fallback_action,game,matched
 002377F0,664,evaluate_character_script_input_range,game,matched
 00237A90,548,select_character_script_input_mask,game,matched
 00237CC0,224,evaluate_character_script_input_roll,game,matched
@@ -6344,7 +6344,7 @@ address,size,name,code,status
 002649E0,2312,func_002649E0,game,matched
 002652F0,148,func_002652F0,game,matched
 00265390,152,func_00265390,game,matched
-00265430,6704,func_00265430,game,original
+00265430,6704,func_00265430,game,matched
 00266E60,240,func_00266E60,game,matched
 00266F50,184,func_00266F50,game,matched
 00267010,260,fade_decrement_tick,game,matched
@@ -6821,7 +6821,7 @@ address,size,name,code,status
 0029AD30,176,advance_hyper_control_task_when_ready,game,matched
 0029ADE0,2180,run_scene_hyper_control_controller,game,matched
 0029B670,180,begin_hyper_control_setup_after_ready,game,matched
-0029B730,10432,func_0029B730,game,original
+0029B730,10432,func_0029B730,game,matched
 0029DFF0,1192,func_0029DFF0,game,matched
 0029E4A0,808,func_0029E4A0,game,matched
 0029E7D0,116,func_0029E7D0,game,matched
@@ -8189,7 +8189,7 @@ address,size,name,code,status
 0030CB10,264,func_0030CB10,game,matched
 0030CC20,388,func_0030CC20,game,matched
 0030CDB0,2820,func_0030CDB0,game,matched
-0030D8C0,6256,func_0030D8C0,game,original
+0030D8C0,6256,func_0030D8C0,game,matched
 0030F130,4212,func_0030F130,game,matched
 003101B0,920,func_003101B0,game,matched
 00310550,200,func_00310550,game,matched

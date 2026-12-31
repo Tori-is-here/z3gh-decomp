@@ -1998,6 +1998,7 @@ address,name,source,compiler,flags,data
 00233980,update_character_resource_action_mode,src/resource_action_selection/update_character_resource_action_mode.c,3.0.1b95,"-O3,p -relax_pointers",
 00233C10,advance_character_resource_action_script,src/unsorted/advance_character_resource_action_script.c,3.0.1b95,"-O4,p",
 00235880,evaluate_character_animation_rule_script,src/unsorted/evaluate_character_animation_rule_script.c,3.0.1b95,"-O4,p",
+00235FB0,select_character_render_fallback_action,src/unsorted/select_character_render_fallback_action.c,3.0.1b95,"-O4,p",5:00421D10 7:00421D50
 002377F0,evaluate_character_script_input_range,src/unsorted/evaluate_character_script_input_range.c,3.0.1b95,"-O4,p",
 00237A90,select_character_script_input_mask,src/unsorted/select_character_script_input_mask.c,3.0.1b95,"-O3,p",
 00237CC0,evaluate_character_script_input_roll,src/character_script_input_evaluator/evaluate_character_script_input_roll.c,3.0.1b95,"-O3,p",
@@ -2566,6 +2567,7 @@ address,name,source,compiler,flags,data
 002649E0,func_002649E0,src/unsorted/func_002649E0.c,3.0.1b95,"-O4,p",5:0040BCC0 6:0040BCD0
 002652F0,func_002652F0,src/unsorted/func_002652F0.c,3.0.1b95,"-O3,p",5:0040BCB0
 00265390,func_00265390,src/unsorted/func_00265390.c,3.0.1b95,-O3 -relax_pointers,
+00265430,func_00265430,src/unsorted/func_00265430.c,3.0.1b95,"-O4,p",5:0040BA20 6:0040BA50 7:0040BA80 8:0040BA90 9:0040BAE0 10:0040BB80 11:0040BBC0 12:0040BCA0 13:004228D0
 00266E60,func_00266E60,src/unsorted/func_00266E60.c,3.0.1b95,"-O3,p",5:0040BA10
 00266F50,func_00266F50,src/unsorted/func_00266F50.c,3.0.1b95,"-O3,p -relax_pointers",
 00267010,fade_decrement_tick,src/fade_controller/fade_decrement_tick.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -3034,6 +3036,7 @@ address,name,source,compiler,flags,data
 0029AD30,advance_hyper_control_task_when_ready,src/scene_hyper_control_transition/advance_hyper_control_task_when_ready.c,3.0.1b95,"-O3,p -relax_pointers",
 0029ADE0,run_scene_hyper_control_controller,src/unsorted/run_scene_hyper_control_controller.c,3.0.1b95,"-O3,p",5:0040CEA0
 0029B670,begin_hyper_control_setup_after_ready,src/unsorted/begin_hyper_control_setup_after_ready.c,3.0.1b95,"-O3,p",5:0040CE30
+0029B730,func_0029B730,src/unsorted/func_0029B730.c,3.0.1b95,"-O4,p",5:0040CE70 6:0040CE20 7:00423130
 0029DFF0,func_0029DFF0,src/unsorted/func_0029DFF0.c,3.0.1b95,"-O4,p",
 0029E4A0,func_0029E4A0,src/unsorted/func_0029E4A0.c,3.0.1b95,"-O3,p",
 0029E7D0,func_0029E7D0,src/unsorted/func_0029E7D0.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -4338,11 +4341,11 @@ address,name,source,compiler,flags,data
 003077B0,func_003077B0,src/unsorted/func_003077B0.c,3.0.1b95,"-O3,p -relax_pointers",
 00307950,func_00307950,src/unsorted/func_00307950.c,3.0.1b95,"-O3,p",
 00307B40,func_00307B40,src/unsorted/func_00307B40.c,3.0.1b95,"-O3,p",5:00411E70
-00307C80,func_00307C80,src/unsorted/func_00310810.c,3.0.1b95,"-O4,p",
+00307C80,func_00307C80,src/unsorted/tournament_board.c,3.0.1b95,"-O4,p",
 00308140,func_00308140,src/unsorted/func_00308140.c,3.0.1b95,"-O3,p",
 00308280,func_00308280,src/unsorted/func_00308280.c,3.0.1b95,"-O4,p",
 00308740,func_00308740,src/unsorted/func_00308740.c,3.0.1b95,"-O3,p",
-003089C0,func_003089C0,src/unsorted/func_0030F130.c,3.0.1b95,"-O4,p",
+003089C0,func_003089C0,src/unsorted/tournament_board.c,3.0.1b95,"-O4,p",
 00308BA0,func_00308BA0,src/unsorted/func_00308BA0.c,3.0.1b95,"-O3,p",
 00308C60,func_00308C60,src/unsorted/func_00308C60.c,3.0.1b95,"-O4,p",
 00309150,func_00309150,src/unsorted/func_00309150.c,3.0.1b95,"-O3,p",
@@ -4371,14 +4374,15 @@ address,name,source,compiler,flags,data
 0030CB10,func_0030CB10,src/unsorted/func_0030CB10.c,3.0.1b95,"-O3,p -relax_pointers",
 0030CC20,func_0030CC20,src/unsorted/func_0030CC20.c,3.0.1b95,"-O3,p -relax_pointers",
 0030CDB0,func_0030CDB0,src/unsorted/func_0030CDB0.c,3.0.1b95,"-O4,p",5:00411E90
-0030F130,func_0030F130,src/unsorted/func_0030F130.c,3.0.1b95,"-O4,p",9:00411E90 10:00427440
+0030D8C0,func_0030D8C0,src/unsorted/tournament_board.c,3.0.1b95,"-O4,p",13:00411E90 14:004273D0
+0030F130,func_0030F130,src/unsorted/tournament_board.c,3.0.1b95,"-O4,p",13:00411E90 20:00427440
 003101B0,func_003101B0,src/unsorted/func_003101B0.c,3.0.1b95,"-O3,p",
 00310550,func_00310550,src/unsorted/func_00310550.c,3.0.1b95,"-O3,p -relax_pointers",
 00310620,func_00310620,src/unsorted/func_00310620.c,3.0.1b95,"-O3,p",
 003106B0,func_003106B0,src/unsorted/func_003106B0.c,3.0.1b95,"-O3,p",
 003106D0,func_003106D0,src/unsorted/func_003106D0.c,3.0.1b95,"-O3,p",
 003107B0,func_003107B0,src/unsorted/func_003107B0.c,3.0.1b95,"-O3,p -relax_pointers",
-00310810,func_00310810,src/unsorted/func_00310810.c,3.0.1b95,"-O4,p",
+00310810,func_00310810,src/unsorted/tournament_board.c,3.0.1b95,"-O4,p",
 00310990,func_00310990,src/unsorted/func_00310990.c,3.0.1b95,"-O3,p -relax_pointers",
 00310E40,func_00310E40,src/unsorted/func_00310E40.c,3.0.1b95,"-O3,p",
 00310F60,func_00310F60,src/unsorted/func_00310F60.c,3.0.1b95,"-O3,p",
