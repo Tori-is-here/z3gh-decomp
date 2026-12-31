@@ -383,6 +383,7 @@ address,name,source,compiler,flags,data
 001A7790,func_001A7790,src/unsorted/func_001A7790.c,3.0.1b95,"-O3,p -relax_pointers",
 001A77F0,func_001A77F0,src/unsorted/func_001A77F0.c,3.0.1b95,"-O3,p",
 001A7900,func_001A7900,src/unsorted/func_001A7900.c,3.0.1b95,"-O4,p",
+001A7B40,func_001A7B40,src/unsorted/func_001A7B40.c,3.0.1b95,"-O4,p",
 001A7E60,func_001A7E60,src/unsorted/func_001A7E60.c,3.0.1b95,"-O3,p -relax_pointers",
 001A7E70,func_001A7E70,src/unsorted/func_001A7E70.c,3.0.1b95,"-O3,p",
 001A8250,func_001A8250,src/unsorted/func_001A8250.c,3.0.1b95,"-O3,p",
@@ -618,6 +619,7 @@ address,name,source,compiler,flags,data
 001BEB20,update_character_render_slot_animation_state,src/character_render_slot_animation_update/update_character_render_slot_animation_state.c,3.0.1b95,"-O3,p -relax_pointers",
 001BECB0,func_001BECB0,src/unsorted/func_001BECB0.c,3.0.1b95,"-O3,p",5:00420490
 001BEE30,func_001BEE30,src/unsorted/func_001BEE30.c,3.0.1b95,"-O3,p",
+001BEEB0,func_001BEEB0,src/unsorted/func_001BEEB0.c,3.0.1b95,"-O3,p",
 001BF1F0,func_001BF1F0,src/unsorted/func_001BF1F0.c,3.0.1b95,"-O3,p -relax_pointers",
 001BF2E0,func_001BF2E0,src/unsorted/func_001BF2E0.c,3.0.1b95,"-O3,p -relax_pointers",
 001BF350,func_001BF350,src/unsorted/func_001BF350.c,3.0.1b95,"-O3,p",
@@ -757,6 +759,7 @@ address,name,source,compiler,flags,data
 001CC8E0,func_001CC8E0,src/unsorted/func_001CC8E0.c,3.0.1b95,"-O3,p -relax_pointers",
 001CC920,func_001CC920,src/unsorted/func_001CC920.c,3.0.1b95,"-O3,p -relax_pointers",
 001CC9B0,func_001CC9B0,src/unsorted/func_001CC9B0.c,3.0.1b95,"-O3,p",
+001CC9D0,func_001CC9D0,src/unsorted/func_001CC9D0.c,3.0.1b95,"-O4,p",
 001CCAC0,func_001CCAC0,src/unsorted/func_001CCAC0.c,3.0.1b95,"-O3,p -relax_pointers",
 001CCB00,func_001CCB00,src/unsorted/func_001CCB00.c,3.0.1b95,"-O3,p -relax_pointers",
 001CCB30,func_001CCB30,src/unsorted/func_001CCB30.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -904,6 +907,7 @@ address,name,source,compiler,flags,data
 001D0A20,func_001D0A20,src/unsorted/func_001D0A20.c,3.0.1b95,"-O3,p -relax_pointers",
 001D0A30,func_001D0A30,src/unsorted/func_001D0A30.c,3.0.1b95,"-O3,p -relax_pointers",
 001D0A40,select_initial_animation_event_id,src/character_animation_state/select_initial_animation_event_id.c,3.0.1b95,"-O3,p -relax_pointers",
+001D0AF0,func_001D0AF0,src/unsorted/func_001D0AF0.c,3.0.1b95,"-O3,p",5:00420920
 001D0DC0,update_character_animation_event_byte_parameter_slot,src/unsorted/update_character_animation_event_byte_parameter_slot.c,3.0.1b95,"-O3,p",
 001D0F10,apply_character_animation_event_state_changes,src/unsorted/apply_character_animation_event_state_changes.c,3.0.1b95,"-O3,p",
 001D1040,store_character_animation_event_word_1b4,src/character_animation_event_dispatch/store_character_animation_event_word_1b4.c,3.0.1b95,"-O3,p",
@@ -1416,6 +1420,7 @@ address,name,source,compiler,flags,data
 001FC3A0,background_post_draw_callback,src/background_render_callbacks/background_post_draw_callback.c,3.0.1b95,"-O3,p",
 001FC5A0,background_draw_callback,src/background_render_callbacks/background_draw_callback.c,3.0.1b95,"-O3,p",
 001FC600,background_pre_draw_callback,src/unsorted/background_pre_draw_callback.c,3.0.1b95,"-O3,p",
+001FC750,background_main_callback,src/unsorted/background_main_callback.c,3.0.1b95,"-O4,p",
 001FC810,set_collision_scene_event_ids,src/collision_surface_dispatch/set_collision_scene_event_ids.c,3.0.1b95,"-O3,p -relax_pointers",
 001FC850,clear_collision_state_bit_6,src/collision_surface_dispatch/clear_collision_state_bit_6.c,3.0.1b95,"-O3,p",
 001FC870,set_collision_state_bit_6,src/collision_surface_dispatch/set_collision_state_bit_6.c,3.0.1b95,"-O3,p",
@@ -1450,6 +1455,7 @@ address,name,source,compiler,flags,data
 001FD510,relocate_mad_scene_resource_block,src/scene_resource_context/relocate_mad_scene_resource_block.c,3.0.1b95,"-O3,p",
 001FD5B0,relocate_mdd_resource_node,src/scene_resource_context/relocate_mdd_resource_node.c,3.0.1b95,"-O3,p -relax_pointers",
 001FDFF0,process_scene_resource_block_once,src/scene_resource_context/process_scene_resource_block_once.c,3.0.1b95,"-O3,p -relax_pointers",
+001FE120,scene_render_dma_tag_outside_view,src/unsorted/scene_render_dma_tag_outside_view.c,3.0.1b95,"-O4,p",
 001FE250,run_scene_resource_dma_pass,src/scene_render_support/run_scene_resource_dma_pass.c,3.0.1b95,"-O3,p -relax_pointers",
 001FE3A0,render_scene_resource_payload,src/unsorted/render_scene_resource_payload.c,3.0.1b95,"-O3,p",5:00404600 6:00404610 7:004045E0
 001FE680,set_scene_render_source_addresses,src/scene_render_support/set_scene_render_source_addresses.c,3.0.1b95,"-O3,p",
@@ -1986,6 +1992,7 @@ address,name,source,compiler,flags,data
 002398B0,func_002398B0,src/unsorted/func_002398B0.c,3.0.1b95,"-O3,p",
 00239980,test_character_animation_random_threshold,src/character_animation_adjustment/test_character_animation_random_threshold.c,3.0.1b95,"-O3,p -relax_pointers",
 002399F0,func_002399F0,src/unsorted/func_002399F0.c,3.0.1b95,"-O3,p -relax_pointers",
+00239B90,func_00239B90,src/unsorted/func_00239B90.c,3.0.1b95,"-O4,p",
 00239DD0,func_00239DD0,src/unsorted/func_00239DD0.c,3.0.1b95,"-O3,p -relax_pointers",
 00239E50,choose_character_render_callback_fallback,src/character_render_callback_selector/choose_character_render_callback_fallback.c,3.0.1b95,"-O3,p -relax_pointers",
 00239EB0,func_00239EB0,src/unsorted/func_00239EB0.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -2224,6 +2231,7 @@ address,name,source,compiler,flags,data
 0024FE00,func_0024FE00,src/unsorted/func_0024FE00.c,3.0.1b95,"-O3,p",
 002500D0,func_002500D0,src/unsorted/func_002500D0.c,3.0.1b95,"-O4,p",
 00250620,func_00250620,src/unsorted/func_00250620.c,3.0.1b95,"-O3,p",
+00250670,func_00250670,src/unsorted/func_00250670.c,3.0.1b95,"-O4,p",
 00250A00,func_00250A00,src/unsorted/func_00250A00.c,3.0.1b95,"-O3,p -relax_pointers",
 00250A10,func_00250A10,src/unsorted/func_00250A10.c,3.0.1b95,"-O3,p -relax_pointers",
 00250A20,func_00250A20,src/unsorted/func_00250A20.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -2468,6 +2476,7 @@ address,name,source,compiler,flags,data
 002620D0,func_002620D0,src/unsorted/func_002620D0.c,3.0.1b95,"-O3,p",
 002621A0,func_002621A0,src/unsorted/func_002621A0.c,3.0.1b95,"-O3,p",
 00262300,func_00262300,src/unsorted/func_00262300.c,3.0.1b95,"-O3,p -relax_pointers",
+00262370,func_00262370,src/unsorted/func_00262370.c,3.0.1b95,"-O4,p",
 00262420,func_00262420,src/unsorted/func_00262420.c,3.0.1b95,"-O3,p",
 002624F0,func_002624F0,src/unsorted/func_002624F0.c,3.0.1b95,"-O3,p",
 00262650,func_00262650,src/unsorted/func_00262650.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -2652,6 +2661,7 @@ address,name,source,compiler,flags,data
 002724B0,func_002724B0,src/unsorted/func_002724B0.c,3.0.1b95,"-O3,p",
 002724F0,func_002724F0,src/unsorted/func_002724F0.c,3.0.1b95,"-O3,p -relax_pointers",
 00272570,func_00272570,src/unsorted/func_00272570.c,3.0.1b95,"-O3,p",
+00272670,func_00272670,src/unsorted/func_00272670.c,3.0.1b95,"-O4,p",
 00272830,func_00272830,src/unsorted/func_00272830.c,3.0.1b95,"-O3,p",
 00272980,func_00272980,src/unsorted/func_00272980.c,3.0.1b95,"-O3,p",
 00272B40,func_00272B40,src/unsorted/func_00272B40.c,3.0.1b95,"-O3,p",
@@ -2675,7 +2685,7 @@ address,name,source,compiler,flags,data
 00274030,func_00274030,src/unsorted/func_00274030.c,3.0.1b95,"-O3,p -relax_pointers",
 00274120,func_00274120,src/unsorted/func_00274120.c,3.0.1b95,"-O3,p -relax_pointers",
 00274200,func_00274200,src/unsorted/func_00274200.c,3.0.1b95,"-O3,p -relax_pointers",
-002742B0,func_002742B0,src/unsorted/func_002742B0.c,3.0.1b95,"-O4,p",
+002742B0,func_002742B0,src/unsorted/func_00276D50.c,3.0.1b95,"-O4,p",
 00274490,func_00274490,src/unsorted/func_00274490.c,3.0.1b95,"-O3,p",
 00274850,func_00274850,src/unsorted/func_00274850.c,3.0.1b95,"-O4,p -relax_pointers",
 00274A50,func_00274A50,src/unsorted/func_00274A50.c,3.0.1b95,"-O4,p",5:0040BE20 6:0040BE30
@@ -2691,9 +2701,11 @@ address,name,source,compiler,flags,data
 00276850,func_00276850,src/unsorted/func_00276850.c,3.0.1b95,"-O3,p -relax_pointers",
 00276990,func_00276990,src/unsorted/func_00276990.c,3.0.1b95,"-O3,p",
 002769A0,func_002769A0,src/unsorted/func_002769A0.c,3.0.1b95,"-O4,p",
+00276D50,func_00276D50,src/unsorted/func_00276D50.c,3.0.1b95,"-O4,p",
 00276EA0,func_00276EA0,src/unsorted/func_00276EA0.c,3.0.1b95,"-O3,p",
 00276F60,func_00276F60,src/unsorted/func_00276F60.c,3.0.1b95,"-O3,p",
 00277050,func_00277050,src/unsorted/func_00277050.c,3.0.1b95,"-O4,p",
+002772C0,func_002772C0,src/unsorted/func_002772C0.c,3.0.1b95,"-O4,p",
 00277500,func_00277500,src/unsorted/func_00277500.c,3.0.1b95,"-O3,p",
 002775F0,func_002775F0,src/unsorted/func_002794E0.c,3.0.1b95,"-O4,p",
 002778B0,func_002778B0,src/unsorted/func_002794E0.c,3.0.1b95,"-O4,p",
@@ -2718,6 +2730,7 @@ address,name,source,compiler,flags,data
 0027B700,func_0027B700,src/unsorted/func_0027B700.c,3.0.1b95,"-O3,p",
 0027B7A0,func_0027B7A0,src/unsorted/func_0027B7A0.c,3.0.1b95,"-O4,p",
 0027B930,func_0027B930,src/unsorted/func_0027B930.c,3.0.1b95,"-O3,p -relax_pointers",
+0027BA20,func_0027BA20,src/unsorted/func_0027BA20.c,3.0.1b95,"-O4,p",
 0027BC80,func_0027BC80,src/unsorted/func_0027BC80.c,3.0.1b95,"-O3,p -relax_pointers",
 0027BF80,func_0027BF80,src/unsorted/func_0027BF80.c,3.0.1b95,"-O4,p",5:0040C190
 0027C5A0,func_0027C5A0,src/unsorted/func_0027C5A0.c,3.0.1b95,"-O3,p",
@@ -3288,6 +3301,7 @@ address,name,source,compiler,flags,data
 002AFE30,func_002AFE30,src/unsorted/func_002AFE30.c,3.0.1b95,"-O3,p -relax_pointers",
 002AFE70,func_002AFE70,src/unsorted/func_002AFE70.c,3.0.1b95,"-O3,p",
 002AFED0,func_002AFED0,src/unsorted/func_002AFED0.c,3.0.1b95,"-O3,p -relax_pointers",
+002AFF00,func_002AFF00,src/unsorted/func_002AFF00.c,3.0.1b95,"-O4,p",5:0040E440
 002B0120,func_002B0120,src/unsorted/func_002B0120.c,3.0.1b95,"-O3,p",
 002B0170,func_002B0170,src/unsorted/func_002B0170.c,3.0.1b95,"-O3,p -relax_pointers",
 002B01A0,func_002B01A0,src/unsorted/func_002B01A0.c,3.0.1b95,"-O3,p",5:0040D900 6:0040D8F0
@@ -3527,6 +3541,7 @@ address,name,source,compiler,flags,data
 002C0D50,func_002C0D50,src/unsorted/func_002C0D50.c,3.0.1b95,"-O3,p",
 002C0E50,func_002C0E50,src/unsorted/func_002C0E50.c,3.0.1b95,"-O3,p",
 002C1280,set_mode_runtime_word_0047010c_minus_one_and_clear_002C1280,src/game_mode_reset_helpers/set_mode_runtime_word_0047010c_minus_one_and_clear_002C1280.c,3.0.1b95,-O3,
+002C1290,func_002C1290,src/unsorted/func_002C1290.c,3.0.1b95,"-O4,p",
 002C1390,func_002C1390,src/unsorted/func_002C1390.c,3.0.1b95,"-O3,p -relax_pointers",
 002C1460,func_002C1460,src/unsorted/func_002C1460.c,3.0.1b95,"-O3,p",
 002C1500,func_002C1500,src/unsorted/func_002C1500.c,3.0.1b95,"-O3,p",5:0040F260
@@ -3711,6 +3726,7 @@ address,name,source,compiler,flags,data
 002D3820,func_002D3820,src/unsorted/func_002D3820.c,3.0.1b95,"-O3,p",
 002D38A0,func_002D38A0,src/unsorted/func_002D38A0.c,3.0.1b95,"-O3,p",
 002D3900,func_002D3900,src/unsorted/func_002D3900.c,3.0.1b95,"-O3,p",
+002D39F0,func_002D39F0,src/unsorted/func_002D39F0.c,3.0.1b95,"-O3,p -relax_pointers",
 002D40B0,func_002D40B0,src/unsorted/func_002D40B0.c,3.0.1b95,"-O3,p -relax_pointers",
 002D4240,func_002D4240,src/unsorted/func_002D4240.c,3.0.1b95,"-O3,p",
 002D42D0,func_002D42D0,src/unsorted/func_002D42D0.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -3865,6 +3881,7 @@ address,name,source,compiler,flags,data
 002DF070,func_002DF070,src/unsorted/func_002DF070.c,3.0.1b95,"-O3,p",
 002DF310,func_002DF310,src/unsorted/func_002DF310.c,3.0.1b95,"-O3,p -relax_pointers",
 002DF560,func_002DF560,src/unsorted/func_002DF560.c,3.0.1b95,"-O3,p",
+002DF700,func_002DF700,src/unsorted/func_002DF700.c,3.0.1b95,"-O4,p",5:0040FE40
 002DF940,func_002DF940,src/unsorted/func_002DF940.c,3.0.1b95,"-O3,p",
 002DFCD0,func_002DFCD0,src/unsorted/func_002DFCD0.c,3.0.1b95,"-O3,p",
 002DFE20,func_002DFE20,src/unsorted/func_002DFE20.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -4025,6 +4042,7 @@ address,name,source,compiler,flags,data
 002F04F0,func_002F04F0,src/unsorted/func_002F04F0.c,3.0.1b95,"-O3,p -relax_pointers",
 002F06D0,func_002F06D0,src/unsorted/func_002F06D0.c,3.0.1b95,"-O3,p",
 002F08C0,func_002F08C0,src/unsorted/func_002F08C0.c,3.0.1b95,"-O3,p",
+002F0960,func_002F0960,src/unsorted/func_002F0960.c,3.0.1b95,"-O4,p",5:004101F0 6:00410200 7:00410210
 002F0BA0,func_002F0BA0,src/unsorted/func_002F0BA0.c,3.0.1b95,"-O3,p",5:004101C0 6:004101D0 7:004101E0
 002F0DE0,func_002F0DE0,src/unsorted/func_002F0DE0.c,3.0.1b95,"-O3,p",5:00410190 6:004101A0 7:004101B0
 002F0F80,func_002F0F80,src/unsorted/func_002F0F80.c,3.0.1b95,"-O3,p",5:00410160 6:00410170 7:00410180
@@ -4060,11 +4078,13 @@ address,name,source,compiler,flags,data
 002F2780,func_002F2780,src/unsorted/func_002F2780.c,3.0.1b95,"-O3,p",
 002F2940,func_002F2940,src/unsorted/func_002F2940.c,3.0.1b95,"-O3,p -relax_pointers",
 002F2A70,func_002F2A70,src/unsorted/func_002F2A70.c,3.0.1b95,"-O3,p",
+002F2BA0,func_002F2BA0,src/unsorted/func_002F2BA0.c,3.0.1b95,"-O3,p",
 002F2CE0,func_002F2CE0,src/unsorted/func_002F2CE0.c,3.0.1b95,"-O3,p",
 002F2EC0,func_002F2EC0,src/unsorted/func_002F2EC0.c,3.0.1b95,"-O3,p",5:00410370
 002F3030,func_002F3030,src/unsorted/func_002F3030.c,3.0.1b95,"-O3,p",
 002F3080,func_002F3080,src/unsorted/func_002F3080.c,3.0.1b95,"-O3,p",
 002F30F0,func_002F30F0,src/unsorted/func_002F30F0.c,3.0.1b95,"-O3,p -relax_pointers",5:00426E70
+002F3170,func_002F3170,src/unsorted/func_002F3170.c,3.0.1b95,"-O4,p",5:00426E90
 002F3610,func_002F3610,src/unsorted/func_002F3610.c,3.0.1b95,"-O3,p -relax_pointers",
 002F3630,func_002F3630,src/unsorted/func_002F3630.c,3.0.1b95,"-O3,p",
 002F37D0,func_002F37D0,src/unsorted/func_002F37D0.c,3.0.1b95,"-O3,p",
@@ -4156,6 +4176,7 @@ address,name,source,compiler,flags,data
 002F88C0,func_002F88C0,src/unsorted/func_002F88C0.c,3.0.1b95,"-O3,p",
 002F8A10,func_002F8A10,src/unsorted/func_002F8A10.c,3.0.1b95,"-O3,p -relax_pointers",
 002F8B00,func_002F8B00,src/unsorted/func_002F8B00.c,3.0.1b95,"-O3,p",
+002F8CD0,func_002F8CD0,src/unsorted/func_002F8CD0.c,3.0.1b95,"-O3,p",
 002F8F40,func_002F8F40,src/unsorted/func_002F8F40.c,3.0.1b95,"-O3,p -relax_pointers",
 002F90E0,func_002F90E0,src/unsorted/func_002F90E0.c,3.0.1b95,"-O3,p",
 002F91C0,func_002F91C0,src/unsorted/func_002F91C0.c,3.0.1b95,"-O4,p -relax_pointers",
@@ -4276,7 +4297,7 @@ address,name,source,compiler,flags,data
 003077B0,func_003077B0,src/unsorted/func_003077B0.c,3.0.1b95,"-O3,p -relax_pointers",
 00307950,func_00307950,src/unsorted/func_00307950.c,3.0.1b95,"-O3,p",
 00307B40,func_00307B40,src/unsorted/func_00307B40.c,3.0.1b95,"-O3,p",5:00411E70
-00307C80,func_00307C80,src/unsorted/func_00307C80.c,3.0.1b95,"-O4,p",
+00307C80,func_00307C80,src/unsorted/func_00310810.c,3.0.1b95,"-O4,p",
 00308140,func_00308140,src/unsorted/func_00308140.c,3.0.1b95,"-O3,p",
 00308280,func_00308280,src/unsorted/func_00308280.c,3.0.1b95,"-O4,p",
 00308740,func_00308740,src/unsorted/func_00308740.c,3.0.1b95,"-O3,p",
@@ -4314,6 +4335,7 @@ address,name,source,compiler,flags,data
 003106B0,func_003106B0,src/unsorted/func_003106B0.c,3.0.1b95,"-O3,p",
 003106D0,func_003106D0,src/unsorted/func_003106D0.c,3.0.1b95,"-O3,p",
 003107B0,func_003107B0,src/unsorted/func_003107B0.c,3.0.1b95,"-O3,p -relax_pointers",
+00310810,func_00310810,src/unsorted/func_00310810.c,3.0.1b95,"-O4,p",
 00310990,func_00310990,src/unsorted/func_00310990.c,3.0.1b95,"-O3,p -relax_pointers",
 00310E40,func_00310E40,src/unsorted/func_00310E40.c,3.0.1b95,"-O3,p",
 00310F60,func_00310F60,src/unsorted/func_00310F60.c,3.0.1b95,"-O3,p",
@@ -4325,6 +4347,7 @@ address,name,source,compiler,flags,data
 00311410,func_00311410,src/unsorted/func_00311410.c,3.0.1b95,"-O3,p -relax_pointers",
 003115F0,func_003115F0,src/unsorted/func_003115F0.c,3.0.1b95,"-O3,p",
 003117C0,func_003117C0,src/unsorted/func_003117C0.c,3.0.1b95,"-O3,p -relax_pointers",
+003118A0,func_003118A0,src/unsorted/func_003118A0.c,3.0.1b95,"-O3,p",
 00311980,func_00311980,src/unsorted/func_00311980.c,3.0.1b95,"-O3,p",
 00311A20,func_00311A20,src/unsorted/func_00311A20.c,3.0.1b95,"-O3,p -relax_pointers",
 00311B30,func_00311B30,src/unsorted/func_00311B30.c,3.0.1b95,"-O3,p",

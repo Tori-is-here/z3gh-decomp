@@ -189,6 +189,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
     needs = set()
     for at, n, value, _, kind, section in list(obj.symbols()):
         index = (at - obj.table[4]) // 16
+        if section == own and kind == 2 and n == name and not obj.data[at + 12] >> 4:
+            needs.add(n)  # static here, but other files call it as well
         if section in placed:
             struct.pack_into("<I", obj.data, at + 4, placed[section] + value)
             struct.pack_into("<H", obj.data, at + 14, 0xFFF1)  # an absolute address
