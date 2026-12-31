@@ -4160,7 +4160,7 @@ address,size,name,code,status
 001AC160,580,func_001AC160,game,matched
 001AC3B0,332,prepare_character_input_mapping_cache,game,matched
 001AC500,152,count_matching_character_mask_entries,game,matched
-001AC5A0,1120,func_001AC5A0,game,original
+001AC5A0,1120,func_001AC5A0,game,matched
 001ACA00,356,query_character_script_input_mask,game,matched
 001ACB70,3368,func_001ACB70,game,original
 001AD8A0,20,func_001AD8A0,game,matched
@@ -4422,7 +4422,7 @@ address,size,name,code,status
 001C71F0,160,update_character_render_scene,game,matched
 001C7290,940,func_001C7290,game,matched
 001C7640,248,run_character_pre_execution_task,game,matched
-001C7740,2476,func_001C7740,game,original
+001C7740,2476,func_001C7740,game,matched
 001C80F0,612,reconcile_character_slot_pair_codes,game,matched
 001C8360,460,prepare_character_slot_resource_records,game,matched
 001C8530,628,func_001C8530,game,matched
@@ -4796,7 +4796,7 @@ address,size,name,code,status
 001DCCB0,176,is_character_pair_motion_action_ready,game,matched
 001DCD60,208,is_selected_character_pair_value_below_bounds,game,matched
 001DCE30,668,select_character_pair_motion_response,game,matched
-001DD0D0,1772,func_001DD0D0,game,original
+001DD0D0,1772,func_001DD0D0,game,matched
 001DD7C0,16,func_001DD7C0,game,matched
 001DD7D0,264,func_001DD7D0,game,matched
 001DD8E0,12,func_001DD8E0,game,matched
@@ -5760,12 +5760,12 @@ address,size,name,code,status
 00232AC0,320,parse_resource_decimal_float,game,matched
 00232C00,272,process_resource_tree_character_fields,game,matched
 00232D10,432,evaluate_resource_action_limits,game,matched
-00232EC0,2436,func_00232EC0,game,original
+00232EC0,2436,func_00232EC0,game,matched
 00233850,300,try_enter_character_resource_action_mode_6,game,matched
 00233980,652,update_character_resource_action_mode,game,matched
-00233C10,1948,advance_character_resource_action_script,game,original
+00233C10,1948,advance_character_resource_action_script,game,matched
 002343B0,5316,func_002343B0,game,original
-00235880,1832,evaluate_character_animation_rule_script,game,original
+00235880,1832,evaluate_character_animation_rule_script,game,matched
 00235FB0,6196,select_character_render_fallback_action,game,original
 002377F0,664,evaluate_character_script_input_range,game,matched
 00237A90,548,select_character_script_input_mask,game,matched
@@ -6421,7 +6421,7 @@ address,size,name,code,status
 0026DEA0,288,func_0026DEA0,game,matched
 0026DFC0,36,func_0026DFC0,game,matched
 0026DFF0,36,func_0026DFF0,game,matched
-0026E020,1828,func_0026E020,game,original
+0026E020,1828,func_0026E020,game,matched
 0026E750,1220,func_0026E750,game,matched
 0026EC20,872,func_0026EC20,game,matched
 0026EF90,240,func_0026EF90,game,matched
@@ -6554,7 +6554,7 @@ address,size,name,code,status
 0027DCF0,960,func_0027DCF0,game,matched
 0027E0B0,164,func_0027E0B0,game,matched
 0027E160,84,func_0027E160,game,matched
-0027E1C0,2192,func_0027E1C0,game,original
+0027E1C0,2192,func_0027E1C0,game,matched
 0027EA50,84,func_0027EA50,game,matched
 0027EAB0,96,func_0027EAB0,game,matched
 0027EB10,304,func_0027EB10,game,matched
@@ -6705,7 +6705,7 @@ address,size,name,code,status
 0028D530,416,func_0028D530,game,matched
 0028D6D0,172,func_0028D6D0,game,matched
 0028D780,1092,func_0028D780,game,matched
-0028DBD0,980,func_0028DBD0,game,original
+0028DBD0,980,func_0028DBD0,game,matched
 0028DFB0,324,func_0028DFB0,game,matched
 0028E100,304,func_0028E100,game,matched
 0028E230,252,func_0028E230,game,matched
@@ -6819,7 +6819,7 @@ address,size,name,code,status
 0029A280,2584,func_0029A280,game,original
 0029ACA0,140,update_hyper_control_transition_timer_and_gate,game,matched
 0029AD30,176,advance_hyper_control_task_when_ready,game,matched
-0029ADE0,2180,run_scene_hyper_control_controller,game,original
+0029ADE0,2180,run_scene_hyper_control_controller,game,matched
 0029B670,180,begin_hyper_control_setup_after_ready,game,matched
 0029B730,10432,func_0029B730,game,original
 0029DFF0,1192,func_0029DFF0,game,matched
@@ -7372,7 +7372,7 @@ address,size,name,code,status
 002C09A0,936,func_002C09A0,game,matched
 002C0D50,248,func_002C0D50,game,matched
 002C0E50,248,func_002C0E50,game,matched
-002C0F50,808,func_002C0F50,game,original
+002C0F50,808,func_002C0F50,game,matched
 002C1280,16,set_mode_runtime_word_0047010c_minus_one_and_clear_002C1280,game,matched
 002C1290,256,func_002C1290,game,matched
 002C1390,200,func_002C1390,game,matched
