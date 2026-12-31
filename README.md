@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 4,158 / 4,760 (87.35%) | 994,828 / 1,667,488 (59.66%) |
+| game | 4,208 / 4,760 (88.40%) | 1,024,704 / 1,667,488 (61.45%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 4,158 / 8,434 (49.30%) | 994,828 / 2,199,616 (45.22%) |
+| all | 4,208 / 8,434 (49.89%) | 1,024,704 / 2,199,616 (46.58%) |
 <!-- /progress -->
 
 ## Building
