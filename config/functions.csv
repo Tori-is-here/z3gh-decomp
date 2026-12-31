@@ -4390,7 +4390,7 @@ address,size,name,code,status
 001C0A90,1548,func_001C0A90,game,matched
 001C10A0,900,func_001C10A0,game,matched
 001C1430,2276,func_001C1430,game,matched
-001C1D20,5760,func_001C1D20,game,original
+001C1D20,5760,func_001C1D20,game,matched
 001C33A0,328,has_adjacent_one_zero_one_descriptor_pattern,game,matched
 001C34F0,344,has_adjacent_minus_one_zero_minus_one_descriptor_pattern,game,matched
 001C3650,440,update_character_animation_descriptor_latch,game,matched
@@ -8018,7 +8018,7 @@ address,size,name,code,status
 002F7040,284,func_002F7040,game,matched
 002F7160,308,func_002F7160,game,matched
 002F72A0,440,func_002F72A0,game,matched
-002F7460,3408,func_002F7460,game,original
+002F7460,3408,func_002F7460,game,matched
 002F81B0,568,func_002F81B0,game,matched
 002F83F0,608,func_002F83F0,game,matched
 002F8650,192,func_002F8650,game,matched
@@ -8109,13 +8109,13 @@ address,size,name,code,status
 00300520,124,func_00300520,game,matched
 003005A0,360,func_003005A0,game,matched
 00300710,200,func_00300710,game,original
-003007E0,3852,func_003007E0,game,original
+003007E0,3852,func_003007E0,game,matched
 003016F0,820,func_003016F0,game,matched
 00301A30,976,func_00301A30,game,matched
 00301E00,80,func_00301E00,game,matched
 00301E50,1012,func_00301E50,game,matched
 00302250,820,func_00302250,game,matched
-00302590,3348,func_00302590,game,original
+00302590,3348,func_00302590,game,matched
 003032B0,340,func_003032B0,game,matched
 00303410,304,func_00303410,game,matched
 00303540,312,func_00303540,game,matched
@@ -8138,7 +8138,7 @@ address,size,name,code,status
 00304660,276,func_00304660,game,matched
 00304780,332,func_00304780,game,matched
 003048D0,192,func_003048D0,game,matched
-00304990,4608,func_00304990,game,original
+00304990,4608,func_00304990,game,matched
 00305B90,308,func_00305B90,game,original
 00305CD0,920,func_00305CD0,game,matched
 00306070,356,func_00306070,game,matched
@@ -8190,7 +8190,7 @@ address,size,name,code,status
 0030CC20,388,func_0030CC20,game,matched
 0030CDB0,2820,func_0030CDB0,game,matched
 0030D8C0,6256,func_0030D8C0,game,original
-0030F130,4212,func_0030F130,game,original
+0030F130,4212,func_0030F130,game,matched
 003101B0,920,func_003101B0,game,matched
 00310550,200,func_00310550,game,matched
 00310620,140,func_00310620,game,matched
