@@ -376,6 +376,7 @@ try_dispatch_character_transition_action = 0x001C4DA0; // type:func
 process_character_motion_event_actions = 0x001C5090; // type:func
 process_character_motion_event_response = 0x001C52D0; // type:func
 find_character_motion_event_proximity = 0x001C5740; // type:func
+apply_character_motion_contact_displacement = 0x001C58B0; // type:func
 update_character_render_slot_passes = 0x001C63F0; // type:func
 prepare_character_render_contexts = 0x001C6690; // type:func
 dispatch_character_state_record_operation = 0x001C6BB0; // type:func

@@ -81,6 +81,32 @@ static inline void vu_translate(void *a)
     }
 }
 
+/* Adds one number to each part of the vector in memory. */
+static inline void vu_offset(void *vector, float x, float y, float z, float w)
+{
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned int d;
+
+    asm volatile {
+        mfc1 a, x
+        mfc1 b, y
+        mfc1 c, z
+        mfc1 d, w
+        lqc2 vf5, 0(vector)
+        qmtc2 a, vf1
+        qmtc2 b, vf2
+        qmtc2 c, vf3
+        qmtc2 d, vf4
+        vaddx.x vf5, vf5, vf1x
+        vaddx.y vf5, vf5, vf2x
+        vaddx.z vf5, vf5, vf3x
+        vaddx.w vf5, vf5, vf4x
+        sqc2 vf5, 0(vector)
+    }
+}
+
 static inline void vu_transform_point(void *dst, void *a)
 {
     asm volatile {
