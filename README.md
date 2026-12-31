@@ -10,9 +10,9 @@ No game files are in this repository. You need your own copy of the game.
 <!-- progress -->
 | Code | Functions matched | Bytes matched |
 |---|---|---|
-| game | 3,957 / 4,760 (83.13%) | 908,844 / 1,667,488 (54.50%) |
+| game | 3,975 / 4,760 (83.50%) | 922,760 / 1,667,488 (55.33%) |
 | library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 3,957 / 8,434 (46.91%) | 908,844 / 2,199,616 (41.31%) |
+| all | 3,975 / 8,434 (47.13%) | 922,760 / 2,199,616 (41.95%) |
 <!-- /progress -->
 
 ## Building
@@ -102,6 +102,10 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 - A conversion counts as a copy, even between `s32` and `u32` or from a structure pointer to `void *`, and it
   changes which registers are picked. When only registers differ, try a `void *` parameter in an inlined
   function, or an unsigned term in a comparison, as in `src/unsorted/func_00308740.c`.
+- A test for zero is laid out by type. For a pointer the guarded code stays in line, for an integer it often
+  moves out of line, so a wrong layout can mean that the value is really a pointer, as in
+  `src/unsorted/update_character_resource_component_bindings.c`. For a float, `if (x)` and `if (x != 0.0f)`
+  also differ in both layout and operand order.
 - The edges between game and library code are inferred from how functions save registers.
 - Function boundaries come from splat. A few may still be two functions joined together.
 
