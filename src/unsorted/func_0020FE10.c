@@ -1,0 +1,82 @@
+#include "m2c_prelude.h"
+#include "vu_inline.h"
+typedef struct Trail { u8 unknown_0000[0x40]; f32 matrix[4][4]; u8 unknown_0080[0x20B0]; f32 scale; u8 unknown_2134[0xC]; } Trail;
+typedef struct Data { u8 unknown_0000[0x89B5]; s8 state; } Data;
+typedef struct Resource { u8 unknown_00[0x60]; f32 width; f32 height; } Resource;
+extern Trail D_0051E750[];
+extern Data *g_render_data_base;
+extern Resource *D_004279D0;
+extern void push_vu_register_state(void *);
+extern void pop_vu_register_states(s32);
+extern void transform_vectors_with_vu_matrix(void *);
+extern void scale_active_vu_matrix_xyz_from_scalars(f32, f32, f32);
+extern void func_00135140(s32, s32, s32, s32, s64, s32);
+extern void func_001369C0(const void *, const void *);
+extern void flush_render_packet_batch(void);
+extern int enqueue_dma_transfer(u32, u32, u32, u32, u32, u64, u32, u32);
+void func_0020FE10(s32 index)
+{
+    Resource *resource = D_004279D0;
+    Trail *trail = &D_0051E750[index];
+    f32 position[4];
+    f32 texture[4];
+    f32 width;
+    f32 height;
+    f32 border;
+
+    if (g_render_data_base->state == 1)
+        return;
+    push_vu_register_state(0);
+    transform_vectors_with_vu_matrix(trail->matrix);
+    scale_active_vu_matrix_xyz_from_scalars(trail->scale, trail->scale, trail->scale);
+    func_00135140(1, 0x404, 0, -1, 0, 5);
+    width = 1.1f * resource->width;
+    height = 1.1f * resource->height;
+    border = (height - resource->height) / 2.0f;
+    position[0] = -width / 2.0f;
+    position[1] = height;
+    position[2] = 0.0f;
+    position[3] = 1.0f;
+    texture[0] = 0.0f;
+    texture[1] = 0.0f;
+    texture[2] = 1.0f;
+    texture[3] = 1.0f;
+    func_001369C0(position, texture);
+    position[1] -= height;
+    texture[1] = 1.0f;
+    func_001369C0(position, texture);
+    position[0] += width;
+    position[1] += height;
+    texture[0] = 1.0f;
+    texture[1] = 0.0f;
+    func_001369C0(position, texture);
+    position[1] -= height;
+    texture[1] = 1.0f;
+    func_001369C0(position, texture);
+    flush_render_packet_batch();
+    enqueue_dma_transfer(0, 1, 1, 0, 0, (u64)(u32)resource & 0xFFFFFFF, 6, 0);
+    func_00135140(1, 0x424, 0, -1, 0, 5);
+    vu_clear(position);
+    position[0] = 0.5f * -resource->width;
+    position[1] = resource->height + border;
+    position[2] = 0.01f;
+    position[3] = 1.0f;
+    texture[0] = 0.0f;
+    texture[1] = 0.0f;
+    texture[2] = 1.0f;
+    texture[3] = 1.0f;
+    func_001369C0(position, texture);
+    position[1] -= resource->height;
+    texture[1] = 1.0f;
+    func_001369C0(position, texture);
+    position[0] += resource->width;
+    position[1] += resource->height;
+    texture[0] = 1.0f;
+    texture[1] = 0.0f;
+    func_001369C0(position, texture);
+    position[1] -= resource->height;
+    texture[1] = 1.0f;
+    func_001369C0(position, texture);
+    flush_render_packet_batch();
+    pop_vu_register_states(1);
+}
