@@ -4173,7 +4173,7 @@ address,size,name,code,status
 001AE020,244,func_001AE020,game,matched
 001AE120,204,func_001AE120,game,matched
 001AE1F0,128,func_001AE1F0,game,matched
-001AE270,564,func_001AE270,game,original
+001AE270,564,func_001AE270,game,matched
 001AE4B0,336,func_001AE4B0,game,matched
 001AE600,484,func_001AE600,game,matched
 001AE7F0,232,func_001AE7F0,game,matched
@@ -4860,7 +4860,7 @@ address,size,name,code,status
 001E3EC0,48,advance_character_frame_state_with_unit_scale,game,matched
 001E3EF0,240,reset_character_animation_action_state,game,matched
 001E3FE0,80,refresh_character_animation_binding_if_ready,game,matched
-001E4030,792,update_character_pair_blend_state,game,original
+001E4030,792,update_character_pair_blend_state,game,matched
 001E4350,20,set_character_pair_motion_scale_to_one,game,matched
 001E4370,8,get_character_state_flag_2012,game,matched
 001E4380,32,round_character_state_value_and_set_flag_2012,game,matched
@@ -5169,7 +5169,7 @@ address,size,name,code,status
 001FABB0,300,register_ground_callback_record_for_index,game,matched
 001FACE0,404,register_ground_callback_records_for_active_context,game,matched
 001FAE80,64,dispatch_scene_effect_callback_for_current_row,game,matched
-001FAEC0,1176,initialize_scene_effect_callback_records_for_current_row,game,original
+001FAEC0,1176,func_001FAEC0,game,matched
 001FB360,816,initialize_planet_element_record,game,matched
 001FB690,656,link_planet_record_members,game,matched
 001FB920,216,initialize_planet_collection_record,game,matched
@@ -5770,7 +5770,7 @@ address,size,name,code,status
 002377F0,664,evaluate_character_script_input_range,game,matched
 00237A90,548,select_character_script_input_mask,game,matched
 00237CC0,224,evaluate_character_script_input_roll,game,matched
-00237DA0,3404,update_character_animation_controller_state,game,original
+00237DA0,3404,update_character_animation_controller_state,game,matched
 00238AF0,96,is_character_animation_action_eligible,game,matched
 00238B50,168,should_roll_character_animation_probability,game,matched
 00238C00,308,roll_character_animation_response_variant,game,matched
@@ -6741,7 +6741,7 @@ address,size,name,code,status
 00292280,192,func_00292280,game,matched
 00292340,204,func_00292340,game,matched
 00292410,224,func_00292410,game,matched
-002924F0,764,func_002924F0,game,original
+002924F0,764,func_002924F0,game,matched
 002927F0,196,func_002927F0,game,matched
 002928C0,432,func_002928C0,game,matched
 00292A70,8,func_00292A70,game,matched
@@ -7430,7 +7430,7 @@ address,size,name,code,status
 002C6F00,256,func_002C6F00,game,matched
 002C7000,724,func_002C7000,game,matched
 002C72E0,148,func_002C72E0,game,matched
-002C7380,356,func_002C7380,game,original
+002C7380,356,func_002C7380,game,matched
 002C74F0,112,func_002C74F0,game,matched
 002C7560,656,func_002C7560,game,matched
 002C77F0,296,func_002C77F0,game,matched
@@ -7716,7 +7716,7 @@ address,size,name,code,status
 002DE2A0,932,func_002DE2A0,game,matched
 002DE650,408,func_002DE650,game,matched
 002DE7F0,308,func_002DE7F0,game,matched
-002DE930,472,func_002DE930,game,original
+002DE930,472,func_002DE930,game,matched
 002DEB10,556,func_002DEB10,game,matched
 002DED40,164,func_002DED40,game,matched
 002DEDF0,164,func_002DEDF0,game,matched
@@ -8139,7 +8139,7 @@ address,size,name,code,status
 00304780,332,func_00304780,game,matched
 003048D0,192,func_003048D0,game,matched
 00304990,4608,func_00304990,game,matched
-00305B90,308,func_00305B90,game,original
+00305B90,308,func_00305B90,game,matched
 00305CD0,920,func_00305CD0,game,matched
 00306070,356,func_00306070,game,matched
 003061E0,840,func_003061E0,game,matched
@@ -8200,7 +8200,7 @@ address,size,name,code,status
 00310810,372,func_00310810,game,matched
 00310990,224,func_00310990,game,matched
 00310A70,584,func_00310A70,game,matched
-00310CC0,372,func_00310CC0,game,original
+00310CC0,372,func_00310CC0,game,matched
 00310E40,288,func_00310E40,game,matched
 00310F60,412,func_00310F60,game,matched
 00311100,224,func_00311100,game,matched
