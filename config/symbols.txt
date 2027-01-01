@@ -1563,6 +1563,7 @@ scePadSetMainMode = 0x00117308; // type:func
 scePadSetActAlign = 0x00117480; // type:func
 scePadGetPortMax = 0x001178A0; // type:func
 scePadGetModVersion = 0x00117970; // type:func
+func_00118220 = 0x00118220; // type:func
 __sfp = 0x001239D8; // type:func
 fread = 0x00123BA0; // type:func
 _fstat_r = 0x00124128; // type:func
