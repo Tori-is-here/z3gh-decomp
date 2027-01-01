@@ -277,10 +277,14 @@ def replace_functions(units: list[dict], script: str) -> str:
             if unit:
                 following = starts[i + 1] if i + 1 < len(starts) else None
                 align = 8 if unit["compiler"] in EE_GCC else 16
-                if following and following != start + unit["size"] + align - 1 & -align:
+                end = start + unit["size"]
+                new_file = following == end + 63 & -64  # the next source file starts at a multiple of 64
+                if following and not new_file and following != end + align - 1 & -align:
                     sys.exit(f"{unit['source']}: {unit['name']} is {unit['size']} bytes, but the next function "
                              f"is at 0x{following:08X}")
                 order.append(f"{unit['file'].relative_to(ROOT)}(.text.{start:08X});")
+                if new_file:
+                    order.append(". = ALIGN(64);")
                 cut = True
                 continue
             if cut:
