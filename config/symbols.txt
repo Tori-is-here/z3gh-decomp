@@ -1423,6 +1423,7 @@ dpmul = 0x00121950; // type:func
 dpdiv = 0x00121BD8; // type:func
 dpcmp = 0x00121E38; // type:func
 litodp = 0x00121E88; // type:func
+dptoli = 0x00121F40; // type:func
 dptofp = 0x00122010; // type:func
 dptoul = 0x00122068; // type:func
 _calloc_r = 0x00122180; // type:func
