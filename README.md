@@ -11,8 +11,8 @@ No game files are in this repository. You need your own copy of the game.
 | Code | Functions matched | Bytes matched |
 |---|---|---|
 | game | 4,696 / 4,767 (98.51%) | 1,627,796 / 1,667,440 (97.62%) |
-| library | 3,091 / 3,674 (84.13%) | 328,880 / 532,128 (61.80%) |
-| all | 7,787 / 8,441 (92.25%) | 1,956,676 / 2,199,568 (88.95%) |
+| library | 3,121 / 3,674 (84.94%) | 347,612 / 532,128 (65.32%) |
+| all | 7,817 / 8,441 (92.60%) | 1,975,408 / 2,199,568 (89.80%) |
 <!-- /progress -->
 
 ## Building
@@ -53,6 +53,7 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 | Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722), except `initialize_runtime` (0x0014EEF0): 3.0.1b95 at `-O2,p` | Metrowerks 3.0b52 (030722) |
 | Compiler for Sony's SDK libraries | ee-gcc 2.9-991111-01, `-O2 -G0` | the same |
 | Compiler for newlib and the CRI middleware | ee-gcc 2.96 (001003-1), `-O2 -G0` | the same |
+| Assembler for some library objects | the one of the other ee-gcc version (`2.96+as-2.9-991111-01` in `config/units.csv`: compiled by 2.96, assembled by 2.9); only 2.96's fills empty delay slots | not checked here |
 
 - The library functions in `src/library` are the same in both releases, apart from their addresses, wherever they
   have been compared. They are compiled and assembled with Sony's own tools and start at multiples of 8.

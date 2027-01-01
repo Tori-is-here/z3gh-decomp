@@ -3,7 +3,7 @@
 #include "common.h"
 
 typedef int (*PutFn_BE70)(void *, int *, int);
-int func_00121058(double);
+int __fixunsdfdi(double);
 int ftoi(long);
 int func_0010CE08(PutFn_BE70, void *, int *, const char *, ...);
 extern char D_00414A60[];
@@ -34,7 +34,7 @@ int func_0010BE70(PutFn_BE70 put, void *arg, int *w, double value)
             exponent++;
         }
     }
-    digits = ftoi(func_00121058(value * 1000000.0));
+    digits = ftoi(__fixunsdfdi(value * 1000000.0));
     total += func_0010CE08(put, arg, w, D_00414A60, digits);
     if (exponent >= 0) {
         total += func_0010CE08(put, arg, w, D_00414A68, exponent);

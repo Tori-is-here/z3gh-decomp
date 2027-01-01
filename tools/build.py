@@ -97,14 +97,15 @@ def cached(out: Path, inputs: list[str], *command) -> None:
 
 
 def compile_c(source: Path, out: Path, compiler: str, flags: list[str], headers: str) -> None:
+    compiler, _, assembler = compiler.partition("+as-")  # "2.96+as-2.9-991111-01": the other version's assembler
     if compiler in EE_GCC:
         tools = TOOLS / f"ee-gcc-{compiler}"
         assembly = out.with_suffix(".s")
         cached(assembly, [source.read_text(), headers], tools / "bin/ee-gcc",
                f"-B{tools}/lib/gcc-lib/ee/{EE_GCC[compiler]}/", *flags, "-nostdinc", "-Iinclude", "-S",
                "-o", assembly.relative_to(ROOT), source.relative_to(ROOT))
-        cached(out, [assembly.read_text()], tools / "ee/bin/as", "-EL", "-G0", "-o", out.relative_to(ROOT),
-               assembly.relative_to(ROOT))
+        cached(out, [assembly.read_text()], TOOLS / f"ee-gcc-{assembler or compiler}" / "ee/bin/as", "-EL", "-G0",
+               "-o", out.relative_to(ROOT), assembly.relative_to(ROOT))
         return
     cached(out, [source.read_text(), headers], TOOLS / "wibo", TOOLS / COMPILERS[compiler] / "mwccps2.exe",
            "-c", *flags, *INCLUDES, "-o", out.relative_to(ROOT), source.relative_to(ROOT))
@@ -182,8 +183,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
 
     placed = {int(k): int(v, 16) for k, v in (p.split(":") for p in unit["data"].split())}
     for index, address in placed.items():
-        _, kind, _, _, offset, length, *_ = obj.sections[index]
-        if kind != 1:
+        _, kind, flags, _, offset, length, *_ = obj.sections[index]
+        if kind != 1 or flags & 4:  # no bytes, or another function of this file, which has a unit of its own
             continue
         skip = {}
         for s in obj.sections:
@@ -218,6 +219,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
             struct.pack_into("<H", obj.data, at + 14, 0xFFF1)  # an absolute address
             if kind == 3:  # the linker would ignore the value of a section symbol
                 obj.data[at + 12] &= 0xF0
+            elif obj.sections[section][2] & 4:  # another function of this file: its own unit defines the name
+                obj.data[at + 12] &= 15
         elif index in used and section == 0:
             needs.add(n)
         elif index in used and section != own and kind == 2 and obj.data[at + 12] >> 4 and known_address(n):
@@ -276,7 +279,7 @@ def replace_functions(units: list[dict], script: str) -> str:
             unit = left.pop(start, None)
             if unit:
                 following = starts[i + 1] if i + 1 < len(starts) else None
-                align = 8 if unit["compiler"] in EE_GCC else 16
+                align = 8 if unit["compiler"].partition("+as-")[0] in EE_GCC else 16
                 end = start + unit["size"]
                 new_file = following == end + 63 & -64  # the next source file starts at a multiple of 64
                 if following and not new_file and following != end + align - 1 & -align:
@@ -336,7 +339,7 @@ def main() -> int:
             old.unlink()
         run(sys.executable, "-m", "splat", "split", "config/splat.yaml")
 
-    headers = "\0".join(p.name + p.read_text() for p in sorted((ROOT / "include").rglob("*.h")))
+    headers = "\0".join(p.name + p.read_text() for d in ("include", "src") for p in sorted((ROOT / d).rglob("*.h")))
     with (ROOT / "config/units.csv").open(newline="") as f:
         units = list(csv.DictReader(f))
     if len({u["address"] for u in units}) != len(units):
