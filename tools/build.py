@@ -195,6 +195,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
                     target = struct.unpack_from("<IIIBBH", obj.data, obj.table[4] + 16 * (info >> 8))
                     if target[5] == own:
                         base = int(unit["address"], 16) + target[1]
+                    elif target[5] in placed:  # a table of strings that are in this file as well
+                        base = placed[target[5]] + target[1]
                     else:  # a pointer to something that this file only declares
                         base = None if target[5] else known_address(obj.text(obj.strings + target[0]))
                     if info & 255 != 2 or base is None:
