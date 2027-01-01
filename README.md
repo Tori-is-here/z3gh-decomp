@@ -11,8 +11,8 @@ No game files are in this repository. You need your own copy of the game.
 | Code | Functions matched | Bytes matched |
 |---|---|---|
 | game | 4,696 / 4,767 (98.51%) | 1,627,796 / 1,667,440 (97.62%) |
-| library | 1,487 / 3,674 (40.47%) | 145,188 / 532,128 (27.28%) |
-| all | 6,183 / 8,441 (73.24%) | 1,772,984 / 2,199,568 (80.60%) |
+| library | 1,896 / 3,674 (51.60%) | 165,008 / 532,128 (31.00%) |
+| all | 6,592 / 8,441 (78.09%) | 1,792,804 / 2,199,568 (81.50%) |
 <!-- /progress -->
 
 ## Building
@@ -139,7 +139,8 @@ close, were written here from the assembly: `src/main.c`, `src/game/unk_1A6690.c
 
 The library code in `src/library` was adapted from
 [manumastro/Budokai3Decomp](https://github.com/manumastro/Budokai3Decomp) (commit `9fc7233`), which wrote part of it and
-took the rest from other decompilations. Each file names its origin. Only code under permissive licences (MIT, CC0,
+took the rest from other decompilations. Each such file names its origin; files in `src/library` without a credit were
+written here from the assembly, with first drafts by [m2c](https://github.com/matt-kempster/m2c). Only code under permissive licences (MIT, CC0,
 newlib's BSD-style notices) was used: functions from sources under the AGPL or GPL, or without a licence, were left out.
 Those projects' notices and the licences they list are in [LICENSES](LICENSES).
 
