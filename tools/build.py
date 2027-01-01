@@ -31,6 +31,8 @@ TOOLS = ROOT / "toolchain"
 BINUTILS = TOOLS / "binutils/mips-ps2-decompals-"
 COMPILER = "3.0.1b95"  # for whole files; units name their own
 COMPILERS = {"3.0.1b95": "mwcps2-3.0.1b95-040309", "3.0b52": "mwcps2-3.0b52-030722"}
+# Sony's compiler, for the libraries: the folder inside toolchain/ee-gcc-<version> that holds cc1.
+EE_GCC = {"2.9-991111-01": "2.9-ee-991111-01", "2.96": "2.96-ee-001003-1"}
 CFLAGS = ["-O3,p"]
 INCLUDES = ["-nostdinc", "-I-", "-i", "include", "-cwd", "include"]
 ASFLAGS = ["-EL", "-march=r5900", "-mabi=eabi", "-G0", "-no-pad-sections", "-Ibuild/include"]
@@ -95,13 +97,32 @@ def cached(out: Path, inputs: list[str], *command) -> None:
 
 
 def compile_c(source: Path, out: Path, compiler: str, flags: list[str], headers: str) -> None:
+    if compiler in EE_GCC:
+        tools = TOOLS / f"ee-gcc-{compiler}"
+        assembly = out.with_suffix(".s")
+        cached(assembly, [source.read_text(), headers], tools / "bin/ee-gcc",
+               f"-B{tools}/lib/gcc-lib/ee/{EE_GCC[compiler]}/", *flags, "-nostdinc", "-Iinclude", "-S",
+               "-o", assembly.relative_to(ROOT), source.relative_to(ROOT))
+        cached(out, [assembly.read_text()], tools / "ee/bin/as", "-EL", "-G0", "-o", out.relative_to(ROOT),
+               assembly.relative_to(ROOT))
+        return
     cached(out, [source.read_text(), headers], TOOLS / "wibo", TOOLS / COMPILERS[compiler] / "mwccps2.exe",
            "-c", *flags, *INCLUDES, "-o", out.relative_to(ROOT), source.relative_to(ROOT))
+
+
+def alignment(address: int) -> int:
+    """Metrowerks functions start at multiples of 16, library functions at multiples of 8."""
+    return 16 if address % 16 == 0 else 8
 
 
 def assemble(source: Path, out: Path) -> None:
     macros = "".join(p.read_text() for p in sorted((BUILD / "include").glob("*.inc")))
     cached(out, [source.read_text(), macros], f"{BINUTILS}as", *ASFLAGS, "-o", out, source)
+    obj = Object(out.read_bytes())
+    for header, s in zip(obj.headers, obj.sections):
+        if match := re.fullmatch(r"\.text(?:\.([0-9A-F]{8}))?", obj.text(obj.names + s[0])):
+            struct.pack_into("<I", obj.data, header + 32, alignment(int(match[1] or "0", 16)))
+    out.write_bytes(obj.data)
 
 
 def build_object(source: Path, headers: str) -> None:
@@ -110,7 +131,8 @@ def build_object(source: Path, headers: str) -> None:
         compile_c(source, out, COMPILER, CFLAGS, headers)
         return
     out.parent.mkdir(parents=True, exist_ok=True)
-    run(f"{BINUTILS}objcopy", "-I", "binary", "-O", "elf32-littlemips", "-B", "mips:5900", source, out)
+    run(f"{BINUTILS}objcopy", "-I", "binary", "-O", "elf32-littlemips", "-B", "mips:5900",
+        "--set-section-alignment", ".data=16", source, out)
 
 
 class Object:
@@ -194,6 +216,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
         if section in placed:
             struct.pack_into("<I", obj.data, at + 4, placed[section] + value)
             struct.pack_into("<H", obj.data, at + 14, 0xFFF1)  # an absolute address
+            if kind == 3:  # the linker would ignore the value of a section symbol
+                obj.data[at + 12] &= 0xF0
         elif index in used and section == 0:
             needs.add(n)
         elif index in used and section != own and kind == 2 and obj.data[at + 12] >> 4 and known_address(n):
@@ -210,7 +234,12 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
             sys.exit(f"{source}: {name} uses {n}, which has no address in config/units.csv")
         elif section not in (0, own) and section < 0xFF00 and kind != 3:
             obj.data[at + 12] &= 15  # another function or its data: keep the name out of the link
-    comment = next(s[0] for s in obj.sections if obj.text(obj.names + s[0]) == ".comment")
+    # A section name of its own, in a copy of the name table at the end of the file.
+    table = struct.unpack_from("<H", obj.data, 50)[0]
+    start, length = obj.sections[table][4:6]
+    names = obj.data[start:start + length] + f".text.{unit['address']}".encode() + b"\0"
+    comment = len(names)
+    names += b".comment\0"
     for index, (header, s) in enumerate(zip(obj.headers, obj.sections)):
         if index != own and s[2] & 2:
             struct.pack_into("<I", obj.data, header, comment)  # discarded by the linker script
@@ -220,11 +249,8 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
     alone = any(i & 255 == 7 and not obj.data[obj.table[4] + 16 * (i >> 8) + 12] >> 4 for i in infos)
     unit["file"] = unit["linked"] if alone else BUILD / "obj/units.o"
 
-    # A section name of its own, in a copy of the name table at the end of the file.
-    table = struct.unpack_from("<H", obj.data, 50)[0]
-    start, length = obj.sections[table][4:6]
-    names = obj.data[start:start + length] + f".text.{unit['address']}".encode() + b"\0"
     struct.pack_into("<I", obj.data, obj.headers[own], length)
+    struct.pack_into("<I", obj.data, obj.headers[own] + 32, alignment(int(unit["address"], 16)))
     struct.pack_into("<II", obj.data, obj.headers[table] + 16, len(obj.data), len(names))
     unit["linked"].write_bytes(obj.data + names)
     return size, needs
@@ -250,7 +276,8 @@ def replace_functions(units: list[dict], script: str) -> str:
             unit = left.pop(start, None)
             if unit:
                 following = starts[i + 1] if i + 1 < len(starts) else None
-                if following and following != start + unit["size"] + 15 & ~15:
+                align = 8 if unit["compiler"] in EE_GCC else 16
+                if following and following != start + unit["size"] + align - 1 & -align:
                     sys.exit(f"{unit['source']}: {unit['name']} is {unit['size']} bytes, but the next function "
                              f"is at 0x{following:08X}")
                 order.append(f"{unit['file'].relative_to(ROOT)}(.text.{start:08X});")
@@ -318,7 +345,8 @@ def main() -> int:
         jobs[u["object"]] = (ROOT / u["source"], u["object"], u["compiler"], u["flags"].split(), headers)
     (BUILD / "obj/linked").mkdir(parents=True, exist_ok=True)
 
-    script = (BUILD / "link.ld").read_text()
+    # Splat's script gives every input section the same alignment; here each section brings its own.
+    script = (BUILD / "link.ld").read_text().replace(" SUBALIGN(16)", "")
     sources = [ROOT / o for o in dict.fromkeys(re.findall(r"build/obj/(\S+)\.o\(", script))]
     with ThreadPoolExecutor() as pool:
         list(pool.map(lambda job: compile_c(*job), jobs.values()))

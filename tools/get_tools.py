@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> int:
     for tool, spec in json.loads((ROOT / "config/toolchain.json").read_text()).items():
-        single = not spec["url"].endswith(".tar.gz")
+        single = not spec["url"].endswith((".tar.gz", ".tar.xz"))
         dest = ROOT / "toolchain" if single else ROOT / "toolchain" / tool
 
         def wrong() -> list[str]:

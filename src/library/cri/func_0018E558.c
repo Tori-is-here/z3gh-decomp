@@ -1,0 +1,12 @@
+/* Adapted from Budokai3Decomp (https://github.com/manumastro/Budokai3Decomp), src/cri/sfd.c;
+ * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
+#include "common.h"
+
+s32 func_0018E598();
+s32 func_0019E0E8();
+void func_0018E558(s32 arg0)
+{
+    if (func_0019E0E8(arg0, 6) != 0) {
+        func_0018E598(arg0);
+    }
+}

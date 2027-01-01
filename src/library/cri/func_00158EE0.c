@@ -1,0 +1,24 @@
+/* Adapted from Budokai3Decomp (https://github.com/manumastro/Budokai3Decomp), src/cri/adx_001563B0.c;
+ * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
+#include "common.h"
+
+s32 ChangeThreadPriority(s32, s32);
+s32 WakeupThread(s32);
+s32 func_001585F0(s32);
+extern volatile s32 D_003BC54C;
+extern volatile s64 D_003BC598;
+extern volatile s64 D_003BC5A0;
+void func_00158EE0(void)
+{
+    if (D_003BC5A0 == 0) {
+        do {
+            D_003BC598 = 1;
+            ChangeThreadPriority(D_003BC54C, 1);
+            WakeupThread(D_003BC54C);
+            func_001585F0(D_003BC54C);
+        } while (D_003BC5A0 == 0);
+    }
+    D_003BC5A0 = 0;
+    D_003BC598 = 0;
+    D_003BC54C = 0;
+}

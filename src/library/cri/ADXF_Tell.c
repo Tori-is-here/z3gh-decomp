@@ -1,0 +1,14 @@
+/* Adapted from Budokai3Decomp (https://github.com/manumastro/Budokai3Decomp), src/cri/adx_001554B8.c;
+ * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
+#include "common.h"
+
+s32 ADXERR_CallErrFunc1(s32 *);
+extern s32 D_00418080;
+s32 ADXF_Tell(u8 *arg0)
+{
+    if (arg0 == NULL) {
+        ADXERR_CallErrFunc1(&D_00418080);
+        return -3;
+    }
+    return *(s32 *)((u8 *)arg0 + 0x14);
+}

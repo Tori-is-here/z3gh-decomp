@@ -24,5 +24,23 @@
     "files": {
       "mwccps2.exe": "4a9d1289d2b444e240d79dd7f579eb2c0179f15d191fe51c0ac7d387e6de646c"
     }
+  },
+  "ee-gcc-2.9-991111-01": {
+    "url": "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111-01.tar.xz",
+    "files": {
+      "bin/ee-gcc": "64d0a50fef499da0b98177eb5e79e41dfb066ad44246b137c78a266ef97ee265",
+      "ee/bin/as": "296af123052ee39d175e5b3254102aafca105d4f6e975b351a13867f59b04019",
+      "lib/gcc-lib/ee/2.9-ee-991111-01/cc1": "b9aef69f93efb949f15ea58189e8eef4a002b9fe4de5d3fcf89c34e1244ec026",
+      "lib/gcc-lib/ee/2.9-ee-991111-01/cpp": "f85a54d241e019993fa7a06285d3677856b3b431e10318a587ab029373c603d7"
+    }
+  },
+  "ee-gcc-2.96": {
+    "url": "https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz",
+    "files": {
+      "bin/ee-gcc": "b8c284d16c9c0a0e8788e9522c46881e224ad01fa1c732aed43f821cc32f168b",
+      "ee/bin/as": "b8cfdb6ecb6931642914020f92a62e653378f57230eed4895f69afa050d47b5e",
+      "lib/gcc-lib/ee/2.96-ee-001003-1/cc1": "59ec92b3f9f3513e0633331af304733e3094de30884e662a8cb584a51c1c42b5",
+      "lib/gcc-lib/ee/2.96-ee-001003-1/cpp0": "f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9"
+    }
   }
 }

@@ -11,18 +11,19 @@ No game files are in this repository. You need your own copy of the game.
 | Code | Functions matched | Bytes matched |
 |---|---|---|
 | game | 4,696 / 4,767 (98.51%) | 1,627,796 / 1,667,440 (97.62%) |
-| library | 0 / 3,674 (0.00%) | 0 / 532,128 (0.00%) |
-| all | 4,696 / 8,441 (55.63%) | 1,627,796 / 2,199,568 (74.00%) |
+| library | 1,171 / 3,674 (31.87%) | 135,192 / 532,128 (25.40%) |
+| all | 5,867 / 8,441 (69.50%) | 1,762,988 / 2,199,568 (80.15%) |
 <!-- /progress -->
 
 ## Building
 
-Needs Linux x86-64 and Python 3.12 or newer.
+Needs Linux x86-64, Python 3.12 or newer, and the 32-bit C library for Sony's compilers (on Debian and Ubuntu:
+`dpkg --add-architecture i386`, `apt update`, `apt install libc6:i386`).
 
 ```sh
 pip install -r requirements.txt
 python3 tools/setup.py <your disc image>   # checks the release, copies the executable to orig/
-python3 tools/get_tools.py                 # downloads the pinned compiler and assembler
+python3 tools/get_tools.py                 # downloads the pinned compilers and assemblers
 python3 tools/build.py                     # ends with: build/SLUS_209.98: OK
 ```
 
@@ -50,7 +51,11 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 | Compiler for 0x001A6690 onwards | Metrowerks 3.0.1b95 (040309) | Metrowerks 3.0b52 (030722) |
 | Compiler for 0x0031C980-0x0031E1F0 and 0x0031F270-0x003218D0 | Metrowerks 3.0b52 (030722), `-O1,p` | not checked here |
 | Compiler for 0x0012CCB0-0x0014F9B0 | Metrowerks 3.0b52 (030722), except `initialize_runtime` (0x0014EEF0): 3.0.1b95 at `-O2,p` | Metrowerks 3.0b52 (030722) |
+| Compiler for Sony's SDK libraries | ee-gcc 2.9-991111-01, `-O2 -G0` | the same |
+| Compiler for newlib and the CRI middleware | ee-gcc 2.96 (001003-1), `-O2 -G0` | the same |
 
+- The library functions in `src/library` are the same in both releases, apart from their addresses, wherever they
+  have been compared. They are compiled and assembled with Sony's own tools and start at multiples of 8.
 - The Greatest Hits compilers were found by compiling C with 16 Metrowerks builds and comparing the
   code. The 2004 column comes from the projects below.
 - Much of what matched the 2004 compiler needs different C here. What helped most often: `if`/`else` where
@@ -114,6 +119,8 @@ Run `git config core.hooksPath .githooks` once to run the guard before every com
 ### Names
 
 - `func_XXXXXXXX` and `D_XXXXXXXX` are functions and data without a name yet, by address.
+- Names in `src/library` that look like `sceSifSendCmd`, `ADXT_Pause` or `_malloc_r` come from the projects credited
+  in each file, which took them from public SDKs, newlib and other games' symbols.
 - Other names are listed in `config/symbols.txt`. They describe what the code does and are not the
   developers' own names. A few very small functions share identical code, so a name may belong to a
   neighbour with the same code.
@@ -129,7 +136,12 @@ and changed their names and addresses to fit it. Others were rewritten here from
 matched: their constants, structures or control flow differ from the 2004 version. Functions that had no C there, or none that came
 close, were written here from the assembly: `src/main.c`, `src/game/unk_1A6690.c`, `src/file_service`,
 `src/memory_card`, `src/controller` and part of `src/unsorted`.
-That project's notice and the licences it lists are in [LICENSES](LICENSES).
+
+The library code in `src/library` was adapted from
+[manumastro/Budokai3Decomp](https://github.com/manumastro/Budokai3Decomp) (commit `9fc7233`), which wrote part of it and
+took the rest from other decompilations. Each file names its origin. Only code under permissive licences (MIT, CC0,
+newlib's BSD-style notices) was used: functions from sources under the AGPL or GPL, or without a licence, were left out.
+Those projects' notices and the licences they list are in [LICENSES](LICENSES).
 
 ## References
 
