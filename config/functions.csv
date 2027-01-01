@@ -4470,7 +4470,7 @@ address,size,name,code,status
 001CB090,200,release_character_resource_cache,game,matched
 001CB160,268,complete_character_resource_load,game,matched
 001CB270,68,is_character_resource_load_ready,game,matched
-001CB2C0,492,get_or_allocate_character_resource,game,original
+001CB2C0,492,get_or_allocate_character_resource,game,matched
 001CB4B0,124,queue_character_resource_file,game,matched
 001CB530,104,allocate_character_resource_block,game,matched
 001CB5A0,92,set_character_resource_pool_mode_flags,game,matched
@@ -5173,7 +5173,7 @@ address,size,name,code,status
 001FB360,816,initialize_planet_element_record,game,matched
 001FB690,656,link_planet_record_members,game,matched
 001FB920,216,initialize_planet_collection_record,game,matched
-001FBA00,384,build_planet_collection_records,game,original
+001FBA00,384,build_planet_collection_records,game,matched
 001FBB80,452,bind_planet_context_resource_references,game,matched
 001FBD50,248,initialize_planet_context_record,game,matched
 001FBE50,876,release_scene_resource_context_contents,game,matched
@@ -5232,7 +5232,7 @@ address,size,name,code,status
 001FF080,872,func_001FF080,game,matched
 001FF3F0,592,func_001FF3F0,game,matched
 001FF640,96,collision_segment_intersects_sphere_bound,game,matched
-001FF6A0,1052,func_001FF6A0,game,original
+001FF6A0,1052,func_001FF6A0,game,matched
 001FFAC0,328,func_001FFAC0,game,matched
 001FFC10,604,func_001FFC10,game,matched
 001FFE70,200,func_001FFE70,game,matched
@@ -5290,7 +5290,7 @@ address,size,name,code,status
 00209950,1336,func_00209950,game,matched
 00209E90,152,func_00209E90,game,matched
 00209F30,8,func_00209F30,game,matched
-00209F40,1132,func_00209F40,game,original
+00209F40,1132,func_00209F40,game,matched
 0020A3B0,152,func_0020A3B0,game,matched
 0020A450,8,func_0020A450,game,matched
 0020A460,1252,func_0020A460,game,matched
@@ -7643,7 +7643,7 @@ address,size,name,code,status
 002D8370,72,func_002D8370,game,matched
 002D83C0,8,func_002D83C0,game,matched
 002D83D0,216,copy_masked_effect_rows_from_block,game,matched
-002D84B0,600,func_002D84B0,game,original
+002D84B0,600,func_002D84B0,game,matched
 002D8710,188,process_masked_effect_track_set,game,matched
 002D87D0,240,apply_effect_template_mask_to_current_block,game,matched
 002D88C0,516,initialize_effect_template_records_for_mask,game,matched
