@@ -4417,6 +4417,7 @@ address,name,source,compiler,flags,data
 00309E10,func_00309E10,src/unsorted/func_00309E10.c,3.0.1b95,"-O3,p",5:00411E40
 00309FC0,func_00309FC0,src/unsorted/func_00309FC0.c,3.0.1b95,"-O3,p",5:00411E30
 0030A160,func_0030A160,src/unsorted/func_0030A160.c,3.0.1b95,"-O4,p",
+0030A8F0,func_0030A8F0,src/unsorted/func_0030A8F0.c,3.0.1b95,"-O4,p",5:00411E00 6:00411E10
 0030B010,func_0030B010,src/unsorted/func_0030B010.c,3.0.1b95,"-O4,p",
 0030B620,func_0030B620,src/unsorted/func_0030B620.c,3.0.1b95,"-O3,p",
 0030B700,func_0030B700,src/unsorted/func_0030B700.c,3.0.1b95,"-O3,p -relax_pointers",
@@ -4641,6 +4642,7 @@ address,name,source,compiler,flags,data
 0031EBF0,func_0031EBF0,src/unsorted/func_0031EBF0.c,3.0.1b95,"-O3,p",
 0031EC60,func_0031EC60,src/unsorted/func_0031EC60.c,3.0.1b95,"-O3,p",
 0031ECC0,func_0031ECC0,src/unsorted/func_0031ECC0.c,3.0.1b95,"-O3,p",
+0031EED0,func_0031EED0,src/unsorted/func_0031EED0.c,3.0.1b95,"-O4,p",
 0031F190,func_0031F190,src/unsorted/func_0031F190.c,3.0.1b95,"-O3,p",
 0031F270,func_0031F270,src/memory_card/func_0031F270.c,3.0b52,"-O1,p",
 0031F340,func_0031F340,src/memory_card/func_0031F340.c,3.0b52,"-O1,p",

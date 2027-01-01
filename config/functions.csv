@@ -8176,7 +8176,7 @@ address,size,name,code,status
 00309E10,428,func_00309E10,game,matched
 00309FC0,408,func_00309FC0,game,matched
 0030A160,1936,func_0030A160,game,matched
-0030A8F0,1820,func_0030A8F0,game,original
+0030A8F0,1820,func_0030A8F0,game,matched
 0030B010,1544,func_0030B010,game,matched
 0030B620,212,func_0030B620,game,matched
 0030B700,180,func_0030B700,game,matched
@@ -8402,7 +8402,7 @@ address,size,name,code,status
 0031EBF0,112,func_0031EBF0,game,matched
 0031EC60,88,func_0031EC60,game,matched
 0031ECC0,516,func_0031ECC0,game,matched
-0031EED0,704,func_0031EED0,game,original
+0031EED0,704,func_0031EED0,game,matched
 0031F190,212,func_0031F190,game,matched
 0031F270,208,func_0031F270,game,matched
 0031F340,128,func_0031F340,game,matched
