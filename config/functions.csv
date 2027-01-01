@@ -5253,7 +5253,7 @@ address,size,name,code,status
 00203D00,8,func_00203D00,game,matched
 00203D10,1024,func_00203D10,game,matched
 00204110,8,func_00204110,game,matched
-00204120,1028,func_00204120,game,original
+00204120,1028,func_00204120,game,matched
 00204530,152,func_00204530,game,matched
 002045D0,852,func_002045D0,game,matched
 00204930,8,func_00204930,game,matched
@@ -5775,8 +5775,8 @@ address,size,name,code,status
 00238B50,168,should_roll_character_animation_probability,game,matched
 00238C00,308,roll_character_animation_response_variant,game,matched
 00238D40,464,update_character_animation_timed_random_gate,game,matched
-00238F10,976,roll_character_animation_mode_gate,game,original
-002392E0,580,roll_linked_character_animation_gate,game,original
+00238F10,976,roll_character_animation_mode_gate,game,matched
+002392E0,580,roll_linked_character_animation_gate,game,matched
 00239530,204,roll_character_animation_mode_rate_gate,game,matched
 00239600,184,classify_character_relative_side,game,matched
 002396C0,332,func_002396C0,game,matched
@@ -5830,7 +5830,7 @@ address,size,name,code,status
 0023C0A0,144,func_0023C0A0,game,matched
 0023C130,556,func_0023C130,game,matched
 0023C360,336,func_0023C360,game,matched
-0023C4B0,1100,func_0023C4B0,game,original
+0023C4B0,1100,func_0023C4B0,game,matched
 0023C900,1100,func_0023C900,game,matched
 0023CD50,248,func_0023CD50,game,matched
 0023CE50,232,func_0023CE50,game,matched
@@ -7292,7 +7292,7 @@ address,size,name,code,status
 002B86B0,1004,func_002B86B0,game,matched
 002B8AA0,488,func_002B8AA0,game,matched
 002B8C90,204,func_002B8C90,game,matched
-002B8D60,880,func_002B8D60,game,original
+002B8D60,880,func_002B8D60,game,matched
 002B90D0,308,func_002B90D0,game,matched
 002B9210,268,func_002B9210,game,matched
 002B9320,280,func_002B9320,game,matched
@@ -7830,7 +7830,7 @@ address,size,name,code,status
 002EAD70,412,func_002EAD70,game,matched
 002EAF10,480,func_002EAF10,game,matched
 002EB0F0,20,func_002EB0F0,game,matched
-002EB110,684,func_002EB110,game,original
+002EB110,684,func_002EB110,game,matched
 002EB3C0,792,func_002EB3C0,game,matched
 002EB6E0,216,func_002EB6E0,game,matched
 002EB7C0,460,func_002EB7C0,game,matched
