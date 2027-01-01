@@ -1594,3 +1594,5 @@ vsprintf = 0x0012CA90; // type:func
 _write_r = 0x0012CB40; // type:func
 setD3_CHCR = 0x00199380; // type:func
 setD4_CHCR = 0x001993E8; // type:func
+open = 0x0010A920; // type:func
+strtoul = 0x00129D78; // type:func
