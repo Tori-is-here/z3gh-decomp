@@ -1,9 +1,17 @@
 #include "common.h"
 
+typedef struct Chunk {
+    void *data;
+    s32 size;
+} Chunk;
 typedef struct Ring Ring;
 typedef struct RingMethods {
-    u8 unknown_00[0x14];
+    u8 pad_00[0x14];
     void (*reset)(Ring *);
+    void (*get)(Ring *, s32, s32, Chunk *);
+    void (*unget)(Ring *, s32, Chunk *);
+    void (*put)(Ring *, s32, Chunk *);
+    s32 (*count)(Ring *, s32);
 } RingMethods;
 
 struct Ring {
@@ -17,7 +25,7 @@ typedef struct Adxt {
     s8 channels;
     void *decoder;
     s32 stream;
-    s32 output;
+    void *output;
     Ring *ring;
     s32 unknown_14;
     Ring *rings[2];
@@ -45,7 +53,9 @@ typedef struct Adxt {
     s16 unknown_6A;
     s8 unknown_6C;
     s8 unknown_6D;
-    u8 unknown_6E[4];
+    u8 pad_6E[2];
+    s8 unknown_70;
+    s8 unknown_71;
     s8 unknown_72;
     s32 unknown_74;
     u8 unknown_78[0x10];
@@ -53,7 +63,10 @@ typedef struct Adxt {
     s32 unknown_8C;
     s32 unknown_90;
     s32 unknown_94;
-    u8 unknown_98[0x10];
+    u8 pad_98[4];
+    s32 unknown_9C;
+    s32 unknown_A0;
+    u8 pad_A4[4];
     s32 unknown_A8;
     s8 unknown_AC;
     u8 *unknown_B0;
@@ -67,14 +80,14 @@ void adxt_stop(Adxt *);
 void func_001500A0(s32, s32);
 void func_001555F8(const char *, const char *);
 void func_00155770(s32, s32, char *, s32);
-void func_00159D00(s32, s32);
-void func_00159DE0(s32, s32);
-void func_00159DF8(s32, s32);
-void func_00159E10(s32, s32);
-void func_00159E58(s32, s32);
-void func_00159F40(s32, s32);
-void func_00159F50(s32, s32);
-s32 func_0015A218(void *);
+void func_00159D00(void *, s32);
+void func_00159DE0(void *, s32);
+void func_00159DF8(void *, s32);
+void func_00159E10(void *, s32);
+void func_00159E58(void *, s32);
+void func_00159F40(void *, s32);
+void func_00159F50(void *, s32);
+s8 func_0015A218(void *);
 void func_0015A270(void *, s32);
 void func_0015B1D8(void *, void (*)(Adxt *), Adxt *);
 void func_0015B1E8(void *, s32);
@@ -107,6 +120,24 @@ void adxt_eos_entry(Adxt *);
 void func_00161780(Adxt *);
 void func_00161C28(Adxt *);
 
+void func_00153988(void);
+void func_001539A0(void);
+s32 func_00159D48(void *);
+void func_00159D18(void *, s32);
+s32 func_00159D60(void *);
+void func_0016E4E8(void *, s32);
+void func_001704D0(Chunk *, s32, Chunk *, Chunk *);
+void *memset(void *, s32, u32);
+s32 ADXT_GetNumChan(Adxt *);
+void ADXERR_CallErrFunc1(const char *);
+void func_00162768(Adxt *);
+void func_00162B30(Adxt *);
+void func_00162AB0(Adxt *);
+extern volatile s32 D_003BB414;
+extern s32 D_003C79B4;
+extern s32 D_003C79B8;
+extern s32 D_003C79BC;
+extern const char D_00419768[];
 void func_00161F10(Adxt *arg0)
 {
     char text[32];
@@ -194,4 +225,112 @@ void func_00161F10(Adxt *arg0)
     if (D_003C79B0 != 0)
         D_003C79B0(arg0, rate, channels, bits);
     arg0->state = 2;
+}
+void func_00162330(Adxt *arg0)
+{
+    Chunk chunk;
+    void *output = arg0->output;
+    void *decoder = arg0->decoder;
+    s32 played = func_00159D48(output);
+    s32 wanted = func_00159D60(output);
+
+    if (played >= arg0->unknown_48 * 2 || func_0015B278(decoder) >= wanted ||
+        func_0015A218(arg0->decoder) == 3) {
+        if (arg0->unknown_70 == 0) {
+            if (arg0->unknown_72 == 0) {
+                func_00159D18(output, 1);
+                arg0->unknown_9C = 0;
+                arg0->unknown_A0 = D_003BB414;
+            }
+            arg0->state = 3;
+        }
+        arg0->unknown_71 = 1;
+    }
+    if (func_0015A218(arg0->decoder) == 3) {
+        s32 i;
+        s32 channels = ADXT_GetNumChan(arg0);
+        s32 size = arg0->unknown_48 * channels * 2;
+        for (i = 0; i < channels; i++) {
+            Ring *stream = arg0->rings[i];
+            stream->methods->get(stream, 0, size, &chunk);
+            memset(chunk.data, 0, chunk.size);
+            stream->methods->put(stream, 1, &chunk);
+        }
+    }
+}
+void func_001624A8(Adxt *arg0)
+{
+    s32 count;
+    s32 i;
+    Ring *stream;
+    if (func_0015A218(arg0->decoder) == 3) {
+        count = func_0015B248(arg0->decoder);
+        D_003C79B4 = count;
+        for (i = 0; i < count; i++) {
+            stream = arg0->rings[i];
+            D_003C79B8 = stream->methods->count(stream, 1);
+            if (D_003C79B8 >= 64)
+                break;
+        }
+        if (i == count)
+            arg0->state = 4;
+    }
+}
+void func_00162560(Adxt *arg0)
+{
+    Chunk first[2];
+    Chunk second[2];
+    s32 i;
+    s32 count;
+    s32 samples;
+    s32 most;
+    D_003C79BC = func_00159D48(arg0->output);
+
+    count = func_0015B248(arg0->decoder);
+    func_00153988();
+    samples = arg0->unknown_48;
+    for (i = 0; i < count; i++) {
+        arg0->rings[i]->methods->get(arg0->rings[i], 0, samples * 2, &first[i]);
+        samples = (u32)first[i].size / 2 < samples ? (u32)first[i].size / 2 : samples;
+    }
+    for (i = 0; i < count; i++) {
+        func_001704D0(&first[i], samples * 2, &first[i], &second[i]);
+        memset(first[i].data, 0, first[i].size);
+        arg0->rings[i]->methods->put(arg0->rings[i], 1, &first[i]);
+        arg0->rings[i]->methods->unget(arg0->rings[i], 0, &second[i]);
+    }
+    arg0->unknown_A8 += samples;
+    func_001539A0();
+    most = 0;
+    for (i = 0; i < count; i++) {
+        s32 left = (u32)arg0->rings[i]->methods->count(arg0->rings[i], 1) / 2;
+        most = left < most ? most : left;
+    }
+    if (most + func_00159D48(arg0->output) - arg0->unknown_A8 <= 0) {
+        func_00159D00(arg0->output, 0);
+        func_00159D18(arg0->output, 0);
+        func_0016E4E8(arg0->output, 1);
+        arg0->state = 5;
+    }
+}
+void func_00162BC8(Adxt *arg0)
+{
+    s32 state;
+    if (arg0 == 0) {
+        ADXERR_CallErrFunc1(D_00419768);
+        return;
+    }
+    state = arg0->state;
+    if (state == 3)
+        func_001624A8(arg0);
+    else if (state == 1)
+        func_00161F10(arg0);
+    else if (state == 2)
+        func_00162330(arg0);
+    else if (state == 4)
+        func_00162560(arg0);
+    else if (state == 5)
+        func_00162768(arg0);
+    func_00162B30(arg0);
+    func_00162AB0(arg0);
 }

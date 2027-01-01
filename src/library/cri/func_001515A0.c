@@ -30,12 +30,16 @@ typedef struct Player {
     u8 pad_88[8];
     s32 samples;
     s32 bytes;
+    u8 pad_98[4];
+    s16 kind;
 } Player;
 
 extern const u16 D_003B7680[];
 
 s32 func_00162F08(void *);
 
+void func_00151288(Player *);
+void func_00151420(Player *);
 void func_001515A0(Player *arg0)
 {
     Input *input = &arg0->input;
@@ -72,4 +76,13 @@ void func_001515A0(Player *arg0)
         arg0->unknown_80(arg0->unknown_84, arg0->bytes, arg0->samples);
         arg0->state = 3;
     }
+}
+void func_00151748(Player *arg0)
+{
+    if (arg0->kind == 2)
+        func_001515A0(arg0);
+    else if (arg0->kind == 1)
+        func_00151420(arg0);
+    else
+        func_00151288(arg0);
 }

@@ -234,6 +234,12 @@ def prepare_unit(unit: dict, image: bytes) -> tuple[int, set[str]]:
             # A local symbol cannot be undefined, so this one gets the address of the original.
             struct.pack_into("<I", obj.data, at + 4, known_address(n))
             struct.pack_into("<H", obj.data, at + 14, 0xFFF1)
+        elif index in used and section != own and kind == 3 and (base := next(
+                (known_address(f) for _, f, v, _, k, s in obj.symbols() if s == section and k == 2 and v == 0), None)):
+            # GCC's assembler refers to another function of the file by its section: use the original's address.
+            struct.pack_into("<I", obj.data, at + 4, base)
+            struct.pack_into("<H", obj.data, at + 14, 0xFFF1)
+            obj.data[at + 12] &= 0xF0  # the linker would ignore the value of a section symbol
         elif index in used and section != own:
             sys.exit(f"{source}: {name} uses {n}, which has no address in config/units.csv")
         elif section not in (0, own) and section < 0xFF00 and kind != 3:

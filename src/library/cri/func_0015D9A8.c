@@ -41,6 +41,7 @@ typedef struct Object {
 void func_0015BE08(s32, s32, s32);
 s32 func_0015CB30(Object *, Stream *);
 
+void func_0015DB18(Object *);
 void func_0015D9A8(Object *arg0)
 {
     Chunk chunk;
@@ -71,4 +72,11 @@ void func_0015D9A8(Object *arg0)
         func_0015BE08(arg0->buffers[i], arg0->unknown_64, arg0->unknown_5C);
 
     arg0->unknown_01 = 2;
+}
+void func_0015DBB0(Object *arg0)
+{
+    if (arg0->unknown_01 == 1)
+        func_0015D9A8(arg0);
+    else if (arg0->unknown_01 == 2)
+        func_0015DB18(arg0);
 }
