@@ -5,7 +5,7 @@
 
 struct _reent;
 struct Reent;
-unsigned long _strtoul_r(struct _reent *rptr, const char *nptr, char **endptr, int base);
+unsigned long _strtol_r(struct _reent *rptr, const char *nptr, char **endptr, int base);
 typedef struct {
     unsigned char *base;
     int size;
@@ -71,7 +71,7 @@ extern Reent *D_003A6648;
 struct _reent {
     int _errno;
 };
-unsigned long func_00129FD8(const char *s, char **ptr, int base)
+long strtol(const char *s, char **ptr, int base)
 {
-    return _strtoul_r((struct _reent *)D_003A6648, s, ptr, base);
+    return _strtol_r((struct _reent *)D_003A6648, s, ptr, base);
 }

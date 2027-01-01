@@ -5,8 +5,8 @@ typedef union Value {
     s32 word;
 } Value;
 
-f32 func_0011E220(f32, f32, s32);
-s32 func_0011D2E0(f32, f32 *);
+f32 __kernel_tanf(f32, f32, s32);
+s32 __ieee754_rem_pio2f(f32, f32 *);
 
 f32 tanf(f32 arg0)
 {
@@ -23,9 +23,9 @@ f32 tanf(f32 arg0)
     } while (0);
     size = word & 0x7FFFFFFF;
     if (size <= 0x3F490FDA)
-        return func_0011E220(arg0, zero, 1);
+        return __kernel_tanf(arg0, zero, 1);
     else {
-        count = func_0011D2E0(arg0, parts);
-        return func_0011E220(parts[0], parts[1], 1 - ((count & 1) << 1));
+        count = __ieee754_rem_pio2f(arg0, parts);
+        return __kernel_tanf(parts[0], parts[1], 1 - ((count & 1) << 1));
     }
 }

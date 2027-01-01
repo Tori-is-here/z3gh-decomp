@@ -2,6 +2,6 @@
  * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
 #include "common.h"
 
-s32 func_00128BD8(s32, s32, s32);
+s32 _strtod_r(s32, s32, s32);
 extern s32 D_003A6648;
-void func_00129AF0(s32 arg0, s32 arg1) { func_00128BD8(D_003A6648, arg0, arg1); }
+void func_00129AF0(s32 arg0, s32 arg1) { _strtod_r(D_003A6648, arg0, arg1); }

@@ -4,7 +4,7 @@
 #define FLT_RADIX 2
 #define FLT_MANT_DIG 24
 #define FLT_DIG 6
-#define FLT_ROUNDS 1
+#define FLT_ROUNDS 0
 #define FLT_EPSILON 1.19209290e-07F
 #define FLT_MIN_EXP (-125)
 #define FLT_MIN 1.17549435e-38F

@@ -9,7 +9,7 @@ typedef union {
 } ieee_float_shape_type;
 extern float func_0011E118(float x, float y, int iy);
 extern float func_0011D760(float x, float y);
-extern int func_0011D2E0(float x, float *y);
+extern int __ieee754_rem_pio2f(float x, float *y);
 float sinf(float x)
 {
     float y[2], z = 0.0f;
@@ -23,7 +23,7 @@ float sinf(float x)
     if (ix <= 0x3f490fd8) {
         return func_0011E118(x, z, 0);
     } else {
-        n = func_0011D2E0(x, y);
+        n = __ieee754_rem_pio2f(x, y);
         switch (n & 3) {
         case 0:
             return func_0011E118(y[0], y[1], 1);

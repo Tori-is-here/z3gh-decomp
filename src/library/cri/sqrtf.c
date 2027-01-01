@@ -3,4 +3,4 @@
 #include "common.h"
 
 s32 func_0011D690();
-void func_0011F628(void) { func_0011D690(); }
+void sqrtf(void) { func_0011D690(); }

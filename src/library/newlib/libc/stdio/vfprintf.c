@@ -1,3 +1,5 @@
+/* newlib 1.9.0, changed for this project to match the game: expsize, xdigs and _fpvalue have no first value, _fpvalue is no union,
+ * and a dot is printed for a zero precision as in newlib 1.10.0. */
 /*
 FUNCTION
 <<vprintf>>, <<vfprintf>>, <<vsprintf>>---format argument list
@@ -279,13 +281,7 @@ static int exponent _PARAMS((char *, int, int));
 #define	LADJUST		0x004		/* left adjustment */
 #define	LONGDBL		0x008		/* long double */
 #define	LONGINT		0x010		/* long integer */
-#ifndef _NO_LONGLONG
 #define	QUADINT		0x020		/* quad integer */
-#else /* ifdef _NO_LONGLONG, make QUADINT equivalent to LONGINT, so
-	 that %lld behaves the same as %ld, not as %d, as expected if:
-	 sizeof (long long) = sizeof long > sizeof int  */
-#define	QUADINT		LONGINT
-#endif
 #define	SHORTINT	0x040		/* short integer */
 #define	ZEROPAD		0x080		/* zero (as opposed to blank) pad */
 #define FPT		0x100		/* Floating point number */
@@ -322,15 +318,14 @@ _DEFUN (_VFPRINTF_R, (data, fp, fmt0, ap),
 	char *decimal_point = localeconv()->decimal_point;
 	char softsign;		/* temporary negative sign for floats */
 #ifdef _NO_LONGDBL
-	union { int i; double d; } _double_ = {0};
-	#define _fpvalue (_double_.d)
+	double _fpvalue;
 #else
 	union { int i; _LONG_DOUBLE ld; } _long_double_ = {0};
 	#define _fpvalue (_long_double_.ld)
 	int tmp;  
 #endif
 	int expt;		/* integer value of exponent */
-	int expsize = 0;	/* character count for expstr */
+	int expsize;	/* character count for expstr */
 	int ndig;		/* actual number of digits returned by cvt */
 	char expstr[7];		/* buffer for exponent string */
 #endif
@@ -349,7 +344,7 @@ _DEFUN (_VFPRINTF_R, (data, fp, fmt0, ap),
 	int dprec;		/* a copy of prec if [diouxX], 0 otherwise */
 	int realsz;		/* field size expanded by dprec */
 	int size;		/* size of converted field or string */
-	char *xdigs = NULL;	/* digits for [xX] conversion */
+	char *xdigs;	/* digits for [xX] conversion */
 #define NIOV 8
 	struct __suio uio;	/* output information: summary */
 	struct __siov iov[NIOV];/* ... and individual io vectors */
@@ -790,18 +785,6 @@ number:			if ((dprec = prec) >= 0)
 					goto skipsize;
 				}
 			}
-                       /*
-			* ...result is to be converted to an 'alternate form'.
-			* For o conversion, it increases the precision to force
-			* the first digit of the result to be a zero."
-			*     -- ANSI X3J11
-			*
-			* To demonstrate this case, compile and run:
-                        *    printf ("%#.0o",0);
-			*/
-                       else if (base == OCT && (flags & ALT))
-                         *--cp = '0';
-
 			size = buf + BUF - cp;
 		skipsize:
 			break;

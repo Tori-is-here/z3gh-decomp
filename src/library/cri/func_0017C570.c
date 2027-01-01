@@ -1,0 +1,86 @@
+#include "common.h"
+
+typedef struct Info {
+    s32 unknown_00;
+    s32 unknown_04;
+    s32 unknown_08;
+    s32 unknown_0C;
+    s32 unknown_10;
+    s32 unknown_14;
+    s32 unknown_18;
+    s32 unknown_1C;
+    s32 unknown_20;
+    s32 unknown_24;
+    s32 unknown_28;
+    s32 unknown_2C;
+    s32 unknown_30;
+    s32 unknown_34;
+    s32 unknown_38;
+    s32 unknown_3C;
+    s32 unknown_40;
+    s32 unknown_44;
+    s32 unknown_48;
+    s32 unknown_4C;
+    s16 unknown_50;
+    s16 unknown_52;
+    s8 unknown_54;
+    s8 unknown_55;
+    s8 unknown_56;
+    s8 unknown_57;
+    s8 unknown_58;
+    s8 unknown_59;
+    s8 unknown_5A;
+    s8 unknown_5B;
+    s8 unknown_5C;
+    s8 unknown_5D;
+    s8 unknown_5E;
+    s8 unknown_5F;
+    s8 unknown_60;
+    s8 unknown_61;
+    s8 unknown_62;
+    s8 unknown_63;
+    s8 unknown_64;
+} Info;
+
+void func_0017C570(Info *arg0)
+{
+    arg0->unknown_00 = 0;
+    arg0->unknown_04 = 0;
+    arg0->unknown_08 = 0;
+    arg0->unknown_0C = 0;
+    arg0->unknown_10 = 0;
+    arg0->unknown_14 = 0;
+    arg0->unknown_18 = 0;
+    arg0->unknown_1C = 0;
+    arg0->unknown_20 = 0;
+    arg0->unknown_24 = 0;
+    arg0->unknown_28 = 0;
+    arg0->unknown_2C = 0;
+    arg0->unknown_30 = 0;
+    arg0->unknown_34 = 0;
+    arg0->unknown_38 = 3;
+    arg0->unknown_3C = 1;
+    arg0->unknown_40 = 0;
+    arg0->unknown_44 = 1;
+    arg0->unknown_48 = 0;
+    arg0->unknown_4C = 0;
+    arg0->unknown_50 = -1;
+    arg0->unknown_52 = -1;
+    arg0->unknown_54 = 0;
+    arg0->unknown_55 = 1;
+    arg0->unknown_56 = 0;
+    arg0->unknown_57 = 0;
+    arg0->unknown_58 = 0;
+    arg0->unknown_5A = 0;
+    arg0->unknown_59 = 1;
+    arg0->unknown_5B = 0;
+    arg0->unknown_5C = 0;
+    arg0->unknown_5D = -1;
+    arg0->unknown_5E = 0;
+    arg0->unknown_5F = -1;
+    arg0->unknown_60 = -1;
+    arg0->unknown_61 = 0;
+    arg0->unknown_62 = -1;
+    arg0->unknown_63 = -1;
+    arg0->unknown_64 = -1;
+}

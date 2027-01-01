@@ -97,7 +97,7 @@ def cached(out: Path, inputs: list[str], *command) -> None:
 
 
 def compile_c(source: Path, out: Path, compiler: str, flags: list[str], headers: str) -> None:
-    compiler, _, assembler = compiler.partition("+as-")  # "2.96+as-2.9-991111-01": the other version's assembler
+    compiler, _, assembler = compiler.partition("+as-")  # "2.9-991111-01+as-2.96": the other version's assembler
     if compiler in EE_GCC:
         tools = TOOLS / f"ee-gcc-{compiler}"
         assembly = out.with_suffix(".s")
@@ -105,6 +105,7 @@ def compile_c(source: Path, out: Path, compiler: str, flags: list[str], headers:
                f"-B{tools}/lib/gcc-lib/ee/{EE_GCC[compiler]}/", *flags, "-nostdinc", "-Iinclude", "-S",
                "-o", assembly.relative_to(ROOT), source.relative_to(ROOT))
         cached(out, [assembly.read_text()], TOOLS / f"ee-gcc-{assembler or compiler}" / "ee/bin/as", "-EL", "-G0",
+               *(["-g"] if "-Wa,-g" in flags else []),  # which leaves empty delay slots empty
                "-o", out.relative_to(ROOT), assembly.relative_to(ROOT))
         return
     cached(out, [source.read_text(), headers], TOOLS / "wibo", TOOLS / COMPILERS[compiler] / "mwccps2.exe",

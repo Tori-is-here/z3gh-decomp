@@ -2,5 +2,5 @@
  * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
 #include "common.h"
 
-s32 func_0011C1B8();
-void asinf(void) { func_0011C1B8(); }
+s32 __ieee754_asinf();
+void asinf(void) { __ieee754_asinf(); }

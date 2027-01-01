@@ -2,5 +2,5 @@
  * MIT License, Copyright (c) 2026 Budokai3Decomp contributors (LICENSES/Budokai3Decomp-MIT.txt). */
 #include "common.h"
 
-s32 func_0011CB00();
-void powf(void) { func_0011CB00(); }
+s32 __ieee754_powf();
+void powf(void) { __ieee754_powf(); }
