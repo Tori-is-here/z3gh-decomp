@@ -44,7 +44,7 @@ address,size,name,code,status
 001020B0,388,func_001020B0,library,matched
 00102238,1796,func_00102238,library,matched
 00102940,592,func_00102940,library,matched
-00102B90,1160,func_00102B90,library,original
+00102B90,1160,func_00102B90,library,matched
 00103018,540,func_00103018,library,matched
 00103238,576,func_00103238,library,matched
 00103478,812,func_00103478,library,matched
@@ -150,7 +150,7 @@ address,size,name,code,status
 00108BB8,192,func_00108BB8,library,matched
 00108C78,144,func_00108C78,library,matched
 00108D08,448,func_00108D08,library,matched
-00108EC8,1240,func_00108EC8,library,original
+00108EC8,1240,func_00108EC8,library,matched
 001093A0,328,func_001093A0,library,matched
 001094E8,212,func_001094E8,library,matched
 001095C0,16,_ErrMessage,library,matched
@@ -647,7 +647,7 @@ address,size,name,code,status
 00118C00,108,func_00118C00,library,matched
 00118C70,344,func_00118C70,library,matched
 00118DC8,176,func_00118DC8,library,matched
-00118E78,744,func_00118E78,library,original
+00118E78,744,func_00118E78,library,matched
 00119160,536,func_00119160,library,matched
 00119378,544,func_00119378,library,matched
 00119598,480,func_00119598,library,original
@@ -1307,7 +1307,7 @@ address,size,name,code,status
 001509C8,408,func_001509C8,library,original
 00150B60,384,func_00150B60,library,matched
 00150CE0,40,func_00150CE0,library,matched
-00150D08,792,func_00150D08,library,original
+00150D08,792,func_00150D08,library,matched
 00151020,88,func_00151020,library,matched
 00151078,272,func_00151078,library,matched
 00151188,252,func_00151188,library,original
@@ -1405,13 +1405,13 @@ address,size,name,code,status
 001543F0,92,func_001543F0,library,matched
 00154450,84,func_00154450,library,matched
 001544A8,12,func_001544A8,library,matched
-001544B8,368,func_001544B8,library,original
-00154628,660,func_00154628,library,original
-001548C0,672,func_001548C0,library,original
+001544B8,368,func_001544B8,library,matched
+00154628,660,func_00154628,library,matched
+001548C0,672,func_001548C0,library,matched
 00154B60,72,func_00154B60,library,matched
-00154BA8,476,func_00154BA8,library,original
-00154D88,964,func_00154D88,library,original
-00155150,840,func_00155150,library,original
+00154BA8,476,func_00154BA8,library,matched
+00154D88,964,func_00154D88,library,matched
+00155150,840,func_00155150,library,matched
 00155498,112,func_00155498,library,matched
 00155508,56,func_00155508,library,matched
 00155540,56,func_00155540,library,matched
@@ -2474,7 +2474,7 @@ address,size,name,code,status
 00172000,8,func_00172000,library,matched
 00172008,8,func_00172008,library,matched
 00172010,8,func_00172010,library,matched
-00172018,5492,func_00172018,library,original
+00172018,5492,func_00172018,library,matched
 00173590,10084,func_00173590,library,original
 00175CF8,92,func_00175CF8,library,matched
 00175D58,244,func_00175D58,library,matched
@@ -2707,7 +2707,7 @@ address,size,name,code,status
 00183DC8,348,func_00183DC8,library,matched
 00183F28,144,func_00183F28,library,matched
 00183FB8,36,func_00183FB8,library,matched
-00183FE0,908,func_00183FE0,library,original
+00183FE0,908,func_00183FE0,library,matched
 00184370,80,func_00184370,library,matched
 001843C0,84,func_001843C0,library,matched
 00184418,100,func_00184418,library,matched
@@ -3328,7 +3328,7 @@ address,size,name,code,status
 00191D28,20,func_00191D28,library,matched
 00191D40,24,func_00191D40,library,matched
 00191D58,112,func_00191D58,library,matched
-00191DC8,64,func_00191DC8,library,original
+00191DC8,64,func_00191DC8,library,matched
 00191E08,148,func_00191E08,library,matched
 00191EA0,12,func_00191EA0,library,matched
 00191EB0,200,func_00191EB0,library,matched
@@ -3678,7 +3678,7 @@ address,size,name,code,status
 0019D5E8,32,func_0019D5E8,library,matched
 0019D608,108,func_0019D608,library,matched
 0019D678,108,func_0019D678,library,matched
-0019D6E8,160,func_0019D6E8,library,original
+0019D6E8,160,func_0019D6E8,library,matched
 0019D788,76,func_0019D788,library,matched
 0019D7D8,8,func_0019D7D8,library,matched
 0019D7E0,168,func_0019D7E0,library,matched
