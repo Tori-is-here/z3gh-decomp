@@ -4788,7 +4788,7 @@ address,size,name,code,status
 001DB180,248,reset_character_shot_control_runtime,game,matched
 001DB280,800,func_001DB280,game,matched
 001DB5A0,2712,func_001DB5A0,game,matched
-001DC040,792,func_001DC040,game,original
+001DC040,792,func_001DC040,game,matched
 001DC360,300,func_001DC360,game,matched
 001DC490,48,copy_character_motion_adjustment_node_vectors,game,matched
 001DC4C0,848,func_001DC4C0,game,matched
@@ -5623,7 +5623,7 @@ address,size,name,code,status
 00225410,1468,func_00225410,game,matched
 002259D0,1220,func_002259D0,game,matched
 00225EA0,1288,func_00225EA0,game,matched
-002263B0,1368,func_002263B0,game,original
+002263B0,1368,func_002263B0,game,matched
 00226910,416,func_00226910,game,matched
 00226AB0,1536,func_00226AB0,game,matched
 002270B0,388,func_002270B0,game,matched
@@ -6520,7 +6520,7 @@ address,size,name,code,status
 002780A0,896,func_002780A0,game,matched
 00278420,924,func_00278420,game,matched
 002787C0,764,func_002787C0,game,matched
-00278AC0,2268,func_00278AC0,game,original
+00278AC0,2268,func_00278AC0,game,matched
 002793A0,312,func_002793A0,game,matched
 002794E0,344,func_002794E0,game,matched
 00279640,564,func_00279640,game,matched
@@ -6808,7 +6808,7 @@ address,size,name,code,status
 00298C40,224,advance_hyper_control_overlay_fade_out,game,matched
 00298D20,220,advance_hyper_control_overlay_fade_in,game,matched
 00298E00,156,advance_hyper_control_mode_two_transition,game,matched
-00298EA0,1432,advance_hyper_control_scene_transition,game,original
+00298EA0,1432,advance_hyper_control_scene_transition,game,matched
 00299440,592,func_00299440,game,matched
 00299690,660,advance_hyper_control_scene_setup,game,matched
 00299930,224,finish_hyper_control_selection_load,game,matched
@@ -7320,7 +7320,7 @@ address,size,name,code,status
 002BC280,204,func_002BC280,game,matched
 002BC350,144,func_002BC350,game,matched
 002BC3E0,632,func_002BC3E0,game,original
-002BC660,424,func_002BC660,game,original
+002BC660,424,func_002BC660,game,matched
 002BC810,44,clear_mode_runtime_pair_and_scene_task,game,matched
 002BC840,268,func_002BC840,game,matched
 002BC950,284,func_002BC950,game,matched
@@ -7785,7 +7785,7 @@ address,size,name,code,status
 002E6AD0,76,func_002E6AD0,game,matched
 002E6B20,168,func_002E6B20,game,matched
 002E6BD0,392,func_002E6BD0,game,matched
-002E6D60,1136,func_002E6D60,game,original
+002E6D60,1136,func_002E6D60,game,matched
 002E71D0,72,func_002E71D0,game,matched
 002E7220,240,func_002E7220,game,matched
 002E7310,424,func_002E7310,game,matched
