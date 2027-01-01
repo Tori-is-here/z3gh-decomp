@@ -1371,7 +1371,7 @@ address,size,name,code,status
 00152680,76,func_00152680,library,matched
 001526D0,88,func_001526D0,library,matched
 00152728,84,func_00152728,library,matched
-00152780,260,func_00152780,library,original
+00152780,260,func_00152780,library,matched
 00152888,44,func_00152888,library,matched
 001528B8,108,func_001528B8,library,matched
 00152928,32,func_00152928,library,matched
@@ -2276,7 +2276,7 @@ address,size,name,code,status
 0016D018,24,func_0016D018,library,matched
 0016D030,24,func_0016D030,library,matched
 0016D048,24,func_0016D048,library,matched
-0016D060,188,PS2RNA_SetupVoice,library,original
+0016D060,188,PS2RNA_SetupVoice,library,matched
 0016D120,760,ps2rna_init_psj,library,matched
 0016D418,224,func_0016D418,library,matched
 0016D4F8,116,func_0016D4F8,library,matched
@@ -2731,7 +2731,7 @@ address,size,name,code,status
 00184B60,88,func_00184B60,library,matched
 00184BB8,80,func_00184BB8,library,matched
 00184C08,8,func_00184C08,library,matched
-00184C10,352,func_00184C10,library,original
+00184C10,352,func_00184C10,library,matched
 00184D70,80,func_00184D70,library,matched
 00184DC0,116,func_00184DC0,library,matched
 00184E38,384,func_00184E38,library,original
@@ -2774,7 +2774,7 @@ address,size,name,code,status
 00185D08,24,func_00185D08,library,matched
 00185D20,372,func_00185D20,library,matched
 00185E98,68,func_00185E98,library,matched
-00185EE0,168,func_00185EE0,library,original
+00185EE0,168,func_00185EE0,library,matched
 00185F88,40,func_00185F88,library,matched
 00185FB0,32,func_00185FB0,library,matched
 00185FD0,40,func_00185FD0,library,matched
@@ -2836,7 +2836,7 @@ address,size,name,code,status
 00187310,20,func_00187310,library,matched
 00187328,204,func_00187328,library,matched
 001873F8,116,func_001873F8,library,matched
-00187470,464,func_00187470,library,original
+00187470,464,func_00187470,library,matched
 00187640,8,func_00187640,library,matched
 00187648,8,func_00187648,library,matched
 00187650,12,func_00187650,library,matched
@@ -3014,7 +3014,7 @@ address,size,name,code,status
 0018AA00,36,func_0018AA00,library,matched
 0018AA28,44,func_0018AA28,library,matched
 0018AA58,44,func_0018AA58,library,matched
-0018AA88,160,func_0018AA88,library,original
+0018AA88,160,func_0018AA88,library,matched
 0018AB28,92,func_0018AB28,library,matched
 0018AB88,36,func_0018AB88,library,matched
 0018ABB0,36,func_0018ABB0,library,matched
@@ -3301,7 +3301,7 @@ address,size,name,code,status
 00191138,36,func_00191138,library,matched
 00191160,44,func_00191160,library,matched
 00191190,84,func_00191190,library,matched
-001911E8,196,func_001911E8,library,original
+001911E8,196,func_001911E8,library,matched
 001912B0,64,func_001912B0,library,matched
 001912F0,208,func_001912F0,library,matched
 001913C0,100,func_001913C0,library,matched
@@ -3446,14 +3446,14 @@ address,size,name,code,status
 00194EC0,100,func_00194EC0,library,matched
 00194F28,136,func_00194F28,library,matched
 00194FB0,340,func_00194FB0,library,original
-00195108,356,func_00195108,library,original
+00195108,356,func_00195108,library,matched
 00195270,644,func_00195270,library,matched
 001954F8,76,func_001954F8,library,matched
 00195548,180,func_00195548,library,matched
 00195600,76,func_00195600,library,matched
 00195650,208,func_00195650,library,matched
 00195720,92,func_00195720,library,matched
-00195780,164,func_00195780,library,original
+00195780,164,func_00195780,library,matched
 00195828,188,func_00195828,library,matched
 001958E8,28,func_001958E8,library,matched
 00195908,68,func_00195908,library,matched
@@ -3921,7 +3921,7 @@ address,size,name,code,status
 001A3298,136,func_001A3298,library,matched
 001A3320,72,func_001A3320,library,matched
 001A3368,496,func_001A3368,library,matched
-001A3558,200,func_001A3558,library,original
+001A3558,200,func_001A3558,library,matched
 001A3620,196,func_001A3620,library,matched
 001A36E8,20,func_001A36E8,library,matched
 001A3700,60,func_001A3700,library,matched
