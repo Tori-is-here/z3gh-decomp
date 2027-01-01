@@ -5408,9 +5408,9 @@ address,size,name,code,status
 00211A10,36,func_00211A10,game,matched
 00211A40,384,func_00211A40,game,matched
 00211BC0,232,func_00211BC0,game,matched
-00211CB0,2248,func_00211CB0,game,original
-00212580,2780,func_00212580,game,original
-00213060,2448,func_00213060,game,original
+00211CB0,2248,func_00211CB0,game,matched
+00212580,2780,func_00212580,game,matched
+00213060,2448,func_00213060,game,matched
 002139F0,252,func_002139F0,game,matched
 00213AF0,164,func_00213AF0,game,matched
 00213BA0,56,func_00213BA0,game,matched
@@ -6794,7 +6794,7 @@ address,size,name,code,status
 00296FF0,100,func_00296FF0,game,matched
 00297060,1624,func_00297060,game,matched
 002976C0,8,thunk_FUN_002976C0,game,matched
-002976D0,1552,func_002976D0,game,original
+002976D0,1552,func_002976D0,game,matched
 00297CE0,192,func_00297CE0,game,matched
 00297DA0,60,func_00297DA0,game,matched
 00297DE0,280,func_00297DE0,game,matched
