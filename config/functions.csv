@@ -721,7 +721,7 @@ address,size,name,code,status
 0011F5F8,20,MEM_CopySq4_0011F5F8,library,matched
 0011F610,20,powf,library,matched
 0011F628,20,sqrtf,library,matched
-0011F640,116,__muldi3,library,original
+0011F640,116,__muldi3,library,matched
 0011F6B8,1684,__divdi3,library,matched
 0011FD50,1680,__moddi3,library,matched
 001203E0,1404,__udivdi3,library,matched
@@ -1712,7 +1712,7 @@ address,size,name,code,status
 0015C850,304,func_0015C850,library,matched
 0015C980,176,func_0015C980,library,matched
 0015CA30,252,func_0015CA30,library,matched
-0015CB30,1876,func_0015CB30,library,original
+0015CB30,1876,func_0015CB30,library,matched
 0015D288,44,func_0015D288,library,matched
 0015D2B8,44,func_0015D2B8,library,matched
 0015D2E8,464,func_0015D2E8,library,original
@@ -2612,7 +2612,7 @@ address,size,name,code,status
 0017F308,264,func_0017F308,library,matched
 0017F410,272,func_0017F410,library,matched
 0017F520,1188,func_0017F520,library,matched
-0017F9C8,1340,func_0017F9C8,library,original
+0017F9C8,1340,func_0017F9C8,library,matched
 0017FF08,28,func_0017FF08,library,matched
 0017FF28,24,func_0017FF28,library,matched
 0017FF40,112,func_0017FF40,library,matched
@@ -2683,11 +2683,11 @@ address,size,name,code,status
 001829B0,192,func_001829B0,library,matched
 00182A70,320,func_00182A70,library,matched
 00182BB0,20,func_00182BB0,library,matched
-00182BC8,108,func_00182BC8,library,original
+00182BC8,108,func_00182BC8,library,matched
 00182C38,176,func_00182C38,library,matched
 00182CE8,228,func_00182CE8,library,matched
 00182DD0,76,func_00182DD0,library,matched
-00182E20,256,func_00182E20,library,original
+00182E20,256,func_00182E20,library,matched
 00182F20,80,func_00182F20,library,matched
 00182F70,28,func_00182F70,library,matched
 00182F90,8,func_00182F90,library,matched
@@ -3445,7 +3445,7 @@ address,size,name,code,status
 00194D18,420,func_00194D18,library,matched
 00194EC0,100,func_00194EC0,library,matched
 00194F28,136,func_00194F28,library,matched
-00194FB0,340,func_00194FB0,library,original
+00194FB0,340,func_00194FB0,library,matched
 00195108,356,func_00195108,library,matched
 00195270,644,func_00195270,library,matched
 001954F8,76,func_001954F8,library,matched
