@@ -101,7 +101,7 @@ address,size,name,code,status
 00106CE8,148,func_00106CE8,library,matched
 00106D80,244,func_00106D80,library,matched
 00106E78,204,func_00106E78,library,matched
-00106F48,568,func_00106F48,library,original
+00106F48,568,func_00106F48,library,matched
 00107180,256,func_00107180,library,matched
 00107280,200,func_00107280,library,matched
 00107348,436,func_00107348,library,matched
@@ -1310,7 +1310,7 @@ address,size,name,code,status
 00150D08,792,func_00150D08,library,matched
 00151020,88,func_00151020,library,matched
 00151078,272,func_00151078,library,matched
-00151188,252,func_00151188,library,original
+00151188,252,func_00151188,library,matched
 00151288,408,func_00151288,library,matched
 00151420,384,func_00151420,library,matched
 001515A0,424,func_001515A0,library,matched
@@ -3559,7 +3559,7 @@ address,size,name,code,status
 00199EC0,16,func_00199EC0,library,matched
 00199ED0,68,func_00199ED0,library,matched
 00199F18,100,func_00199F18,library,matched
-00199F80,532,func_00199F80,library,original
+00199F80,532,func_00199F80,library,matched
 0019A198,12,func_0019A198,library,matched
 0019A1A8,100,func_0019A1A8,library,matched
 0019A210,160,func_0019A210,library,matched

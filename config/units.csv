@@ -78,6 +78,7 @@ address,name,source,compiler,flags,data
 00106CE8,func_00106CE8,src/library/sdk/func_00106CE8.c,2.9-991111-01,-O2 -G0,
 00106D80,func_00106D80,src/library/sdk/func_00106D80.c,2.9-991111-01,-O2 -G0,
 00106E78,func_00106E78,src/library/sdk/func_00106E78.c,2.9-991111-01,-O2 -G0,
+00106F48,func_00106F48,src/library/sdk/func_00106F48.c,2.9-991111-01,-O2 -G0,
 00107180,func_00107180,src/library/sdk/func_00107180.c,2.9-991111-01,-O2 -G0,
 00107280,func_00107280,src/library/sdk/func_00107280.c,2.9-991111-01,-O2 -G0,
 00107348,func_00107348,src/library/sdk/func_00107348.c,2.9-991111-01,-O2 -G0,7:00414880
@@ -1049,6 +1050,7 @@ address,name,source,compiler,flags,data
 00150D08,func_00150D08,src/library/cri/func_00150D08.c,2.96,-O2 -G0,
 00151020,func_00151020,src/library/cri/func_00151020.c,2.96,-O2 -G0,
 00151078,func_00151078,src/library/cri/func_00151078.c,2.96,-O2 -G0,
+00151188,func_00151188,src/library/cri/func_00151188.c,2.96,-O2 -G0,
 00151288,func_00151288,src/library/cri/func_00151288.c,2.96,-O2 -G0,
 00151420,func_00151420,src/library/cri/func_00151420.c,2.96,-O2 -G0,
 001515A0,func_001515A0,src/library/cri/func_001515A0.c,2.96,-O2 -G0 -ffunction-sections,
@@ -3285,6 +3287,7 @@ address,name,source,compiler,flags,data
 00199EC0,func_00199EC0,src/library/cri/func_00199EC0.c,2.96,-O2 -G0,
 00199ED0,func_00199ED0,src/library/cri/func_00199ED0.c,2.96,-O2 -G0,
 00199F18,func_00199F18,src/library/cri/func_00199F18.c,2.96,-O2 -G0,
+00199F80,func_00199F80,src/library/cri/func_00199F80.c,2.96,-O2 -G0,
 0019A198,func_0019A198,src/library/cri/func_0019A198.c,2.96,-O2 -G0,
 0019A1A8,func_0019A1A8,src/library/cri/func_0019A1A8.c,2.96,-O2 -G0,
 0019A210,func_0019A210,src/library/cri/func_0019A210.c,2.96,-O2 -G0,
