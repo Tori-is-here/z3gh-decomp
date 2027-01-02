@@ -4639,6 +4639,7 @@ address,name,source,compiler,flags,data
 001E7F20,update_character_animation_playback,src/unsorted/update_character_animation_playback.c,3.0.1b95,"-O3,p",
 001E8630,func_001E8630,src/unsorted/func_001E8630.c,3.0.1b95,"-O4,p",
 001E8940,reset_character_animation_playback,src/character_animation_state/reset_character_animation_playback.c,3.0.1b95,"-O3,p -relax_pointers",
+001E8AE0,select_character_animation_sequence,src/unsorted/select_character_animation_sequence.c,3.0.1b95,"-O4,p",
 001E8CD0,refresh_character_animation_resource_binding,src/character_animation_state/refresh_character_animation_resource_binding.c,3.0.1b95,"-O3,p",
 001E9060,copy_animation_state_block_to_adjacent_backup,src/character_animation_snapshot/copy_animation_state_block_to_adjacent_backup.c,3.0.1b95,"-O3,p",
 001E9070,apply_masked_motion_matrix_offsets,src/unsorted/apply_masked_motion_matrix_offsets.c,3.0.1b95,"-O3,p",
@@ -5338,6 +5339,7 @@ address,name,source,compiler,flags,data
 0021FC80,func_0021FC80,src/unsorted/func_0021FC80.c,3.0.1b95,"-O4,p",
 002202D0,func_002202D0,src/unsorted/func_002202D0.c,3.0.1b95,"-O4,p",5:004088A0 6:00427A30
 002208B0,func_002208B0,src/unsorted/func_002208B0.c,3.0.1b95,"-O4,p",
+00220D60,func_00220D60,src/unsorted/func_00220D60.c,3.0.1b95,"-O4,p",5:004088A0
 00221A80,func_00221A80,src/unsorted/func_00221A80.c,3.0.1b95,"-O3,p",
 00221DF0,func_00221DF0,src/unsorted/func_00221DF0.c,3.0.1b95,"-O4,p",
 00222230,func_00222230,src/unsorted/func_00222230.c,3.0.1b95,"-O3,p",

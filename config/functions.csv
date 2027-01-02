@@ -4915,7 +4915,7 @@ address,size,name,code,status
 001E7F20,1804,update_character_animation_playback,game,matched
 001E8630,784,func_001E8630,game,matched
 001E8940,408,reset_character_animation_playback,game,matched
-001E8AE0,488,select_character_animation_sequence,game,original
+001E8AE0,488,select_character_animation_sequence,game,matched
 001E8CD0,900,refresh_character_animation_resource_binding,game,matched
 001E9060,16,copy_animation_state_block_to_adjacent_backup,game,matched
 001E9070,236,apply_masked_motion_matrix_offsets,game,matched
@@ -5616,7 +5616,7 @@ address,size,name,code,status
 0021FC80,1604,func_0021FC80,game,matched
 002202D0,1504,func_002202D0,game,matched
 002208B0,1200,func_002208B0,game,matched
-00220D60,3356,func_00220D60,game,original
+00220D60,3356,func_00220D60,game,matched
 00221A80,876,func_00221A80,game,matched
 00221DF0,1088,func_00221DF0,game,matched
 00222230,792,func_00222230,game,matched
