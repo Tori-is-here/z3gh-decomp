@@ -6658,7 +6658,7 @@ address,size,name,code,status
 00288010,304,func_00288010,game,matched
 00288140,152,func_00288140,game,matched
 002881E0,332,func_002881E0,game,matched
-00288330,1252,func_00288330,game,original
+00288330,1252,func_00288330,game,matched
 00288820,1116,func_00288820,game,matched
 00288C80,764,func_00288C80,game,matched
 00288F80,464,func_00288F80,game,matched
@@ -7326,7 +7326,7 @@ address,size,name,code,status
 002BC250,40,func_002BC250,game,matched
 002BC280,204,func_002BC280,game,matched
 002BC350,144,func_002BC350,game,matched
-002BC3E0,632,func_002BC3E0,game,original
+002BC3E0,632,func_002BC3E0,game,matched
 002BC660,424,func_002BC660,game,matched
 002BC810,44,clear_mode_runtime_pair_and_scene_task,game,matched
 002BC840,268,func_002BC840,game,matched

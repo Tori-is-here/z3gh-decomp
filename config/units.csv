@@ -6375,7 +6375,8 @@ address,name,source,compiler,flags,data
 00287ED0,func_00287ED0,src/unsorted/func_00287ED0.c,3.0.1b95,"-O3,p",
 00288010,func_00288010,src/unsorted/func_00288010.c,3.0.1b95,"-O3,p -relax_pointers",
 00288140,func_00288140,src/unsorted/func_00288140.c,3.0.1b95,"-O4,p -relax_pointers",
-002881E0,func_002881E0,src/unsorted/func_002881E0.c,3.0.1b95,"-O3,p -relax_pointers",
+002881E0,func_002881E0,src/unsorted/func_00288330.c,3.0.1b95,"-O4,p",
+00288330,func_00288330,src/unsorted/func_00288330.c,3.0.1b95,"-O4,p",
 00288820,func_00288820,src/unsorted/func_00288820.c,3.0.1b95,"-O3,p",
 00288C80,func_00288C80,src/unsorted/func_00288C80.c,3.0.1b95,"-O3,p",
 00288F80,func_00288F80,src/unsorted/func_00288F80.c,3.0.1b95,"-O4,p -relax_pointers",
@@ -7042,6 +7043,7 @@ address,name,source,compiler,flags,data
 002BC250,func_002BC250,src/unsorted/func_002BC250.c,3.0.1b95,"-O3,p",
 002BC280,func_002BC280,src/unsorted/func_002BC280.c,3.0.1b95,"-O3,p",
 002BC350,func_002BC350,src/unsorted/func_002BC350.c,3.0.1b95,"-O3,p",
+002BC3E0,func_002BC3E0,src/unsorted/func_002BC3E0.c,3.0.1b95,"-O4,p",5:0040E4E0
 002BC660,func_002BC660,src/unsorted/func_002BC660.c,3.0.1b95,"-O4,p",
 002BC810,clear_mode_runtime_pair_and_scene_task,src/game_mode_reset_helpers/clear_mode_runtime_pair_and_scene_task.c,3.0.1b95,"-O3,p",
 002BC840,func_002BC840,src/unsorted/func_002BC840.c,3.0.1b95,"-O3,p",
