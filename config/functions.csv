@@ -5275,7 +5275,7 @@ address,size,name,code,status
 002061D0,1536,func_002061D0,game,matched
 002067D0,984,func_002067D0,game,matched
 00206BB0,1376,func_00206BB0,game,matched
-00207110,1408,func_00207110,game,original
+00207110,1408,func_00207110,game,matched
 00207690,1024,func_00207690,game,matched
 00207A90,540,func_00207A90,game,matched
 00207CB0,1544,func_00207CB0,game,matched
@@ -6497,7 +6497,7 @@ address,size,name,code,status
 00274200,172,func_00274200,game,matched
 002742B0,472,func_002742B0,game,matched
 00274490,228,func_00274490,game,matched
-00274580,708,func_00274580,game,original
+00274580,708,func_00274580,game,matched
 00274850,504,func_00274850,game,matched
 00274A50,1248,func_00274A50,game,matched
 00274F30,592,func_00274F30,game,matched
@@ -6809,7 +6809,7 @@ address,size,name,code,status
 00298030,572,func_00298030,game,matched
 00298270,680,func_00298270,game,matched
 00298520,444,evaluate_hyper_control_condition_record,game,matched
-002986E0,740,func_002986E0,game,original
+002986E0,740,func_002986E0,game,matched
 002989D0,524,func_002989D0,game,matched
 00298BE0,84,render_hyper_control_overlay,game,matched
 00298C40,224,advance_hyper_control_overlay_fade_out,game,matched
@@ -6941,7 +6941,7 @@ address,size,name,code,status
 002A5EB0,436,func_002A5EB0,game,matched
 002A6070,788,func_002A6070,game,matched
 002A6390,912,func_002A6390,game,matched
-002A6720,620,func_002A6720,game,original
+002A6720,620,func_002A6720,game,matched
 002A6990,1184,func_002A6990,game,matched
 002A6E30,80,func_002A6E30,game,matched
 002A6E80,80,func_002A6E80,game,matched
@@ -7081,7 +7081,7 @@ address,size,name,code,status
 002ABB40,160,func_002ABB40,game,matched
 002ABBE0,248,func_002ABBE0,game,matched
 002ABCE0,44,func_002ABCE0,game,matched
-002ABD10,216,func_002ABD10,game,original
+002ABD10,216,func_002ABD10,game,matched
 002ABDF0,16,func_002ABDF0,game,matched
 002ABE00,84,func_002ABE00,game,matched
 002ABE60,156,func_002ABE60,game,matched
@@ -8116,7 +8116,7 @@ address,size,name,code,status
 00300440,212,func_00300440,game,matched
 00300520,124,func_00300520,game,matched
 003005A0,360,func_003005A0,game,matched
-00300710,200,func_00300710,game,original
+00300710,200,func_00300710,game,matched
 003007E0,3852,func_003007E0,game,matched
 003016F0,820,func_003016F0,game,matched
 00301A30,976,func_00301A30,game,matched
