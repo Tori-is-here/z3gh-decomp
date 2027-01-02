@@ -381,7 +381,7 @@ address,size,name,code,status
 0010D078,24,sceSifGetSreg,library,matched
 0010D090,28,sceSifSetSreg,library,matched
 0010D0B0,12,func_0010D0B0,library,matched
-0010D0C0,640,func_0010D0C0,library,original
+0010D0C0,640,func_0010D0C0,library,matched
 0010D340,52,sceSifExitCmd,library,matched
 0010D378,24,set_sif_rpc_user_handler_table,library,matched
 0010D390,24,sceSifSetSysCmdBuffer,library,matched
@@ -1304,14 +1304,14 @@ address,size,name,code,status
 00150738,100,func_00150738,library,matched
 001507A0,272,func_001507A0,library,matched
 001508B0,280,func_001508B0,library,matched
-001509C8,408,func_001509C8,library,original
+001509C8,408,func_001509C8,library,matched
 00150B60,384,func_00150B60,library,matched
 00150CE0,40,func_00150CE0,library,matched
 00150D08,792,func_00150D08,library,matched
 00151020,88,func_00151020,library,matched
 00151078,272,func_00151078,library,matched
 00151188,252,func_00151188,library,original
-00151288,408,func_00151288,library,original
+00151288,408,func_00151288,library,matched
 00151420,384,func_00151420,library,matched
 001515A0,424,func_001515A0,library,matched
 00151748,64,func_00151748,library,matched
@@ -2698,7 +2698,7 @@ address,size,name,code,status
 00183158,208,func_00183158,library,matched
 00183228,268,func_00183228,library,matched
 00183338,356,func_00183338,library,matched
-001834A0,1812,func_001834A0,library,original
+001834A0,1812,func_001834A0,library,matched
 00183BB8,56,func_00183BB8,library,matched
 00183BF0,48,func_00183BF0,library,matched
 00183C20,232,func_00183C20,library,matched
@@ -2734,7 +2734,7 @@ address,size,name,code,status
 00184C10,352,func_00184C10,library,matched
 00184D70,80,func_00184D70,library,matched
 00184DC0,116,func_00184DC0,library,matched
-00184E38,384,func_00184E38,library,original
+00184E38,384,func_00184E38,library,matched
 00184FB8,152,func_00184FB8,library,matched
 00185050,44,func_00185050,library,matched
 00185080,60,func_00185080,library,matched
@@ -3489,7 +3489,7 @@ address,size,name,code,status
 00197368,24,func_00197368,library,matched
 00197380,240,func_00197380,library,matched
 00197470,120,func_00197470,library,matched
-001974E8,636,func_001974E8,library,original
+001974E8,636,func_001974E8,library,matched
 00197768,764,func_00197768,library,matched
 00197A68,280,func_00197A68,library,matched
 00197B80,164,func_00197B80,library,matched
@@ -3550,7 +3550,7 @@ address,size,name,code,status
 00199630,236,func_00199630,library,matched
 00199720,80,func_00199720,library,matched
 00199770,128,func_00199770,library,matched
-001997F0,508,func_001997F0,library,original
+001997F0,508,func_001997F0,library,matched
 001999F0,256,func_001999F0,library,matched
 00199AF0,788,func_00199AF0,library,matched
 00199E08,88,func_00199E08,library,matched
