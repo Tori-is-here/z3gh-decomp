@@ -7499,6 +7499,7 @@ address,name,source,compiler,flags,data
 002E4BD0,func_002E4BD0,src/unsorted/func_002E4BD0.c,3.0.1b95,"-O3,p",
 002E4C70,func_002E4C70,src/unsorted/func_002E4C70.c,3.0.1b95,"-O4,p",
 002E5820,func_002E5820,src/unsorted/func_002E5820.c,3.0.1b95,"-O3,p -relax_pointers",
+002E5830,func_002E5830,src/unsorted/func_002E5830.c,3.0.1b95,"-O4,p",
 002E5D10,func_002E5D10,src/unsorted/func_002E5D10.c,3.0.1b95,"-O3,p",
 002E5E70,func_002E5E70,src/unsorted/func_002E5E70.c,3.0.1b95,"-O4,p",5:0040FEC0 6:00427D94
 002E61D0,func_002E61D0,src/unsorted/func_002E61D0.c,3.0.1b95,"-O4,p",5:0040FEC0 6:0040FDE0 7:0040FDF0 8:00427D90

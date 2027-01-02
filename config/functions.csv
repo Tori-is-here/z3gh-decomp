@@ -7784,7 +7784,7 @@ address,size,name,code,status
 002E4BD0,160,func_002E4BD0,game,matched
 002E4C70,2980,func_002E4C70,game,matched
 002E5820,8,func_002E5820,game,matched
-002E5830,1248,func_002E5830,game,original
+002E5830,1248,func_002E5830,game,matched
 002E5D10,348,func_002E5D10,game,matched
 002E5E70,856,func_002E5E70,game,matched
 002E61D0,1132,func_002E61D0,game,matched
