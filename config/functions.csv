@@ -5,7 +5,7 @@ address,size,name,code,status
 00100220,48,func_00100220,library,original
 00100250,400,func_00100250,library,matched
 001003E0,12,sceGsGetGParam,library,matched
-001003F0,104,func_001003F0,library,original
+001003F0,104,func_001003F0,library,matched
 00100458,160,func_00100458,library,matched
 001004F8,16,func_001004F8,library,original
 00100508,884,func_00100508,library,original
@@ -319,10 +319,10 @@ address,size,name,code,status
 0010AA38,40,kill,library,matched
 0010AA60,40,func_0010AA60,library,matched
 0010AA88,40,func_0010AA88,library,matched
-0010AAB0,164,_sceSDC,library,original
+0010AAB0,164,_sceSDC,library,matched
 0010AB58,124,func_0010AB58,library,matched
 0010ABD8,20,func_0010ABD8,library,matched
-0010ABF0,164,_sceIDC,library,original
+0010ABF0,164,_sceIDC,library,matched
 0010AC98,124,func_0010AC98,library,matched
 0010AD18,20,func_0010AD18,library,matched
 0010AD30,16,func_0010AD30,library,matched
@@ -340,7 +340,7 @@ address,size,name,code,status
 0010B1C0,124,func_0010B1C0,library,matched
 0010B240,152,func_0010B240,library,matched
 0010B2D8,200,func_0010B2D8,library,matched
-0010B3A0,376,func_0010B3A0,library,original
+0010B3A0,376,func_0010B3A0,library,matched
 0010B518,40,func_0010B518,library,matched
 0010B540,68,sceDeci2Open,library,matched
 0010B588,36,sceDeci2Close,library,matched
@@ -546,7 +546,7 @@ address,size,name,code,status
 00114A70,56,func_00114A70,library,matched
 00114AA8,16,func_00114AA8,library,original
 00114AB8,212,func_00114AB8,library,matched
-00114B90,112,func_00114B90,library,original
+00114B90,112,func_00114B90,library,matched
 00114C00,16,func_00114C00,library,matched
 00114C10,16,func_00114C10,library,matched
 00114C20,16,func_00114C20,library,matched
@@ -628,7 +628,7 @@ address,size,name,code,status
 00117B68,176,func_00117B68,library,matched
 00117C18,132,sif_dma_transfer,library,matched
 00117CA0,28,func_00117CA0,library,matched
-00117CC0,904,func_00117CC0,library,original
+00117CC0,904,func_00117CC0,library,matched
 00118048,104,func_00118048,library,matched
 001180B0,160,func_001180B0,library,matched
 00118150,208,func_00118150,library,matched
