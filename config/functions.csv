@@ -5769,7 +5769,7 @@ address,size,name,code,status
 00233850,300,try_enter_character_resource_action_mode_6,game,matched
 00233980,652,update_character_resource_action_mode,game,matched
 00233C10,1948,advance_character_resource_action_script,game,matched
-002343B0,5316,func_002343B0,game,original
+002343B0,5316,func_002343B0,game,matched
 00235880,1832,evaluate_character_animation_rule_script,game,matched
 00235FB0,6196,select_character_render_fallback_action,game,matched
 002377F0,664,evaluate_character_script_input_range,game,matched

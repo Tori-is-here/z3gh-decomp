@@ -5490,6 +5490,7 @@ address,name,source,compiler,flags,data
 00233850,try_enter_character_resource_action_mode_6,src/resource_action_selection/try_enter_character_resource_action_mode_6.c,3.0.1b95,"-O3,p -relax_pointers",
 00233980,update_character_resource_action_mode,src/resource_action_selection/update_character_resource_action_mode.c,3.0.1b95,"-O3,p -relax_pointers",
 00233C10,advance_character_resource_action_script,src/unsorted/advance_character_resource_action_script.c,3.0.1b95,"-O4,p",
+002343B0,func_002343B0,src/unsorted/func_002343B0.c,3.0.1b95,"-O4,p",
 00235880,evaluate_character_animation_rule_script,src/unsorted/evaluate_character_animation_rule_script.c,3.0.1b95,"-O4,p",
 00235FB0,select_character_render_fallback_action,src/unsorted/select_character_render_fallback_action.c,3.0.1b95,"-O4,p",5:00421D10 7:00421D50
 002377F0,evaluate_character_script_input_range,src/unsorted/evaluate_character_script_input_range.c,3.0.1b95,"-O4,p",
